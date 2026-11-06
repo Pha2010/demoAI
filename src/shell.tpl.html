@@ -1,0 +1,137 @@
+<title>Hệ thống bán hàng đa kênh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/*STYLE*/
+
+/* ===== Khung hệ thống ===== */
+html,body{height:100%}
+body{overflow:hidden}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);height:100%}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:40}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand b{font-family:var(--f-display);font-weight:600;font-size:16px;white-space:nowrap}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;flex:none}
+.tb-right{display:flex;align-items:center;gap:12px}
+.bell{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface-2)}
+.bell svg,.iconbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bell .badge{position:absolute;top:-4px;right:-6px;box-shadow:0 0 0 2px var(--surface)}
+.user{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}
+.iconbtn{all:unset;cursor:pointer;width:36px;height:36px;display:none;place-items:center;border-radius:8px;color:var(--fg)}
+.iconbtn:focus-visible{outline:2px solid var(--accent)}
+.side{background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 24px}
+#side-nav{display:flex;flex-direction:column;gap:2px}
+.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:500;font-size:14px;color:var(--fg)}
+.mi svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;color:var(--muted)}
+.mi:hover{background:var(--surface-2)}
+.mi.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mi.cur svg,.mi.on svg,.mi.on{color:var(--accent)}
+.mi .chev{margin-left:auto;color:var(--muted);font-size:11px}
+.mi .badge{margin-left:auto}
+.mi .badge+.chev{margin-left:6px}
+.mi:focus-visible,.si:focus-visible,.kpi:focus-visible,.subcard:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 8px 21px;padding-left:12px;border-left:1px solid var(--line)}
+.si{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:7px;font-size:13.5px;color:var(--fg-2);cursor:pointer}
+.si:hover{color:var(--fg);background:var(--surface-2)}
+.si.cur{color:var(--accent);background:var(--accent-soft);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.content{overflow-y:auto;background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.crumb{padding:14px 20px 10px;font-size:13px;color:var(--muted)}
+.crumb b{color:var(--fg);font-weight:600}
+#main.card{margin:0 20px 24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+#main.plain{margin:0}
+.scrim{display:none}
+
+.page{padding:0 20px 28px;display:flex;flex-direction:column;gap:16px}
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.page-h h1{font-size:24px}
+.page-f{display:flex;gap:8px;flex-wrap:wrap}
+.page-f select{width:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{all:unset;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+button.kpi{cursor:pointer}
+button.kpi:hover{border-color:var(--accent)}
+.kpi span,.stat span{font-size:13px;font-weight:600;color:var(--muted)}
+.kpi b{font-family:var(--f-display);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+.kpi small,.stat small{font-size:12px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.panel h2{font-size:16px}
+.panel p{font-size:14px;max-width:72ch}
+.stat6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.c-red{color:var(--danger)}.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-acc{color:var(--accent)}.c-mute{color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent);font-weight:600}
+.linkbtn:hover{text-decoration:underline}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.subcard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--surface)}
+.subcard:hover{border-color:var(--accent)}
+.subcard.cur{border-color:var(--accent);background:var(--accent-soft)}
+.subcard span:not(.pill){font-size:13px;color:var(--muted)}
+
+.mk-top{display:flex;gap:12px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+.mk-shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;flex:1;min-width:0}
+.mk-shop{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.mk-shop>div{display:flex;flex-direction:column;min-width:0;flex:1}
+.mk-shop b{font-size:13.5px}
+.mk-shop small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-shop small.c-red{color:var(--danger)}
+.mk-shop.off{border-color:var(--badge)}
+.mk-shop .btn{padding:3px 8px;font-size:12px;align-self:flex-start;margin-top:4px}
+.mk-sync{display:flex;flex-direction:column;gap:4px;align-items:flex-end;justify-content:center}
+.mk-chip{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:11px;color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,transparent)}
+.mk-id{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.mk-row .mk-chip{width:24px;height:24px;font-size:10px;border-radius:6px}
+.mk-frow{display:grid;grid-template-columns:minmax(0,1fr) 170px 250px;gap:8px}
+.mk-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:420px;border-top:1px solid var(--line)}
+.mk-tbl td:nth-child(2){min-width:150px}
+.mk-tbl td:nth-child(4){min-width:150px}
+.mk-tbl td:nth-child(4) .note{display:block;margin-top:4px}
+.mk-id .note{font-size:12px}
+.mk-tbl{border:0;border-radius:0;align-self:start}
+.mk-row{cursor:pointer}
+.mk-row:hover td{background:var(--surface-2)}
+.mk-row.cur td{background:var(--accent-soft)}
+.mk-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mk-detail{border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:1180px){.mk-grid{grid-template-columns:1fr}.mk-detail{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){.mk-frow{grid-template-columns:1fr}.mk-sync{align-items:flex-start}}
+@media (min-width:1081px){#main.card .work{height:calc(100vh - 176px);min-height:460px}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stat6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .iconbtn{display:grid}
+  .side{position:fixed;top:58px;bottom:0;left:0;width:272px;max-width:85vw;z-index:35;transform:translateX(-105%);transition:transform .2s ease;padding-left:max(10px,env(safe-area-inset-left,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .side-open .side{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .side-open .scrim{display:block;position:fixed;inset:58px 0 0 0;background:rgba(0,0,0,.3);z-index:30}
+  .hide-m{display:none}
+  .crumb,.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  #main.card{margin:0 max(12px,env(safe-area-inset-right,0px)) 20px max(12px,env(safe-area-inset-left,0px))}
+  #btn-sim .t{display:none}
+}
+@media (max-width:480px){.kpis,.stat6{grid-template-columns:repeat(2,minmax(0,1fr))}.brand b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+
+<div class="shell" id="app">
+  <header class="topbar">
+    <button class="iconbtn" data-act="side" type="button" aria-label="Mở menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="brand"><span class="logo">BH</span><b>Bán hàng đa kênh</b></div>
+    <div class="tb-right">
+      <button class="btn" id="btn-sim" type="button">＋<span class="t"> Giả lập tin/đơn mới</span></button>
+      <span class="bell" title="Việc chưa xử lý ở menu Bán hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="total-badge">0</span></span>
+      <span class="user"><span class="avatar">TT</span><span class="hide-m">Thu Trang (Sales)</span></span>
+    </div>
+  </header>
+  <aside class="side" aria-label="Menu chính"><nav id="side-nav"></nav></aside>
+  <div class="content"><div class="crumb" id="crumb"></div><div id="main"></div></div>
+  <div class="scrim" data-act="side"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/*SCRIPT*/
+</script>

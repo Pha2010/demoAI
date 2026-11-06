@@ -1,0 +1,1993 @@
+<title>Kênh bán hàng ngoài sàn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Layout: tài liệu đọc dọc, mở đầu bằng bản mô phỏng tương tác rộng; phần đặc tả bên dưới giữ cột chữ hẹp */
+/* Bảng màu đã đo tương phản: chữ chính ≥12:1, chữ phụ ≥7:1, chữ mờ ≥4.8:1, viền ô nhập ≥2.2:1, chữ trắng trên đỏ ≥4.5:1 */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --surface-2:#EDF2F1; --fg:#0F1917; --fg-2:#2E3D3A; --muted:#4D5D59; --line:#CDD7D5;
+  --field:#FFFFFF; --field-line:#97A7A3;
+  --accent:#07685B; --accent-soft:#CDEBE4; --on-accent:#FFFFFF;
+  --badge:#D12A22; --on-badge:#FFFFFF; --danger:#B8241D; --warn:#7F4A00; --warn-soft:#FCEBCB; --ok:#126B34; --ok-soft:#D6F0DF;
+  --bubble-in:#EDF2F1; --bubble-out:#D7EFE9;
+  --t1:#2A5BC0; --t2:#7E37B3; --t3:#12703A; --t4:#0A6680; --t5:#8A5A0C; --t6:#B0332C;
+  --f-display:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0A1110; --surface:#141D1C; --surface-2:#1E2A28; --fg:#F0F6F4; --fg-2:#CBD8D5; --muted:#A6B6B2; --line:#2F403D;
+  --field:#0E1615; --field-line:#4F6460;
+  --accent:#52D4BF; --accent-soft:#1C4D45; --on-accent:#04201B;
+  --badge:#D63A2F; --on-badge:#FFFFFF; --danger:#FF8B82; --warn:#F4BB5A; --warn-soft:#3D2E10; --ok:#68DB95; --ok-soft:#153A25;
+  --bubble-in:#22302E; --bubble-out:#1A4039;
+  --t1:#93B6FF; --t2:#D6A9F6; --t3:#72E2A0; --t4:#68D3EC; --t5:#F4C163; --t6:#FF948C; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0A1110; --surface:#141D1C; --surface-2:#1E2A28; --fg:#F0F6F4; --fg-2:#CBD8D5; --muted:#A6B6B2; --line:#2F403D;
+  --field:#0E1615; --field-line:#4F6460;
+  --accent:#52D4BF; --accent-soft:#1C4D45; --on-accent:#04201B;
+  --badge:#D63A2F; --on-badge:#FFFFFF; --danger:#FF8B82; --warn:#F4BB5A; --warn-soft:#3D2E10; --ok:#68DB95; --ok-soft:#153A25;
+  --bubble-in:#22302E; --bubble-out:#1A4039;
+  --t1:#93B6FF; --t2:#D6A9F6; --t3:#72E2A0; --t4:#68D3EC; --t5:#F4C163; --t6:#FF948C; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:17px;color:var(--muted);max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+header.top{display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:16px}
+.prose{max-width:76ch;display:flex;flex-direction:column;gap:12px}
+.prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:13px;color:var(--muted)}
+kbd,code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+/* Tóm tắt ý tưởng */
+.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.idea div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.idea b{font-family:var(--f-display);font-weight:600;font-size:15px}
+.idea span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.idea{grid-template-columns:1fr}}
+
+/* ===== Mô phỏng ===== */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px -12px rgba(0,0,0,.12)}
+.app-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.app-title{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:16px;margin-right:auto}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:7px 12px;border:1px solid var(--field-line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--fg-2)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.navi:focus-visible,.li:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--badge);color:var(--on-badge);font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums;line-height:1;box-shadow:0 0 0 2px var(--surface-2)}
+.badge.inline{box-shadow:none}
+.badge.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.45)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.badge.bump{animation:none}}
+
+.app-body{display:grid;grid-template-columns:210px minmax(0,1fr)}
+.nav{background:var(--surface-2);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.nav-h{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 8px 6px}
+.navi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer}
+.navi:hover{background:var(--surface)}
+.navi.cur{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.mono{position:relative;width:32px;height:32px;flex:none;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:12px}
+.mono .badge{position:absolute;top:-7px;right:-9px}
+.navi-t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.navi-t b{font-weight:600;font-size:14px}
+.navi-t small{font-size:11.5px;color:var(--muted)}
+.nav-sep{height:1px;background:var(--line);margin:8px 6px}
+
+.work{display:grid;grid-template-columns:240px minmax(0,1fr) 310px;min-height:540px}
+.col{min-width:0;display:flex;flex-direction:column}
+.col+.col{border-left:1px solid var(--line)}
+.col-h{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
+.list{display:flex;flex-direction:column;overflow:auto;max-height:540px}
+.li{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.li:hover{background:var(--surface-2)}
+.li.cur{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.li-r{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.li-n{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;min-width:0}
+.li-n .dot{width:8px;height:8px;border-radius:50%;background:var(--badge);flex:none}
+.li-p{font-size:13px;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li.done .li-n{font-weight:500;color:var(--muted)}
+.time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.pill{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--fg-2);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
+.pill.new,.pill.doing,.pill.ok{box-shadow:none}
+.pill.new{background:var(--badge);color:var(--on-badge)}
+.pill.doing{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+
+.detail{padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:540px;flex:1}
+.bub{max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;background:var(--bubble-in);align-self:flex-start;overflow-wrap:anywhere}
+.bub.out{background:var(--bubble-out);align-self:flex-end}
+.bub small{display:block;font-size:11px;color:var(--muted)}
+.phone-hit{background:var(--warn-soft);color:var(--fg);border-radius:4px;padding:0 3px;font-weight:600}
+.reply{display:flex;flex-direction:column;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.reply-row{display:flex;gap:8px}
+.reply-row input{flex:1;min-width:0}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:14px;background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.hint{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.flag{font-size:12.5px;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--fg)}
+.flag.ok{background:var(--ok-soft)}
+
+.form{padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.form-h{display:flex;flex-direction:column;gap:2px}
+.form-h b{font-family:var(--f-display);font-weight:600;font-size:15px}
+.form-h small{font-size:12px;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:12px;font-weight:600;color:var(--muted)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px}
+input,select,textarea{font:inherit;font-size:14px;color:var(--fg);background:var(--field);border:1px solid var(--field-line);border-radius:8px;padding:7px 10px;width:100%;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+input:hover:not(:disabled):not([readonly]),select:hover:not(:disabled){border-color:var(--accent)}
+textarea{resize:vertical;min-height:54px}
+input[readonly]{background:var(--surface-2)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+.sum b{font-family:var(--f-display);font-size:18px;font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn.primary{flex:1;justify-content:center}
+.seg{display:grid;grid-template-columns:1fr;gap:6px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;flex:1}
+
+.ship{padding:14px;display:flex;flex-direction:column;gap:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td select{width:auto}
+.code{font-family:var(--f-mono);font-size:13px;font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px);z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+@media (max-width:1080px){
+  .work{grid-template-columns:220px minmax(0,1fr)}
+  .work .form{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:720px){
+  .app-body{grid-template-columns:1fr}
+  .nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 8px 8px}
+  .nav-h,.nav-sep{display:none}
+  .navi{flex:none}
+  .navi-t small{display:none}
+  .work{grid-template-columns:1fr}
+  .col+.col{border-left:0;border-top:1px solid var(--line)}
+  .list,.detail{max-height:340px}
+}
+
+/* ===== Facebook chi tiết ===== */
+.subtabs{display:flex;gap:2px;padding:4px 10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.subtab{all:unset;cursor:pointer;padding:9px 12px;font-size:13px;font-weight:600;color:var(--fg-2);border-bottom:2px solid transparent;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.subtab:hover{color:var(--fg)}
+.subtab.cur{color:var(--fg);border-color:var(--accent)}
+.subtab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-14px -14px 4px;padding:0 10px}
+.filters{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.fchips{display:flex;gap:4px;flex-wrap:wrap}
+.fchip{font:inherit;font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg-2);cursor:pointer}
+.fchip:hover{border-color:var(--accent)}
+.fchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.li-tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,transparent);white-space:nowrap}
+.tagbar{display:flex;gap:4px;flex-wrap:wrap}
+.tagbtn{font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer;border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);color:var(--tc);background:transparent}
+.tagbtn.on{background:var(--tc);border-color:var(--tc);color:var(--surface)}
+.adcard{align-self:flex-end;width:min(300px,86%);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);font-size:13px}
+.ad-h{padding:8px 12px;background:var(--surface-2);display:flex;flex-direction:column}
+.ad-h small{color:var(--muted);font-family:var(--f-mono);font-size:11.5px}
+.ad-img{height:90px;display:grid;place-items:center;color:var(--muted);font-size:12px;background:repeating-linear-gradient(135deg,var(--surface-2) 0 10px,var(--bg) 10px 20px)}
+.ad-t{padding:8px 12px}
+.sysmsg{align-self:center;font-size:12px;color:var(--muted);background:var(--surface-2);padding:2px 10px;border-radius:999px}
+.sw{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sw:last-child{border-bottom:0}
+.sw span{display:flex;flex-direction:column;min-width:0}
+.sw b{font-size:13.5px;font-weight:600}
+.sw small{font-size:12px;color:var(--muted)}
+input.tog{appearance:none;-webkit-appearance:none;width:36px;min-width:36px;height:20px;border-radius:10px;background:var(--line);position:relative;padding:0;border:0;cursor:pointer;margin-top:2px}
+input.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:left .15s}
+input.tog:checked{background:var(--accent)}
+input.tog:checked::after{left:18px}
+@media (prefers-reduced-motion:reduce){input.tog::after{transition:none}}
+.cmt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cmt.hid>div:nth-child(2){opacity:.5}
+.cmt .acts .btn{padding:4px 10px;font-size:12px}
+.cfg{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:860px){.cfg{grid-template-columns:1fr}}
+.cfg .box{background:var(--surface-2);border-color:transparent}
+.tpl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tpl code{align-self:start}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:13.5px;flex-wrap:wrap}
+
+.lg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.lg.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.lg.spam{opacity:.55}
+.qr{width:84px;height:84px;flex:none;border:6px solid var(--surface);outline:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(var(--fg) 0 25%,var(--surface) 0 50%) 0 0/14px 14px}
+.ship h3{margin-top:6px}
+.code-block{font-family:var(--f-mono);font-size:12px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;margin:0;white-space:pre;color:var(--fg)}
+.steps-sm{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.log-ok{color:var(--ok)}.log-err{color:var(--danger)}.log-dup{color:var(--warn)}
+.hist .bad{color:var(--danger)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{background:var(--badge);border-color:var(--badge);color:var(--on-badge)}
+.cancel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--badge);border-radius:10px}
+.spamck{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer;flex:none}
+.spamck input{width:auto;margin:0}
+.hist{display:flex;flex-direction:column;gap:3px;font-size:12.5px;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.hist b{font-size:12px;color:var(--muted)}
+.hist .ok{color:var(--ok)}
+.hist .wait{color:var(--warn);font-weight:600}
+.lg.quiet .hist{background:var(--surface)}
+.lg.quiet{background:var(--surface-2);border-color:transparent}
+.lines{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lines .num{margin-left:auto;font-size:13.5px;font-variant-numeric:tabular-nums}
+.cm-list{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.lg .acts .btn{padding:5px 10px;font-size:12.5px}
+
+/* ===== Khung chốt đơn chung ===== */
+.of-box{display:flex;flex-direction:column;gap:12px}
+.of-sec{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.of-sec>b{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.of-line{border:1px solid var(--line);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px;background:var(--surface)}
+.of-sec>.btn:not(.of-go){align-self:flex-start}
+@media (min-width:1081px){.work{grid-template-columns:240px minmax(0,1fr) 340px}}
+.of-line-h{display:flex;gap:6px;align-items:center}
+.of-line-h select{flex:1;min-width:0}
+.of-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.of-lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
+.of-lt b{color:var(--fg);font-size:13.5px;font-variant-numeric:tabular-nums}
+.of-lt s{color:var(--muted)}
+.iconx{font:inherit;flex:none;width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.iconx:hover{color:var(--danger);border-color:var(--danger)}
+.iconx:focus-visible,.car:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.of-kv{padding:10px 12px}
+.of-wait{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:9px;border:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.of-wait b{color:var(--fg);font-size:13.5px}
+.car-list{display:flex;flex-direction:column;gap:6px}
+.car{all:unset;box-sizing:border-box;cursor:pointer;width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;background:var(--surface)}
+.car:hover{border-color:var(--accent)}
+.car.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.car .radio{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.car.on .radio{border-color:var(--accent);background:radial-gradient(var(--accent) 40%,transparent 46%)}
+.car-t{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:13px}
+.car-t b{font-size:13.5px}
+.car-t small{font-size:11.5px;color:var(--muted)}
+.car .fee{font-family:var(--f-display);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps-tbl{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.steps-tbl summary{cursor:pointer;font-weight:600}
+.steps-tbl table{font-size:12.5px;margin-top:6px}
+.steps-tbl td{padding:4px 6px}
+.steps-tbl tr.on td{background:var(--accent-soft);font-weight:600}
+.of-go{justify-content:center;width:100%}
+/* Bản gọn: ít khoảng trắng, nhãn ngắn, mỗi hãng một dòng */
+.form{gap:8px}
+.form .form-h small{display:none}
+.form .seg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.form .seg .btn{padding:6px 8px;font-size:12px;white-space:normal;text-align:center;justify-content:center}
+.of-box{gap:9px}
+.of-box input,.of-box select{padding:6px 8px;font-size:13px;border-radius:7px}
+.of-sec{gap:6px;padding-top:8px}
+.of-sec.of-first{border-top:0;padding-top:0}
+.of-sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.of-sec-h>b{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.of-sec-h .note{font-size:11.5px;text-align:right}
+.of-link{all:unset;cursor:pointer;color:var(--accent);font-size:12.5px;font-weight:600;white-space:nowrap}
+.of-link:hover{text-decoration:underline}
+.of-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.of-later{align-self:center}
+.of-paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.of-paste .btn{padding:5px 10px}
+.of-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.of-addr{color:var(--fg-2);font-size:12.5px}
+.of-ph{display:grid;grid-template-columns:minmax(0,1fr) 48px 92px;gap:6px;font-size:11px;font-weight:600;color:var(--muted)}
+.of-ln{display:flex;flex-direction:column;gap:5px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.of-r1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.of-r2{display:grid;grid-template-columns:minmax(0,1fr) 48px 92px;gap:6px;align-items:center}
+.of-var{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px}
+.of-none{font-size:12px;color:var(--muted)}
+.of-amt{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.of-chg{font-size:11.5px;color:var(--warn)}
+.of-chg:empty{display:none}
+.iconx{width:26px;height:26px;font-size:11px}
+.of-fl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.of-fl label{font-size:11px;font-weight:600;color:var(--muted)}
+.of-total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:var(--surface-2)}
+.of-total>div{display:flex;flex-direction:column;min-width:0}
+.of-total span{font-size:13px;font-weight:600}
+.of-total small{font-size:11.5px;color:var(--muted)}
+.of-total b{font-family:var(--f-display);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.of-wait{display:block;padding:8px 10px;font-size:12.5px}
+.of-wait b{font-size:12.5px}
+.car-list{gap:4px}
+.car{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;padding:7px 9px;border-radius:8px}
+.car-n{font-size:12.5px;min-width:0;line-height:1.35}
+.car-n b{font-size:13px}
+.car-eta{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.car .fee{font-size:13px}
+.tg{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--surface-2);color:var(--fg-2);white-space:nowrap}
+.tg.ok{background:var(--ok-soft);color:var(--ok)}
+.steps-tbl{padding:6px 9px;font-size:12px;gap:4px}
+.steps-tbl summary{font-weight:500;color:var(--muted)}
+.of-go{padding:9px 12px}
+/* Kết quả cuộc gọi đặt cạnh nút Gọi */
+.call-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.call-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.btn.cr{padding:6px 9px;font-size:12px}
+.call-bar>.btn.primary{padding:6px 11px;font-size:12.5px}
+.btn.cr.good{border-color:var(--ok);color:var(--ok)}
+.btn.cr.mid{border-color:var(--warn);color:var(--warn)}
+.btn.cr.bad{border-color:var(--danger);color:var(--danger)}
+.btn.cr.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.btn.cr.good.on{background:var(--ok-soft);border-color:var(--ok);color:var(--fg)}
+.btn.cr.mid.on{background:var(--warn-soft);border-color:var(--warn);color:var(--fg)}
+.btn.cr.bad.on{background:var(--surface-2);border-color:var(--danger);color:var(--fg)}
+.call-panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--warn);border-radius:10px;background:var(--surface)}
+.call-panel.bad{border-color:var(--danger)}
+.call-panel>b{font-size:13px}
+/* Mỗi cột tự cuộn, trang không kéo dài */
+@media (min-width:1081px){
+  .work{height:640px;min-height:0}
+  .work>.col{min-height:0;overflow:hidden}
+  .work>.col.form{overflow-y:auto;overscroll-behavior:contain}
+  .work .list,.work .detail{max-height:none;flex:1 1 auto;min-height:0}
+}
+.lbl-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.lbl-wrap{display:flex;flex-direction:column;gap:10px;width:min(400px,100%)}
+.lbl{background:#ffffff;color:#111111;border:1px solid #111111;border-radius:4px;padding:12px 14px;font-size:12px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+.lbl small{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#555555}
+.lbl b{color:#111111}
+.lbl-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111111;padding-bottom:6px}
+.lbl-car{font-family:var(--f-display);font-size:20px}
+.bc{display:flex;justify-content:center;height:56px}
+.bc i{display:block;height:100%;background:#111111}
+.bc i.g{background:transparent}
+.lbl-code{text-align:center;font-family:var(--f-mono);font-weight:700;font-size:15px;letter-spacing:.1em}
+.lbl-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px dashed #111111;border-bottom:1px dashed #111111;padding:7px 0}
+.lbl-g>div,.lbl-items{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.lbl-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.lbl-cod{font-family:var(--f-display);font-size:21px}
+.lbl-note{border-top:1px dashed #111111;padding-top:6px}
+.lbl-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 12px}
+
+/* ===== Đặc tả ===== */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;position:relative}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:4px}
+.steps b{font-size:14.5px}
+.steps span{font-size:13.5px;color:var(--muted)}
+@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+.spec-tbl td:first-child{font-weight:600;white-space:nowrap}
+.spec-tbl td{min-width:150px}
+.spec-tbl td:first-child{min-width:110px}
+
+.states{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.st{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap}
+.st.red{border-color:var(--badge);color:var(--danger)}
+.st.ok{border-color:var(--ok);color:var(--ok)}
+.st.mute{color:var(--muted);font-weight:500}
+.arr{color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box p,.box li{font-size:14px;color:var(--muted)}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.checks li{display:flex;gap:10px;font-size:14.5px}
+.checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border:1.5px solid var(--accent);border-radius:4px}
+.qs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.qs li{font-size:14.5px}
+.qs li span{display:block;font-size:13.5px;color:var(--muted)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.phases{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">Hệ thống quản lý bán hàng · Phân hệ Bán hàng</span>
+  <h1>Kênh bán hàng ngoài sàn</h1>
+  <p class="lead">Gom đơn và tin nhắn từ Facebook, TikTok, Landing page, Web và Zalo về một chỗ. Mỗi kênh có khung chốt đơn riêng. Có việc mới thì kênh hiện số đỏ ở góc. Chốt xong thì đẩy đơn sang đơn vị vận chuyển.</p>
+  <div class="meta"><span>Loại tài liệu: <b>Thiết kế ý tưởng để trao đổi với dev</b></span><span>Ngày: <b>05/11/2026</b></span><span>Trạng thái: <b>Bản nháp, còn câu hỏi cần chốt</b></span></div>
+</header>
+
+<section>
+  <div class="idea">
+    <div><b>Nhiều kênh, một chỗ</b><span>Nhân viên không phải mở 5 trang khác nhau. Mọi kênh nằm trong menu Bán hàng.</span></div>
+    <div><b>Mỗi kênh một khung chốt</b><span>Chat thì chốt bên cạnh hội thoại. Lead thì gọi rồi chốt. Đơn web thì chỉ cần duyệt.</span></div>
+    <div><b>Số đỏ báo việc</b><span>Số ở góc mỗi kênh cho biết còn bao nhiêu việc chưa xử lý. Menu Bán hàng hiện tổng.</span></div>
+    <div><b>Chốt xong là giao</b><span>Đơn đã chốt chuyển sang danh sách chờ đẩy vận chuyển, nhận mã vận đơn tự động.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Mô phỏng bấm thử được</span>
+    <h2>Màn hình Bán hàng</h2>
+    <p>Bấm từng kênh bên trái để xem khung chốt đơn khác nhau thế nào. Kênh Facebook đã có bản chi tiết với 3 phần: Hội thoại, Bài viết &amp; Live, Cấu hình. Bấm <b>Giả lập tin/đơn mới</b> để thấy số đỏ tăng. Chốt một đơn rồi mở <b>Chờ đẩy vận chuyển</b> để đẩy đơn. Tên khách, số điện thoại và sản phẩm trong mô phỏng đều là dữ liệu mẫu.</p>
+  </div>
+
+  <div class="app" id="app">
+    <div class="app-top">
+      <div class="app-title">Bán hàng <span class="badge inline" id="total-badge">0</span></div>
+      <button class="btn" id="btn-sim" type="button">＋ Giả lập tin/đơn mới</button>
+      <button class="btn" id="btn-ship" type="button">Chờ đẩy vận chuyển <span class="pill" id="ship-count">0</span></button>
+    </div>
+    <div class="app-body">
+      <nav class="nav" id="nav" aria-label="Kênh bán hàng"></nav>
+      <div id="main"></div>
+    </div>
+  </div>
+  <p class="note">Mô phỏng chỉ để minh họa ý tưởng. Dữ liệu chỉ nằm trong trình duyệt của người xem và mất khi tải lại trang.</p>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Luồng chung</span>
+    <h2>Từ lúc có tin đến lúc giao vận chuyển</h2>
+    <p>Kênh nào cũng đi qua 5 bước này. Kênh chỉ khác nhau ở bước 3.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Có việc mới</b><span>Khách nhắn tin, bình luận, điền form landing page hoặc đặt hàng trên web. Hệ thống nhận về tự động.</span></li>
+    <li><b>Hiện số đỏ</b><span>Số ở góc kênh và ở menu Bán hàng tăng ngay, không cần tải lại trang.</span></li>
+    <li><b>Xử lý trong khung riêng</b><span>Nhân viên mở kênh, tư vấn hoặc gọi xác nhận, điền thông tin đơn trong khung chốt của kênh đó.</span></li>
+    <li><b>Chốt đơn</b><span>Đơn được tạo, ghi lại kênh nguồn và người chốt. Số đỏ giảm 1.</span></li>
+    <li><b>Đẩy vận chuyển</b><span>Chọn đơn vị vận chuyển, đẩy từng đơn hoặc cả loạt, nhận mã vận đơn.</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Khác nhau theo kênh</span>
+    <h2>Mỗi kênh bán khác nhau thế nào</h2>
+    <p>Theo bảng phân loại ban đầu: Facebook, TikTok và Zalo mỗi kênh có hộp riêng. Các landing page dùng chung một công thức. Web là dữ liệu đơn tự đổ về.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="spec-tbl">
+      <thead><tr><th>Kênh</th><th>Cái gì đổ về</th><th>Khung chốt đơn</th><th>Số đỏ đếm gì</th><th>Ghi chú kết nối cho dev</th></tr></thead>
+      <tbody>
+        <tr><td>Facebook</td><td>Tin nhắn Messenger của Fanpage, bình luận bài viết và livestream</td><td><b>Hộp riêng.</b> Khung chat ở giữa, khung chốt đơn bên phải. Tự nhặt số điện thoại trong tin nhắn. Có câu trả lời nhanh.</td><td>Hội thoại chưa xử lý xong</td><td>Kết nối Fanpage qua nền tảng Messenger của Facebook (nhận tin qua webhook). App Facebook cần được duyệt quyền nhắn tin.</td></tr>
+        <tr><td>TikTok</td><td>Đơn ngoài sàn: tin nhắn (IB) và bình luận trong phiên live</td><td><b>Hộp riêng</b>, dùng chung khung với Facebook. Gom bình luận live theo khách: khách cũ lên đơn luôn, khách mới IB hỏi thông tin.</td><td>Hội thoại chưa xử lý xong</td><td>Khả năng lấy tin nhắn TikTok qua API còn hạn chế, tùy loại tài khoản. Dev cần kiểm tra trước khi hứa tính năng.</td></tr>
+        <tr><td>Landing page</td><td>Lead khách điền form: họ tên, số điện thoại, sản phẩm quan tâm</td><td><b>Chung một công thức</b> cho mọi landing page. Gọi điện xác nhận, ghi kết quả cuộc gọi, khách đồng ý thì chốt.</td><td>Lead chưa gọi xong</td><td>Form landing gửi dữ liệu vào API của hệ thống. Mỗi landing page có mã riêng để thống kê theo nguồn quảng cáo.</td></tr>
+        <tr><td>Web</td><td>Đơn đặt đầy đủ: sản phẩm, địa chỉ, cách thanh toán</td><td><b>Không cần chat.</b> Hệ thống tự kiểm tra, gọi xác nhận khi cần, rồi duyệt đơn. Hủy phải có lý do.</td><td>Đơn chờ duyệt</td><td>Website gọi API tạo đơn, hoặc hệ thống tự kéo đơn mới vài phút một lần.</td></tr>
+        <tr><td>Zalo</td><td>Tin nhắn Zalo Official Account (OA)</td><td><b>Hộp riêng</b>, dùng chung khung với Facebook. Thêm thông báo ZNS gửi xác nhận đơn, mã vận đơn theo SĐT.</td><td>Hội thoại chưa xử lý xong</td><td>Dùng API của Zalo OA. Zalo cá nhân không có API chính thức nên không kết nối được.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Dev nên làm phần khung chốt theo dạng "khung chung + phần riêng của từng kênh". Khi thêm kênh mới, chỉ cần viết phần riêng.</p>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Dùng chung cho 5 kênh ngoài sàn</span>
+    <h2>Khung chốt đơn</h2>
+    <p>Facebook, TikTok, Zalo OA, Landing page, Web và khung "Tạo đơn" trong phiên live TikTok dùng chung một khung chốt đơn. Đơn từ sàn thương mại không dùng khung này vì đơn vị vận chuyển do sàn chỉ định.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Người nhận</b><span>Tên và số điện thoại 10 số. Tự điền từ tin nhắn, lead, đơn web hoặc khách cũ.</span></li>
+    <li><b>Địa chỉ 3 cấp</b><span>Tỉnh/TP, Quận/Huyện, Phường/Xã chọn từ danh sách, cấp dưới lọc theo cấp trên. Thêm số nhà, tên đường.</span></li>
+    <li><b>Sản phẩm</b><span>Thêm được nhiều sản phẩm. Mỗi dòng có phân loại (size, màu), số lượng, giá bán sửa được.</span></li>
+    <li><b>Chọn đơn vị vận chuyển</b><span>Đủ thông tin thì hiện các hãng kèm giá theo bước khối lượng, thời gian giao, phí thu hộ.</span></li>
+    <li><b>Tạo đơn, in label</b><span>Bấm tạo đơn là đẩy sang hãng đã chọn, nhận mã vận đơn, hiện nút In label.</span></li>
+  </ol>
+  <div class="grid2">
+    <div class="box"><h3>Địa chỉ</h3><ul>
+      <li>Ô "Dán địa chỉ khách gửi" tự tách ra tỉnh, quận, phường, số nhà. Phần chưa chắc chắn để trống cho nhân viên chọn, kèm dòng nhắc còn thiếu gì.</li>
+      <li>Đổi tỉnh thì xóa quận và phường đã chọn, đổi quận thì xóa phường, để không lưu địa chỉ sai cấp.</li>
+      <li>Hiểu được cách viết tắt hay gặp: "Q.1", "P. Bến Nghé", "TP.HCM", gõ không dấu.</li>
+    </ul></div>
+    <div class="box"><h3>Sản phẩm và giá</h3><ul>
+      <li>Nút "Thêm sản phẩm", mỗi dòng xóa được. Sản phẩm có size, màu thì bắt buộc chọn trước khi tạo đơn.</li>
+      <li>Giá bán mặc định là giá niêm yết, sửa được. Dòng nào sửa giá thì hiện mức tăng, giảm so với giá niêm yết.</li>
+      <li>Tổng tiền: tiền hàng + phí ship thu khách − giảm giá. Đơn đã thanh toán trước thì tiền thu hộ bằng 0.</li>
+    </ul></div>
+    <div class="box"><h3>Đơn vị vận chuyển và bước giá</h3><ul>
+      <li>Chỉ hiện khi đã đủ: người nhận, địa chỉ 3 cấp, sản phẩm. Lead phải có kết quả gọi "đồng ý mua".</li>
+      <li>Giá tính theo bước khối lượng (500 g đầu, mỗi 500 g tiếp theo) và theo vùng từ kho lấy hàng: nội tỉnh, nội miền, liên miền. Cộng phí thu hộ nếu hãng có thu.</li>
+      <li>Sắp theo giá, gắn nhãn "Rẻ nhất", "Nhanh nhất". Hãng đang chọn hiện bảng bước giá, tô dòng ứng với khối lượng đơn.</li>
+      <li>Bản thật lấy giá từ API báo giá của từng hãng, không tự tính.</li>
+    </ul></div>
+    <div class="box"><h3>Tạo đơn và in label</h3><ul>
+      <li>"Tạo đơn và đẩy sang …": tạo đơn, gửi sang hãng, nhận mã vận đơn, khung chuyển sang trạng thái đã tạo đơn với nút <b>In label</b>.</li>
+      <li>"Lưu đơn, đẩy vận chuyển sau": đơn vào mục Chờ đẩy vận chuyển, đẩy từng đơn hoặc cả loạt sau. Đơn đã đẩy cũng có nút In label ở đó.</li>
+      <li>Label gồm hãng, mã vạch, người gửi, người nhận, hàng, tiền thu hộ, ghi chú. Bản thật tải file PDF label của hãng (khổ A6) để in máy in nhiệt.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt</h3><ul>
+      <li>Từ 01/07/2025 địa chỉ hành chính chỉ còn 2 cấp (tỉnh/thành, phường/xã). Giữ 3 cấp như thiết kế này, hay lưu cả hai và chuyển đổi khi gửi hãng?</li>
+      <li>Kho lấy hàng ở đâu, có mấy kho? Dùng những hãng nào, đã có tài khoản kết nối chưa?</li>
+      <li>Nhân viên được giảm giá tối đa bao nhiêu? Giảm quá mức thì có cần quản lý duyệt không?</li>
+      <li>Phí ship mặc định thu khách bao nhiêu, hay miễn phí? Khổ label in là A6, A7 hay A5?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Chi tiết kênh</span>
+    <h2>Facebook</h2>
+    <p>Kênh Facebook có 3 phần: <b>Hội thoại</b> để tư vấn và chốt đơn, <b>Bài viết &amp; Live</b> để quản lý bình luận, <b>Cấu hình Facebook</b> để bật/tắt tính năng và cài tin nhắn. Bố cục bám theo cách shop đang làm việc hằng ngày trên công cụ quản lý Fanpage, nhưng giao diện là của hệ thống mình.</p>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Hội thoại</h3><ul>
+      <li>Gom tin nhắn Messenger và bình luận của mọi Fanpage vào một danh sách.</li>
+      <li>Khung giữa hiện bối cảnh: khách đến từ quảng cáo nào (tên, mã quảng cáo, nội dung) hoặc bình luận ở bài nào.</li>
+      <li>Bên phải có 2 thẻ: <b>Tạo đơn</b> và <b>Thông tin khách</b> (SĐT kèm nhà mạng, ghi chú nội bộ, đơn cũ, thẻ, người phụ trách).</li>
+      <li>Trạng thái đơn trong hội thoại: Mới → Xác nhận, hoặc Hủy.</li>
+    </ul></div>
+    <div class="box"><h3>Lọc tin nhắn</h3><ul>
+      <li>Tìm theo tên, nội dung, số điện thoại.</li>
+      <li>Lọc nhanh: chưa xử lý, có SĐT, chưa có SĐT, từ quảng cáo, bình luận.</li>
+      <li>Lọc thêm: theo thẻ, theo Fanpage, theo nhân viên, theo khoảng ngày, theo quảng cáo.</li>
+    </ul></div>
+    <div class="box"><h3>Thẻ hội thoại</h3><ul>
+      <li>Bộ thẻ màu do shop tự đặt: Tư vấn màu, Câu hỏi, Mua hàng, Đã gửi, Hết hàng, Trả hàng.</li>
+      <li>Thanh thẻ nằm ngay trên ô trả lời, bấm 1 lần để gắn hoặc gỡ.</li>
+      <li>Dùng để lọc và thống kê lý do khách nhắn.</li>
+    </ul></div>
+    <div class="box"><h3>Tin nhắn mẫu</h3><ul>
+      <li>Gõ "/" và mã mẫu (<code>/gia</code>, <code>/size</code>) để chèn câu trả lời soạn sẵn.</li>
+      <li>Biến tự điền như <code>{ten_khach}</code>. Mẫu có thể kèm ảnh sản phẩm.</li>
+      <li>Thêm, sửa, xóa mẫu trong Cấu hình Facebook.</li>
+    </ul></div>
+    <div class="box"><h3>Tin nhắn tự động</h3><ul>
+      <li>Chào khi khách nhắn lần đầu, trả lời ngoài giờ làm việc.</li>
+      <li>Tự trả lời bình luận, tự nhắn riêng cho người bình luận.</li>
+      <li>Facebook giới hạn thời gian shop được chủ động nhắn cho khách và số lần nhắn riêng từ một bình luận. Dev cần kiểm tra quy định hiện hành trước khi làm.</li>
+    </ul></div>
+    <div class="box"><h3>Bài viết &amp; Live</h3><ul>
+      <li>Danh sách bài thường, bài quảng cáo và live, kèm số bình luận, số bình luận có SĐT và số đơn ra từ bài.</li>
+      <li>Cài riêng từng bài: tự ẩn bình luận có SĐT, tự trả lời, tự nhắn riêng, gắn sản phẩm.</li>
+      <li>Khi live: cài cú pháp chốt (ví dụ <code>chốt [mã] [size] [màu]</code>). Bình luận đúng cú pháp được đánh dấu và xếp theo thứ tự ai chốt trước, để chia hàng khi sắp hết.</li>
+      <li>Nút <b>Tạo đơn</b> trên bình luận chuyển bình luận vào Hội thoại, khung chốt điền sẵn.</li>
+    </ul></div>
+    <div class="box"><h3>Cấu hình tính năng</h3><ul>
+      <li>Kết nối nhiều Fanpage, xem trạng thái, kết nối lại khi hết hạn.</li>
+      <li>Bật/tắt từng tính năng: tự nhặt SĐT, nhận diện khách cũ, ẩn bình luận có SĐT, hiện nhà mạng, âm báo.</li>
+      <li>Chọn cách chia hội thoại: ai nhận trước, chia đều, hoặc chia theo Fanpage.</li>
+      <li>Giờ làm việc dùng cho tin nhắn ngoài giờ.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho Facebook</h3><ul>
+      <li>Shop có mấy Fanpage? Nhân viên có chia theo Fanpage không?</li>
+      <li>Khi live, shop đang dùng cú pháp chốt nào?</li>
+      <li>6 thẻ hội thoại hiện tại đã đủ chưa?</li>
+      <li>Đơn ở Facebook có cần bước "Xác nhận" sau khi tạo, hay chốt là xác nhận luôn?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Chi tiết kênh</span>
+    <h2>TikTok</h2>
+    <p>TikTok ở đây là <b>đơn ngoài sàn</b>, không phải TikTok Shop. Đơn đến chủ yếu từ 2 nguồn: <b>tin nhắn (IB)</b> và <b>bình luận trong phiên live</b>. Kênh dùng chung khung với Facebook (Hội thoại, Live &amp; Video, Cấu hình), phần riêng quan trọng nhất là gom bình luận live theo khách.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Đọc bình luận live</b><span>Trong lúc live, hệ thống nhận ra bình luận đặt hàng: mã, size, màu, số lượng.</span></li>
+    <li><b>Gom theo khách</b><span>Mọi bình luận đặt hàng của cùng một khách trong phiên gom thành một đơn nháp. Ví dụ 2 bình luận thành 2 đôi.</span></li>
+    <li><b>Nhận ra khách cũ</b><span>Tài khoản TikTok đã từng mua thì lấy sẵn tên, SĐT, địa chỉ từ đơn trước.</span></li>
+    <li><b>Khách cũ: tạo đơn luôn</b><span>Đã có thông tin giao hàng, không cần xin. Bấm Tạo đơn từng khách hoặc tạo nhanh cả loạt.</span></li>
+    <li><b>Khách mới: nhắn xin thông tin</b><span>Bấm nút nhắn tin để hỏi tên, SĐT, địa chỉ. Khách trả lời thì hiện số đỏ, khung Tạo đơn tự điền.</span></li>
+  </ol>
+  <div class="grid2">
+    <div class="box"><h3>Màn hình phiên live</h3><ul>
+      <li>Mỗi khách một thẻ: tên tài khoản, khách cũ hay mới, các dòng hàng (size, màu, số lượng), tổng tiền, toàn bộ bình luận gốc.</li>
+      <li>Mỗi khách có 2 nút: <b>Tạo đơn</b> mở khung tạo đơn ở cột bên phải, và nút <b>liên hệ qua tin nhắn</b>.</li>
+      <li>Khách cũ: khung tạo đơn điền sẵn tên, SĐT, địa chỉ, sửa được nếu khách muốn giao chỗ khác. Nút <b>Nhắn tin</b> mở hội thoại khi cần trao đổi thêm.</li>
+      <li>Khách mới: nút <b>Nhắn xin thông tin</b> gửi tin hỏi tên, SĐT, địa chỉ. Sau khi nhắn, nút đổi thành <b>Mở tin nhắn</b>.</li>
+      <li>Khách mới có SĐT trong bình luận thì ghi nhận luôn, chỉ hỏi phần còn thiếu.</li>
+      <li>Bình luận hỏi, khen tách riêng xuống dưới, nhưng vẫn có nút Tạo đơn (chọn size, màu) và Nhắn tin.</li>
+      <li><b>Lịch sử nhắn tin</b> hiện ngay trên thẻ khách: tin đã gửi lúc mấy giờ, khách đã trả lời hay chưa. Nhân viên khác nhìn vào là biết khách này đã được nhắn rồi.</li>
+      <li>Ô tích <b>Spam</b> trên từng khách. Khách spam bị làm mờ, không tính vào đơn, không bị nhắn tin hàng loạt.</li>
+      <li><b>Bộ lọc</b>: Chưa nhắn tin, Đã nhắn chưa trả lời, Khách đã trả lời, Đã ra đơn, Spam. Mỗi mục có số đếm.</li>
+    </ul></div>
+    <div class="box"><h3>Khách mới chờ trả lời</h3><ul>
+      <li>Hội thoại ở trạng thái <b>Chờ khách trả lời</b>, chưa tính vào số đỏ vì nhân viên chưa có việc để làm.</li>
+      <li>Khách gửi thông tin: hội thoại chuyển về Mới, hiện số đỏ, khung chốt tự điền tên, SĐT, địa chỉ.</li>
+      <li>Sau đơn đầu, tài khoản TikTok được liên kết với khách, lần live sau thành khách cũ.</li>
+      <li>Có bộ lọc "Từ live" và "Chờ khách trả lời" trong Hội thoại.</li>
+    </ul></div>
+    <div class="box"><h3>Rủi ro kết nối, dev kiểm tra trước</h3><ul>
+      <li>Đọc bình luận live và gửi tin nhắn tự động qua TikTok có thể bị hạn chế, tùy quyền TikTok cấp cho tài khoản. Đây là phần quan trọng nhất của kênh nên cần kiểm tra đầu tiên.</li>
+      <li>Nếu chưa đọc tự động được, phương án tạm: nhân viên nhập nhanh hoặc dán danh sách bình luận vào phiên live, hệ thống vẫn gom theo khách như trên.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho TikTok</h3><ul>
+      <li>Cú pháp khách hay bình luận khi live là gì (ví dụ "H002 39 đen")?</li>
+      <li>Khách mới không trả lời sau bao lâu thì hủy? Có giữ hàng cho khách trong lúc chờ không?</li>
+      <li>Shop có mấy tài khoản TikTok?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Chi tiết kênh</span>
+    <h2>Landing page</h2>
+    <p>Dữ liệu đổ về dưới dạng <b>lead</b>: khách điền form trên landing page. Sales gọi điện, ghi kết quả cuộc gọi, khách đồng ý thì tạo đơn. Mọi landing page dùng chung một công thức. Kênh có 3 phần: <b>Lead</b>, <b>Landing page</b>, <b>Cấu hình landing</b>.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Khách điền form</b><span>Landing page gửi dữ liệu về link nhận dữ liệu của hệ thống.</span></li>
+    <li><b>Lead đổ về</b><span>Hệ thống gộp trùng, kiểm tra SĐT, gắn landing và nguồn quảng cáo. Số đỏ tăng.</span></li>
+    <li><b>Sales gọi</b><span>Bấm gọi, chọn kết quả ngay cạnh nút gọi: đồng ý chốt đơn, hẹn gọi lại (chọn giờ), không nghe máy, thuê bao, từ chối đơn (bắt buộc lý do), số sai.</span></li>
+    <li><b>Tạo đơn</b><span>Khách đồng ý thì kiểm tra thông tin trong khung bên phải và chốt đơn.</span></li>
+    <li><b>Đẩy vận chuyển</b><span>Đơn vào Chờ đẩy vận chuyển như mọi kênh khác.</span></li>
+  </ol>
+  <div class="grid2">
+    <div class="box"><h3>Lead</h3><ul>
+      <li>Danh sách lead với tìm kiếm theo tên, SĐT.</li>
+      <li>Lọc theo kết quả gọi: Chưa gọi, Hẹn gọi lại, Không nghe máy, Thuê bao, Đồng ý, Đã chốt, Đã hủy, Trùng / sai số. Mỗi mục có số đếm.</li>
+      <li><b>Kết quả cuộc gọi nằm ngay cạnh nút Gọi</b>: Đồng ý chốt đơn (mở phần vận chuyển ở khung chốt đơn), Hẹn gọi lại (chọn giờ: 30 phút, 1 giờ, 2 giờ, 17:00, 9:00 sáng mai), Không nghe máy, Thuê bao, Từ chối đơn (bắt buộc chọn lý do), Số sai (chuyển lead sang Đã hủy). Ghi chú cuộc gọi lưu kèm vào lịch sử.</li>
+      <li>Lọc theo landing page. <b>Sắp xếp theo</b>: chưa gọi lên đầu, mới nhất, cũ nhất, hẹn gọi lại lên đầu, theo landing, ít lần gọi nhất.</li>
+      <li>Chi tiết lead: thông tin khách điền, landing, nguồn, chiến dịch, nhà mạng, lịch sử các lần gọi kèm ghi chú và tên người gọi.</li>
+      <li><b>Hủy lead bắt buộc có lý do</b>: chọn trong danh sách (sai số, không có nhu cầu, chê giá, đã mua chỗ khác, trùng, spam, lý do khác). "Lý do khác" bắt buộc ghi chú.</li>
+      <li>Lịch sử lead ghi <b>người hủy, thời gian, lý do</b>. Lead đã hủy khôi phục được, việc khôi phục cũng ghi lại người làm.</li>
+    </ul></div>
+    <div class="box"><h3>Landing page</h3><ul>
+      <li>Danh sách landing: tên, link, sản phẩm, lead hôm nay, tổng lead, số đã chốt, tỉ lệ chốt.</li>
+      <li>Bật/tắt nhận lead từng landing khi ngừng chạy quảng cáo.</li>
+      <li>Thêm landing mới không cần làm lại gì, chỉ gắn chung link nhận dữ liệu.</li>
+    </ul></div>
+    <div class="box"><h3>Cấu hình landing</h3><ul>
+      <li><b>Link nhận dữ liệu</b>: một link chung có mã bảo mật, nút sao chép, giờ nhận lead gần nhất.</li>
+      <li><b>Dữ liệu lấy về</b>: bảng ghép ô trên form với trường trong hệ thống. Họ tên và SĐT bắt buộc, các ô khác bật/tắt được, thêm được ô mới.</li>
+      <li><b>Sắp xếp theo</b> mặc định và cách <b>chia lead</b> cho sales.</li>
+      <li><b>Lọc dữ liệu rác</b>: gộp lead trùng SĐT trong 24 giờ / 3 ngày / 7 ngày, kiểm tra SĐT hợp lệ.</li>
+      <li><b>Kết quả cuộc gọi</b> và số lần không nghe máy thì tự hủy. Nhắc hẹn gọi lại, âm báo lead mới.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho Landing page</h3><ul>
+      <li>Landing page đang làm bằng công cụ nào? (để dev biết cách gắn link nhận dữ liệu)</li>
+      <li>Form trên landing có những ô nào? Có ô địa chỉ, size, màu không?</li>
+      <li>Sales gọi bằng điện thoại cá nhân hay có tổng đài? Có cần ghi âm cuộc gọi không?</li>
+      <li>Chia lead cho sales thế nào? Không nghe máy mấy lần thì hủy?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Chi tiết kênh</span>
+    <h2>Web</h2>
+    <p>Đơn từ website đổ về <b>đã đủ thông tin</b>: sản phẩm, size, màu, địa chỉ, thanh toán. Cách làm giống Landing page: hệ thống tự kiểm tra, nhân viên gọi xác nhận khi cần, rồi <b>duyệt đơn</b>. Hủy đơn bắt buộc có lý do và ghi người hủy. Kênh có 3 phần: <b>Đơn web</b>, <b>Website</b>, <b>Cấu hình web</b>.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Khách đặt trên web</b><span>Website gửi đơn về link nhận đơn ngay khi khách bấm Đặt hàng.</span></li>
+    <li><b>Hệ thống tự kiểm tra</b><span>Tồn kho, địa chỉ, SĐT, trùng đơn, khách từng hoàn hàng, đã thanh toán chưa.</span></li>
+    <li><b>Gọi xác nhận khi cần</b><span>Đơn COD hoặc đơn có cảnh báo thì gọi. Đơn đã thanh toán và đạt hết kiểm tra có thể tự duyệt.</span></li>
+    <li><b>Duyệt hoặc hủy</b><span>Duyệt thì thành đơn. Hủy phải chọn lý do, lịch sử ghi người hủy.</span></li>
+    <li><b>Đẩy vận chuyển, báo về web</b><span>Mã vận đơn và trạng thái được gửi ngược về website.</span></li>
+  </ol>
+
+  <div class="prose"><h3>Tìm hiểu cách đổ đơn từ website về</h3><p>Tùy website làm bằng nền tảng nào mà cách kết nối khác nhau. Có 2 kiểu: <b>webhook</b> (website tự báo ngay khi có đơn, nhanh nhất) và <b>kéo đơn định kỳ</b> (hệ thống hỏi website vài phút một lần, dùng làm dự phòng).</p></div>
+  <div class="tbl-wrap">
+    <table class="spec-tbl">
+      <thead><tr><th>Nền tảng</th><th>Cách đổ đơn về</th><th>Xác thực</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr><td>WooCommerce</td><td>Webhook "Đơn hàng được tạo", có sẵn trong WooCommerce. Hoặc kéo đơn qua REST API.</td><td>Chữ ký HMAC-SHA256 bằng mã bí mật của webhook</td><td>Không cần cài thêm plugin. Shop tự làm được theo hướng dẫn.</td></tr>
+        <tr><td>Shopify</td><td>Webhook sự kiện tạo đơn hàng</td><td>Chữ ký HMAC-SHA256</td><td>Shopify tự gửi lại nếu hệ thống chưa nhận được.</td></tr>
+        <tr><td>Haravan, Sapo Web</td><td>Tạo ứng dụng riêng, đăng ký webhook đơn hàng hoặc kéo đơn qua API</td><td>Theo tài liệu từng nền tảng</td><td>Dev cần đọc tài liệu và có tài khoản thử trước khi hứa.</td></tr>
+        <tr><td>Web tự làm</td><td>Website gọi API của hệ thống khi khách đặt (mẫu dữ liệu có trong Cấu hình web)</td><td>Mã bảo mật trong header</td><td>Linh hoạt nhất, cần dev web làm phần gửi đơn.</td></tr>
+        <tr><td>Dự phòng</td><td>Kéo đơn định kỳ 5 phút, hoặc nhập Excel</td><td>Theo cách kết nối</td><td>Dùng khi webhook lỗi hoặc nền tảng không có webhook.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Những điểm dev phải lo</h3><ul>
+      <li><b>Chống trùng</b>: webhook có thể gửi lại cùng một đơn nhiều lần. Dùng mã đơn web làm khóa.</li>
+      <li><b>Kiểm tra chữ ký</b> mỗi lần nhận, từ chối nếu sai mã bảo mật. Có nhật ký nhận đơn để tra lỗi.</li>
+      <li><b>Ghép mã sản phẩm (SKU)</b> trên web với sản phẩm, size, màu trong hệ thống. SKU chưa ghép thì không tự duyệt.</li>
+      <li><b>Địa chỉ 2 cấp</b>: từ 01/07/2025 địa chỉ hành chính chỉ còn phường/xã và tỉnh/thành. Khách vẫn hay gõ địa chỉ cũ có quận/huyện, nên cần chuyển đổi trước khi đẩy sang đơn vị vận chuyển.</li>
+      <li>Trả lời website thật nhanh khi nhận đơn, xử lý kiểm tra sau, để website không coi là lỗi và gửi lại.</li>
+    </ul></div>
+    <div class="box"><h3>Màn hình Đơn web</h3><ul>
+      <li>Lọc: Chờ xác nhận, Cần kiểm tra, Hẹn gọi lại, Không nghe máy, Thuê bao, Khách đã xác nhận, Đã duyệt, Đã hủy. Lọc theo website, tìm theo mã đơn, tên, SĐT.</li>
+      <li>Kết quả gọi xác nhận nằm ngay cạnh nút "Gọi xác nhận", giống Landing page: Đồng ý chốt đơn, Hẹn gọi lại (chọn giờ), Không nghe máy, Thuê bao, Từ chối đơn (bắt buộc lý do), Số sai.</li>
+      <li>Sắp xếp theo: mới nhất, cũ nhất, chờ xác nhận lên đầu, cần kiểm tra lên đầu, giá trị đơn cao nhất, theo website.</li>
+      <li>Chi tiết: kết quả tự kiểm tra, bảng sản phẩm, tạm tính, giảm giá, phí ship, thanh toán, khách, trang đặt, nguồn, lịch sử đơn.</li>
+      <li>Thông tin sửa được trước khi duyệt (ví dụ bổ sung phường/xã).</li>
+    </ul></div>
+    <div class="box"><h3>Cấu hình web</h3><ul>
+      <li>Hướng dẫn kết nối theo từng nền tảng, kèm mẫu dữ liệu cho web tự làm.</li>
+      <li>Link nhận đơn, mã bảo mật, nút <b>Gửi đơn thử</b>, nhật ký nhận đơn (đã nhận, trùng, lỗi chữ ký).</li>
+      <li>Ghép SKU. Quy tắc tự động: tự duyệt đơn đã thanh toán, giữ hàng khi đơn về, chặn trùng, cảnh báo khách hoàn hàng, ngưỡng bắt buộc gọi xác nhận.</li>
+      <li>Đồng bộ ngược: trạng thái đơn, mã vận đơn, tồn kho lên website.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho Web</h3><ul>
+      <li>Website đang làm bằng nền tảng gì? Có mấy website?</li>
+      <li>Có thanh toán online (chuyển khoản, ví) hay chỉ COD?</li>
+      <li>Mã sản phẩm (SKU) trên web đã thống nhất với mã trong hệ thống chưa?</li>
+      <li>Đơn COD từ bao nhiêu tiền thì bắt buộc gọi xác nhận? Có muốn tự duyệt đơn đã thanh toán?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Chi tiết kênh · bản tạm</span>
+    <h2>Zalo OA</h2>
+    <p>Kênh Zalo chỉ dùng <b>Zalo Official Account (OA)</b> vì đây là cách kết nối chính thức. <b>Zalo cá nhân không kết nối</b>: Zalo không mở API, công cụ bên thứ ba có thể làm tài khoản bị khóa. Kênh dùng chung khung với Facebook và có 3 phần: <b>Hội thoại</b>, <b>Thông báo ZNS</b>, <b>Cấu hình Zalo OA</b>.</p>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Hội thoại OA</h3><ul>
+      <li>Tin nhắn khách gửi vào OA đổ về, có số đỏ, thẻ hội thoại, tin nhắn mẫu, khung chốt đơn giống Facebook.</li>
+      <li>Biết khách đã <b>quan tâm OA</b> hay chưa, và đến từ đâu (quét QR trên gói hàng, link trên website…). Có bộ lọc theo quan tâm.</li>
+      <li>Khách cũ nhận ra theo SĐT, điền sẵn địa chỉ, hiện số đơn đã mua.</li>
+      <li>Zalo giới hạn thời gian và số tin OA được chủ động nhắn cho khách. Ngoài giới hạn đó thì dùng ZNS.</li>
+    </ul></div>
+    <div class="box"><h3>Thông báo ZNS</h3><ul>
+      <li>Gửi thông báo theo <b>số điện thoại</b>, kể cả khách chưa quan tâm OA. Dùng cho đơn của <b>mọi kênh</b>, không riêng Zalo.</li>
+      <li>Mẫu tự gửi: xác nhận đơn khi chốt, đã gửi hàng kèm mã vận đơn, giao thành công kèm lời mời quan tâm OA.</li>
+      <li>Mỗi mẫu phải được Zalo duyệt. Trạng thái mẫu: đã duyệt, chờ duyệt, cần sửa. Chỉ mẫu đã duyệt mới bật tự gửi được.</li>
+      <li>Nhật ký gửi: giờ, SĐT (che bớt số), mẫu, đơn, kết quả. Thất bại thì ghi lý do, ví dụ SĐT chưa dùng Zalo.</li>
+    </ul></div>
+    <div class="box"><h3>Cấu hình Zalo OA</h3><ul>
+      <li>Kết nối OA, xem trạng thái, kết nối lại khi hết hạn.</li>
+      <li>Bật/tắt tự nhặt SĐT, nhận diện khách cũ, nhà mạng, âm báo. Tin nhắn mẫu, chào khi nhắn lần đầu, trả lời ngoài giờ. Thẻ hội thoại, chia hội thoại.</li>
+      <li><b>Kéo khách sang OA</b>: mã QR và link OA để in lên gói hàng, mời quan tâm trong tin ZNS, tặng mã giảm giá khi quan tâm.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho Zalo</h3><ul>
+      <li>Shop đã có Zalo OA chưa? OA đã xác thực chưa? (Muốn dùng API và ZNS cần OA đã xác thực.)</li>
+      <li>Có dùng ZNS không? Ngân sách mỗi tháng bao nhiêu (phí theo tin)?</li>
+      <li>Muốn gửi những thông báo nào: xác nhận đơn, đã gửi hàng, giao thành công, nhắc thanh toán?</li>
+      <li>Khách đang ở Zalo cá nhân: tạm thời xử lý tay, hay cần thêm tính năng dán tin nhắn để tạo đơn nhanh?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Quy tắc</span>
+    <h2>Số đỏ ở góc kênh</h2>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Khi nào tăng</h3><ul>
+      <li>Có hội thoại mới, hoặc khách nhắn thêm vào một hội thoại đã xong.</li>
+      <li>Có lead mới từ landing page, có đơn mới từ web.</li>
+      <li>Tăng ngay khi dữ liệu về, trong vòng vài giây, không cần tải lại trang.</li>
+    </ul></div>
+    <div class="box"><h3>Khi nào giảm</h3><ul>
+      <li>Chốt đơn thành công.</li>
+      <li>Đánh dấu "Không có đơn", hủy lead hoặc hủy đơn.</li>
+      <li>Chỉ mở ra xem thì <b>chưa</b> giảm. Mục đó chuyển sang "Đang xử lý" để người khác biết đã có người nhận.</li>
+    </ul></div>
+    <div class="box"><h3>Hiển thị</h3><ul>
+      <li>Số nằm ở góc trên bên phải biểu tượng kênh. Trên 99 thì hiện 99+.</li>
+      <li>Menu Bán hàng hiện tổng số của các kênh.</li>
+      <li>Kênh bị mất kết nối (hết hạn đăng nhập) hiện dấu cảnh báo vàng thay vì số.</li>
+    </ul></div>
+    <div class="box"><h3>Theo người dùng</h3><ul>
+      <li>Nhân viên chỉ thấy số của những kênh mình được giao.</li>
+      <li>Quản lý thấy toàn bộ các kênh.</li>
+      <li>Tùy chọn: âm báo và số trên tab trình duyệt khi có việc mới.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Trạng thái</span>
+    <h2>Vòng đời của một việc</h2>
+    <p>Hai trạng thái viền đỏ là những trạng thái được đếm vào số đỏ.</p>
+  </div>
+  <div class="states">
+    <span class="st red">Mới</span><span class="arr">→</span>
+    <span class="st red">Đang xử lý</span><span class="arr">→</span>
+    <span class="st">Đã chốt</span><span class="arr">→</span>
+    <span class="st">Đã đẩy vận chuyển</span><span class="arr">→</span>
+    <span class="st">Đang giao</span><span class="arr">→</span>
+    <span class="st ok">Giao thành công</span><span class="arr">/</span><span class="st mute">Hoàn hàng</span>
+  </div>
+  <div class="states"><span class="note">Nhánh dừng:</span><span class="st mute">Không có đơn</span><span class="st mute">Hủy lead</span><span class="st mute">Hủy đơn</span></div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Sau khi chốt</span>
+    <h2>Đẩy qua đơn vị vận chuyển</h2>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Thao tác</h3><ul>
+      <li>Đơn đã chốt vào danh sách "Chờ đẩy vận chuyển", dùng chung cho mọi kênh.</li>
+      <li>Chọn đơn vị vận chuyển cho từng đơn, hoặc dùng đơn vị mặc định.</li>
+      <li>Đẩy từng đơn hoặc chọn nhiều đơn rồi đẩy một lần.</li>
+      <li>Nhận mã vận đơn và phí ship thật, lưu vào đơn. In được phiếu gửi hàng.</li>
+    </ul></div>
+    <div class="box"><h3>Khi có lỗi</h3><ul>
+      <li>Đơn vị vận chuyển từ chối (sai địa chỉ, ngoài vùng giao): đơn ở lại danh sách chờ, hiện rõ lý do.</li>
+      <li>Sửa thông tin rồi đẩy lại, không phải tạo đơn mới.</li>
+      <li>Hủy đơn sau khi đã đẩy: hệ thống gửi lệnh hủy vận đơn sang đơn vị vận chuyển.</li>
+      <li>Trạng thái giao hàng cập nhật ngược về đơn (đang giao, đã giao, hoàn).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Cho dev</span>
+    <h2>Dữ liệu cần lưu</h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Bảng</th><th>Thông tin chính</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr><td><b>Kênh bán</b></td><td>Loại kênh, tên (Fanpage A, Zalo OA B…), trạng thái kết nối, mã kết nối</td><td>Một loại kênh có thể có nhiều tài khoản (nhiều Fanpage)</td></tr>
+        <tr><td><b>Hội thoại</b></td><td>Kênh, khách, nhân viên đang xử lý, trạng thái, thời điểm tin cuối</td><td>Dùng cho Facebook, TikTok, Zalo</td></tr>
+        <tr><td><b>Tin nhắn</b></td><td>Hội thoại, chiều gửi (khách/shop), nội dung, thời gian, mã tin gốc của nền tảng</td><td>Dựa vào mã tin gốc để không lưu trùng khi nền tảng gửi lại</td></tr>
+        <tr><td><b>Lead</b></td><td>Landing page, họ tên, số điện thoại, sản phẩm quan tâm, nguồn quảng cáo, lịch sử gọi</td><td>Dùng cho Landing page</td></tr>
+        <tr><td><b>Khách hàng</b></td><td>Số điện thoại, tên, địa chỉ, các tài khoản liên kết (Facebook, Zalo, TikTok)</td><td>Gộp khách theo số điện thoại</td></tr>
+        <tr><td><b>Đơn hàng</b></td><td>Mã đơn, kênh nguồn, nguồn gốc (hội thoại, lead hay đơn web), khách, sản phẩm, phí ship, tiền thu hộ, trạng thái, người chốt</td><td>Luôn biết đơn đến từ kênh nào, ai chốt</td></tr>
+        <tr><td><b>Vận đơn</b></td><td>Đơn hàng, đơn vị vận chuyển, mã vận đơn, phí, trạng thái giao, lỗi nếu có</td><td>Một đơn có thể có nhiều lần đẩy (lần lỗi, lần thành công)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Trường hợp đặc biệt</span>
+    <h2>Những tình huống dev cần xử lý</h2>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Một khách, nhiều kênh</h3><p>Khách nhắn cả Facebook lẫn Zalo. Hệ thống gộp theo số điện thoại và cảnh báo "Khách đang có đơn ở kênh Facebook" để không chốt trùng.</p></div>
+    <div class="box"><h3>Hai nhân viên cùng mở</h3><p>Hiện "Lan đang xử lý" cho người thứ hai. Nút chốt bị khóa với người thứ hai, trừ khi quản lý chuyển lại.</p></div>
+    <div class="box"><h3>Lead trùng</h3><p>Khách điền form 2 lần trong 24 giờ. Gộp thành một lead và ghi số lần điền.</p></div>
+    <div class="box"><h3>Khách nhắn sau khi đã chốt</h3><p>Hội thoại hiện lại số đỏ và gắn với đơn cũ, để nhân viên sửa đơn hoặc trả lời.</p></div>
+    <div class="box"><h3>Mất kết nối kênh</h3><p>Hết hạn đăng nhập Fanpage hoặc Zalo OA. Kênh hiện cảnh báo, quản trị viên bấm kết nối lại. Tin trong lúc mất kết nối cần được lấy bù.</p></div>
+    <div class="box"><h3>Khách cũ quay lại</h3><p>Tự điền sẵn tên, số điện thoại, địa chỉ từ đơn trước. Hiện số đơn đã mua.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Nghiệm thu</span>
+    <h2>Thế nào là làm xong</h2>
+  </div>
+  <ul class="checks">
+    <li>Có tin nhắn mới trên Fanpage thì số đỏ của Facebook và của menu Bán hàng tăng trong vòng 5 giây, không cần tải lại trang.</li>
+    <li>Mở kênh nào thì thấy đúng khung chốt đơn của kênh đó. Mọi landing page dùng chung một mẫu.</li>
+    <li>Chốt đơn thì số đỏ giảm 1 và đơn xuất hiện trong "Chờ đẩy vận chuyển".</li>
+    <li>Đẩy đơn thì nhận về mã vận đơn và lưu vào đơn. Lỗi thì hiện rõ lý do và cho đẩy lại.</li>
+    <li>Nền tảng gửi lại cùng một tin nhắn thì hệ thống không tạo trùng.</li>
+    <li>Mọi đơn đều ghi lại kênh nguồn và người chốt, xem được báo cáo số đơn theo kênh.</li>
+    <li>Hai người không thể cùng chốt một hội thoại thành hai đơn.</li>
+    <li>Không hủy được lead nếu chưa chọn lý do. Lịch sử lead luôn cho biết ai hủy, lúc nào, vì sao.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Cần chốt</span>
+    <h2>Câu hỏi trước khi dev bắt tay làm</h2>
+  </div>
+  <ol class="qs">
+    <li>"Chung công thức" ở Landing page nghĩa là mọi landing page dùng chung một mẫu chốt đơn, đúng không?<span>Thiết kế này đang hiểu như vậy.</span></li>
+    <li>Số đỏ giảm khi chốt xong (như thiết kế này), hay giảm ngay khi mở ra đọc?</li>
+    <li>Dùng những đơn vị vận chuyển nào? (GHN, GHTK, Viettel Post, J&amp;T Express…)<span>Mỗi đơn vị cần làm kết nối riêng.</span></li>
+    <li>Có chia hội thoại cho nhân viên không: chia đều tự động, hay ai nhận trước thì làm?</li>
+  </ol>
+</section>
+
+<section>
+  <div class="prose">
+    <span class="eyebrow">Đề xuất</span>
+    <h2>Chia giai đoạn</h2>
+    <p>Làm kênh dễ kết nối trước để có khung chung chạy ổn, rồi mới thêm các kênh chat.</p>
+  </div>
+  <div class="phases">
+    <div class="box"><h3>Giai đoạn 1</h3><p>Web và Landing page (dữ liệu tự đổ về, dễ kết nối nhất). Số đỏ, khung chốt chung, danh sách chờ đẩy, kết nối 1 đơn vị vận chuyển.</p></div>
+    <div class="box"><h3>Giai đoạn 2</h3><p>Facebook và Zalo OA: khung chat, nhặt số điện thoại, câu trả lời nhanh, gộp khách theo số điện thoại, chia việc cho nhân viên.</p></div>
+    <div class="box"><h3>Giai đoạn 3</h3><p>TikTok (sau khi kiểm tra API), thêm đơn vị vận chuyển, cập nhật trạng thái giao, báo cáo theo kênh và theo nhân viên.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+const PRODUCTS=[{id:'p1',n:'Nồi chiên không dầu 6L',p:1290000,w:5200},{id:'p2',n:'Máy xay sinh tố mini',p:450000,w:1500},{id:'p3',n:'Bộ dao inox 5 món',p:390000,w:1800},{id:'p4',n:'Dép H002 (size 38–44)',p:289000,w:450,var:'sc'},{id:'p5',n:'Combo 2 đôi H002',p:499000,w:900,var:'txt'}];
+const CH={
+  fb:{n:'Facebook',m:'FB',mode:'Hộp thư riêng',kind:'chat'},
+  tt:{n:'TikTok',m:'TT',mode:'Hộp thư riêng',kind:'chat'},
+  lp:{n:'Landing page',m:'LP',mode:'Chung một công thức',kind:'lead'},
+  web:{n:'Web',m:'W',mode:'Đơn tự đổ về',kind:'order'},
+  zl:{n:'Zalo',m:'Z',mode:'Hộp thư riêng',kind:'chat'}
+};
+const CARRIERS=['GHN','GHTK','Viettel Post','J&T Express'];
+let seq=1;
+function it(o){return Object.assign({id:'i'+(seq++),status:'moi',msgs:[],calls:0},o)}
+let items=[
+  it({ch:'fb',name:'Ngọc Anh',src:'Tin nhắn Fanpage Dép H002',via:'inbox',time:'09:12',pid:'p4',tags:['mh'],ad:{name:'Dép H002 giảm còn 289k',id:'1202 5459 3901',text:'Hơn 500k giảm còn 289k, miễn phí ship'},msgs:[['kh','Dép H002 còn size 40 màu đen không shop?'],['shop','Dạ còn ạ, giá 289.000đ, miễn phí ship ạ'],['kh','Lấy chị 1 đôi nhé, sđt 0912 345 678, 12 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM']]}),
+  it({ch:'fb',name:'Anh Tuấn',src:'Bình luận bài viết',via:'cmt',post:'Mẫu dép mới về 03/11',time:'09:30',pid:'p4',tags:['ch'],msgs:[['kh','Giá bao nhiêu shop?']]}),
+  it({ch:'fb',name:'Minh Thư',src:'Tin nhắn Fanpage Dép H002',via:'inbox',time:'10:05',pid:'p4',tags:['tv'],ad:{name:'Dép H002 giảm còn 289k',id:'1202 5459 3901',text:'Hơn 500k giảm còn 289k, miễn phí ship'},msgs:[['kh','Dép có màu xanh navy không ạ?']]}),
+  it({ch:'fb',name:'Hoàng Long',src:'Tin nhắn Fanpage Dép H002',via:'inbox',time:'10:21',pid:'p4',tags:['th'],old:1,phone:'0386 222 444',addr:'9 Phan Đình Phùng, P. Quán Thánh, Q. Ba Đình, TP. Hà Nội',msgs:[['kh','Dép hơi chật, đổi sang size 42 được không shop?']]}),
+  it({ch:'tt',name:'Hà Vy',src:'Bình luận video',via:'cmt',post:'Phối đồ với dép H002',time:'08:47',pid:'p4',tags:['ch'],msgs:[['kh','Dép này đi mưa được không shop']]}),
+  it({ch:'tt',name:'Quốc Bảo',src:'Tin nhắn TikTok',via:'inbox',time:'10:18',pid:'p4',qty:2,tags:['mh'],msgs:[['kh','Chốt 2 đôi H002 size 42 ship về Đà Nẵng nha, 0905 111 222, 20 Bạch Đằng, Hải Châu']]}),
+  it({ch:'tt',name:'Thảo Nhi',src:'Tin nhắn TikTok',via:'inbox',time:'10:40',pid:'p4',tags:['tv'],msgs:[['kh','Màu nâu ngoài đời có đậm không ạ?']]}),
+  it({ch:'lp',name:'Trần Thị Mai',phone:'0938 222 333',addr:'56 Võ Văn Tần, Q.3, TP.HCM',pid:'p4',time:'07:55',landing:'lp-h002-sale-11',utm:'Quảng cáo Facebook',camp:'H002_1111',ans:{size:'38',color:'Đen'}}),
+  it({ch:'lp',name:'Lê Văn Hùng',phone:'0977 444 555',pid:'p5',time:'08:20',landing:'lp-h002-combo2',utm:'Quảng cáo TikTok',camp:'COMBO2_T11',ans:{size:'41, 42',color:'Xám'},calls:1,callLog:[{t:'08:40',r:'no',l:'Không nghe máy',note:'',by:'Minh Anh (Sales)'}]}),
+  it({ch:'lp',name:'Phạm Thu Hà',phone:'0868 666 777',pid:'p4',time:'09:41',landing:'lp-h002-sale-11',utm:'Google',camp:'',ans:{size:'39'},calls:1,callback:'14:00',callLog:[{t:'09:50',r:'later',l:'Hẹn gọi lại',note:'Khách đang họp, hẹn 14:00',by:'Thu Trang (Sales)'}]}),
+  it({ch:'lp',name:'Đỗ Quang Minh',phone:'0912 555 888',pid:'p4',time:'10:12',landing:'lp-dep-nam-moi',utm:'Quảng cáo Facebook',camp:'NAM_MOI',dup:2,ans:{size:'43',color:'Nâu',note:'Giao giờ hành chính'}}),
+  it({ch:'lp',name:'Nguyễn Thị Hoa',phone:'0123 45',pid:'p5',time:'10:30',landing:'lp-h002-combo2',utm:'Quảng cáo TikTok',camp:'COMBO2_T11',bad:true}),
+  it({ch:'web',code:'W1042',site:'w1',name:'Nguyễn Hoàng Nam',phone:'0903 888 999',email:'nam.nh@gmail.com',addr:'45 Trần Phú, P. Thạch Thang, Q. Hải Châu, TP. Đà Nẵng',pid:'p4',lines:[{size:'41',color:'Đen',qty:1}],qty:1,ship:30000,pay:'cod',time:'10:02',page:'h002.vn/dep-h002',utm:'Quảng cáo Facebook'}),
+  it({ch:'web',code:'W1043',site:'w1',name:'Lý Thanh Tú',phone:'0987 120 456',email:'tu.ly@outlook.com',addr:'12 Nguyễn Văn Cừ, P. Ngọc Lâm, Q. Long Biên, TP. Hà Nội',pid:'p5',lines:[{size:'40 + 42',color:'Đen + Xám',qty:1}],qty:1,ship:0,disc:20000,coupon:'GIAM20K',pay:'paid',time:'10:25',page:'h002.vn/combo-2-doi',utm:'Google'}),
+  it({ch:'web',code:'W1044',site:'w2',name:'Võ Thị Lan',phone:'0935 777 210',addr:'88 Lê Lợi, Huế',addrWarn:true,pid:'p4',lines:[{size:'38',color:'Nâu',qty:2}],qty:2,ship:30000,pay:'cod',time:'10:48',page:'shop.dep-h002.com/dep-nu',utm:'Zalo'}),
+  it({ch:'web',code:'W1045',site:'w1',name:'Trần Bảo',phone:'0369 444 818',addr:'21 Lý Tự Trọng, P. Bến Thành, TP. Hồ Chí Minh',returns:2,oos:true,pid:'p4',lines:[{size:'42',color:'Xám',qty:3}],qty:3,ship:30000,pay:'cod',time:'11:05',page:'h002.vn/dep-h002',utm:'Quảng cáo TikTok'}),
+  it({ch:'web',code:'W1046',site:'w1',name:'Nguyễn Hoàng Nam',phone:'0903 888 999',addr:'45 Trần Phú, P. Thạch Thang, Q. Hải Châu, TP. Đà Nẵng',dupOf:'W1042',pid:'p4',lines:[{size:'41',color:'Đen',qty:1}],qty:1,ship:30000,pay:'cod',time:'11:12',page:'h002.vn/dep-h002',utm:'Quảng cáo Facebook'}),
+  it({ch:'zl',name:'Cô Lan',src:'Zalo OA',via:'inbox',follow:true,time:'08:10',pid:'p4',tags:['mh'],phone:'0915 123 456',addr:'88 Nguyễn Trãi, P. Thanh Xuân Trung, Q. Thanh Xuân, TP. Hà Nội',old:2,msgs:[['kh','Con ơi lấy cô thêm 1 đôi H002 size 38 màu nâu, giao về nhà như lần trước nha']]}),
+  it({ch:'zl',name:'Đức Minh',src:'Zalo OA',via:'inbox',follow:false,from:'Bấm link OA trên website',time:'09:58',pid:'p4',tags:['ch'],msgs:[['kh','Shop gửi bảng giá với ạ']]}),
+  it({ch:'zl',name:'Hải Yến',src:'Zalo OA',via:'inbox',follow:true,from:'Quét mã QR trên gói hàng',time:'10:37',pid:'p4',tags:['th'],phone:'0912 008 765',addr:'7 Hoàng Diệu, P. Điện Biên, Q. Ba Đình, TP. Hà Nội',old:1,msgs:[['kh','Đôi hôm trước hơi rộng, em đổi sang size 38 được không ạ?']]})
+];
+let orders=[];let ordSeq=1001;
+let cur='fb',sel=null,view='ch',bumped={};
+
+/* ---- Facebook ---- */
+const TAGS=[{id:'tv',n:'Tư vấn màu',c:'--t1'},{id:'ch',n:'Câu hỏi',c:'--t2'},{id:'mh',n:'Mua hàng',c:'--t3'},{id:'dg',n:'Đã gửi',c:'--t4'},{id:'hh',n:'Hết hàng',c:'--t5'},{id:'th',n:'Trả hàng',c:'--t6'}];
+let templates=[
+  {k:'/chao',t:'Chào {ten_khach}, shop có thể giúp gì cho mình ạ?'},
+  {k:'/gia',t:'Dạ dép H002 đang giảm từ 599k còn 289k, miễn phí ship ạ.'},
+  {k:'/size',t:'Dép fullsize 38–44, có màu Đen, Nâu, Xám, Xanh Navy ạ.'},
+  {k:'/xinsdt',t:'{ten_khach} cho em xin SĐT và địa chỉ để em lên đơn nhé.'}
+];
+let posts=[
+  {id:'po1',type:'live',live:true,title:'Live xả kho dép H002 · 20:00 05/11',set:{hide:true,reply:true,inbox:false,syntax:'chốt [mã] [size] [màu]',pid:'p4'},cmts:[
+    {n:'Thanh Hằng',time:'20:04',t:'chốt H002 size 39 đen 0934 567 890'},
+    {n:'Văn Khoa',time:'20:05',t:'giá bao nhiêu vậy shop'},
+    {n:'Bích Ngọc',time:'20:06',t:'H002 nâu 38 còn không'},
+    {n:'Trung Kiên',time:'20:07',t:'lấy 2 đôi size 42 xám, sđt 0977 123 321'},
+    {n:'Mai Phương',time:'20:08',t:'đẹp quá'}]},
+  {id:'po2',type:'ads',title:'Hơn 500k giảm còn 289k, miễn phí ship',set:{hide:true,reply:true,inbox:true,syntax:'',pid:'p4'},cmts:[
+    {n:'Quang Vinh',time:'14:20',t:'ib'},
+    {n:'Thu Trang',time:'15:02',t:'Size 41 còn không shop, 0901 222 999'}]},
+  {id:'po3',type:'post',title:'Mẫu dép mới về 03/11',set:{hide:false,reply:false,inbox:false,syntax:'',pid:'p4'},cmts:[
+    {n:'Anh Tuấn',time:'09:30',t:'Giá bao nhiêu shop?',order:true}]}
+];
+let pages=[{n:'Dép H002 – Fanpage chính',ok:true},{n:'Gia dụng Nhà Xinh',ok:false}];
+let cfg={'c-phone':true,'c-old':true,'c-hide':true,'c-carrier':true,'c-sound':false,'c-first':true,'c-off':true,'c-cmt':true,assign:'free'};
+let fbTab='chat',fbF='all',fbTag='',fbQ='',fbRight='don',curPost='po1';
+
+/* ---- Dùng chung khung cho Facebook và TikTok ---- */
+const SOC={
+  fb:{name:'Facebook',acc:'Fanpage',conn:'Fanpage đã kết nối',me:'Fanpage',post:'bài viết',posts:'Bài viết & Live',list:'Bài viết của Fanpage',normal:'Bài thường',cfg:'Cấu hình Facebook',dm:'Messenger'},
+  tt:{name:'TikTok',acc:'tài khoản TikTok',conn:'Tài khoản TikTok đã kết nối',me:'Shop',post:'video',posts:'Live & Video',list:'Phiên live & video',normal:'Video',cfg:'Cấu hình TikTok',dm:'tin nhắn TikTok'}
+};
+let socCh='fb';const L=()=>SOC[socCh];
+const ST={tt:{fbTab:'chat',fbF:'all',fbTag:'',fbQ:'',fbRight:'don',curPost:'tv1',
+  templates:[
+    {k:'/chao',t:'Chào {ten_khach}, shop có thể giúp gì cho mình ạ?'},
+    {k:'/gia',t:'Dạ H002 đang sale còn 289k, freeship toàn quốc ạ.'},
+    {k:'/size',t:'Dép fullsize 38–44, màu Đen, Nâu, Xám, Xanh Navy ạ.'},
+    {k:'/xinsdt',t:'{ten_khach} để lại SĐT và địa chỉ, shop lên đơn liền ạ.'}],
+  posts:[
+    {id:'tv1',type:'live',live:true,title:'Live săn sale dép H002 · 21:00 05/11',set:{hide:true,reply:true,inbox:false,syntax:'[mã] [size] [màu]',pid:'p4'},cmts:[
+      {n:'linhchi.99',time:'21:02',t:'H002 39 đen'},
+      {n:'tuan.anh.k',time:'21:03',t:'còn màu xám không shop'},
+      {n:'ngocmai_shop',time:'21:04',t:'chốt H002 41 nâu'},
+      {n:'hoangphuc.2k',time:'21:05',t:'lấy 1 đôi 43 navy'},
+      {n:'linhchi.99',time:'21:06',t:'thêm 1 đôi 40 nâu nữa nha'},
+      {n:'minhthu.ng',time:'21:07',t:'H002 38 đen'},
+      {n:'be.cam',time:'21:07',t:'xinh quá trời'},
+      {n:'minhthu.ng',time:'21:08',t:'0909 778 112'},
+      {n:'hoangphuc.2k',time:'21:09',t:'thêm 1 đôi 42 xám'}]},
+    {id:'tv2',type:'live',live:false,title:'Live 03/11 · đã kết thúc',set:{hide:true,reply:true,inbox:false,syntax:'[mã] [size] [màu]',pid:'p4'},done:{'quanghuy.x':'order','linhchi.99':'order'},oid:{'quanghuy.x':'DH0987','linhchi.99':'DH0988'},cmts:[
+      {n:'quanghuy.x',time:'20:15',t:'H002 40 đen'},
+      {n:'linhchi.99',time:'20:21',t:'chốt H002 39 xám'},
+      {n:'thuytien.ng',time:'20:30',t:'giá sao shop'}]},
+    {id:'tv3',type:'post',title:'Phối đồ với dép H002',set:{hide:false,reply:false,inbox:false,syntax:'',pid:'p4'},cmts:[
+      {n:'Hà Vy',time:'08:47',t:'Dép này đi mưa được không shop',order:true}]}],
+  pages:[{n:'@dep.h002.official',ok:true},{n:'@dep.h002.outlet',ok:false}],
+  cfg:{'c-phone':true,'c-old':true,'c-hide':true,'c-carrier':true,'c-sound':false,'c-first':true,'c-off':true,'c-cmt':true,assign:'free'}}};
+SOC.zl={name:'Zalo',acc:'Zalo OA',conn:'Zalo OA đã kết nối',me:'OA',post:'thông báo',posts:'Thông báo ZNS',list:'',normal:'',cfg:'Cấu hình Zalo OA',dm:'Zalo OA'};
+ST.zl={fbTab:'chat',fbF:'all',fbTag:'',fbQ:'',fbRight:'don',curPost:'',
+  templates:[
+    {k:'/chao',t:'Chào {ten_khach}, cảm ơn đã nhắn Dép H002 Official. Shop có thể giúp gì ạ?'},
+    {k:'/gia',t:'Dạ H002 đang 289k/đôi, combo 2 đôi 499k, miễn phí ship ạ.'},
+    {k:'/doisize',t:'Dạ shop đổi size miễn phí trong 7 ngày, {ten_khach} gửi lại mã đơn giúp shop nhé.'},
+    {k:'/xinsdt',t:'{ten_khach} gửi giúp shop SĐT và địa chỉ để lên đơn nhé.'}],
+  posts:[],pages:[{n:'Dép H002 Official',ok:true}],
+  cfg:{'c-phone':true,'c-old':true,'c-carrier':true,'c-sound':false,'c-first':true,'c-off':true,'c-invite':true,'c-gift':false,assign:'free'}};
+const ZNS_T=[
+  {n:'Xác nhận đơn hàng',use:'Khi chốt đơn (mọi kênh)',st:'ok',on:true,t:'Chào {ten_khach}, shop đã nhận đơn {ma_don}: {san_pham}. Tiền thu khi nhận: {tien_cod}.'},
+  {n:'Đã gửi hàng',use:'Khi đẩy vận chuyển',st:'ok',on:true,t:'Đơn {ma_don} đã giao cho {don_vi_vc}, mã vận đơn {ma_van_don}.'},
+  {n:'Giao thành công',use:'Khi giao xong',st:'wait',on:false,t:'Cảm ơn {ten_khach} đã nhận hàng. Quan tâm OA để được đổi size miễn phí.'},
+  {n:'Nhắc chuyển khoản',use:'Đơn chờ thanh toán',st:'no',on:false,t:'Đơn {ma_don} đang chờ thanh toán {so_tien}.',why:'Zalo yêu cầu sửa nội dung'}];
+const ZNS_SAMPLE=[{t:'09:12',ph:'0905111222',tp:'Đã gửi hàng',ref:'DH0991 · GHN83920011',ok:true,m:'Đã gửi'},{t:'08:30',ph:'0868123456',tp:'Xác nhận đơn hàng',ref:'DH0990',ok:false,m:'Thất bại: SĐT chưa dùng Zalo'},{t:'08:02',ph:'0932456789',tp:'Xác nhận đơn hàng',ref:'DH0988',ok:true,m:'Đã gửi'}];
+const maskPh=p=>{const d=String(p).replace(/\D/g,'');return d.length<7?d:d.slice(0,4)+'***'+d.slice(-3)};
+function znsLog(){
+  const out=[];
+  for(const o of orders){const okp=String(o.phone).replace(/\D/g,'').length===10;
+    if(ZNS_T[0].on)out.push({t:'vừa xong',ph:o.phone,tp:'Xác nhận đơn hàng',ref:o.id,ok:okp,m:okp?'Đã gửi':'Thất bại: SĐT không hợp lệ'});
+    if(o.code&&ZNS_T[1].on)out.push({t:'vừa xong',ph:o.phone,tp:'Đã gửi hàng',ref:o.id+' · '+o.code,ok:true,m:'Đã gửi'});}
+  return out.reverse().concat(ZNS_SAMPLE);
+}
+function znsHtml(){
+  const log=znsLog(),sent=log.filter(l=>l.ok).length,fail=log.length-sent;
+  const stp={ok:'<span class="pill ok">Zalo đã duyệt</span>',wait:'<span class="pill doing">Chờ Zalo duyệt</span>',no:'<span class="pill new">Cần sửa</span>'};
+  let h=`<div class="ship"><div class="hint">ZNS gửi thông báo tới khách theo số điện thoại, kể cả khi khách chưa quan tâm OA. Mỗi mẫu phải được Zalo duyệt trước khi dùng, phí tính theo tin theo bảng giá của Zalo.</div>`;
+  h+=`<div class="li-tags"><span class="pill ok">Đã gửi hôm nay: ${sent}</span><span class="pill${fail?' new':''}">Thất bại: ${fail}</span></div>`;
+  h+=`<h3>Mẫu thông báo</h3><div class="tbl-wrap"><table><thead><tr><th>Mẫu</th><th>Nội dung</th><th>Tự gửi khi</th><th>Trạng thái</th><th>Bật</th></tr></thead><tbody>${ZNS_T.map((z,ix)=>`<tr><td><b>${esc(z.n)}</b></td><td>${esc(z.t)}</td><td>${esc(z.use)}</td><td>${stp[z.st]}${z.why?`<br><span class="note">${esc(z.why)}</span>`:''}</td><td><input type="checkbox" class="tog" data-zns="${ix}"${z.on?' checked':''}${z.st!=='ok'?' disabled':''} aria-label="Tự gửi mẫu ${esc(z.n)}"></td></tr>`).join('')}</tbody></table></div><div class="acts"><button class="btn" data-act="zns-new" type="button" style="flex:none">＋ Tạo mẫu mới, gửi Zalo duyệt</button></div>`;
+  h+=`<h3>Nhật ký gửi</h3><div class="tbl-wrap"><table><thead><tr><th>Giờ</th><th>SĐT</th><th>Mẫu</th><th>Đơn</th><th>Kết quả</th></tr></thead><tbody>${log.map(l=>`<tr><td class="num">${esc(l.t)}</td><td class="num">${maskPh(l.ph)}</td><td>${esc(l.tp)}</td><td class="code">${esc(l.ref)}</td><td class="${l.ok?'log-ok':'log-err'}">${esc(l.m)}</td></tr>`).join('')}</tbody></table></div><div class="hint">Chốt hoặc đẩy vận chuyển một đơn ở bất kỳ kênh nào, nhật ký sẽ có thêm dòng mới.</div></div>`;
+  return h;
+}
+function socSave(){ST[socCh]={fbTab,fbF,fbTag,fbQ,fbRight,curPost,templates,posts,pages,cfg};}
+function socLoad(ch){if(ch===socCh)return;socSave();socCh=ch;({fbTab,fbF,fbTag,fbQ,fbRight,curPost,templates,posts,pages,cfg}=ST[ch]);}
+
+/* ---- TikTok: gom bình luận live theo khách ---- */
+const KNOWN={
+  'linhchi.99':{name:'Nguyễn Linh Chi',phone:'0932 456 789',addr:'21 Hai Bà Trưng, P. Bến Nghé, Q.1, TP.HCM',n:3},
+  'ngocmai_shop':{name:'Trần Ngọc Mai',phone:'0978 202 303',addr:'102 Lạch Tray, P. Lạch Tray, Q. Ngô Quyền, TP. Hải Phòng',n:1}
+};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function parseCmt(t){const sz=t.match(/(^|\D)(3[89]|4[0-4])(?!\d)/),cl=t.match(/đen|nâu|xám|navy|xanh/i),q=t.match(/(\d+)\s*đôi/i);
+  if(!sz||!/chốt|lấy|thêm|H\d{3}|đôi/i.test(t))return null;return {size:sz[2],color:cl?cl[0]:'chưa rõ màu',qty:q?+q[1]:1};}
+function liveGroups(p){const g={};for(const c of p.cmts){const x=g[c.n]=g[c.n]||{n:c.n,cmts:[],lines:[],phone:''};x.cmts.push(c);const l=parseCmt(c.t);if(l)x.lines.push(l);const ph=c.t.match(PHONE_RE);if(ph)x.phone=ph[0];}return Object.values(g);}
+const qtyOf=g=>g.lines.reduce((s,l)=>s+l.qty,0);
+const lq=(p,g)=>g.lines.length?qtyOf(g):(+(((p.lf||{})[g.n]||{}).qty)||1);
+const short=s=>s.length>90?s.slice(0,88)+'…':s;
+function msgState(p,g){
+  const id=p.conv&&p.conv[g.n],n=id&&items.find(x=>x.id===id);if(!n)return {sent:[],reply:null};
+  const rest=n.msgs.slice(n.base||0),fi=rest.findIndex(m=>m[0]==='shop');if(fi<0)return {sent:[],reply:null};
+  const rp=rest.slice(fi).filter(m=>m[0]==='kh');return {sent:rest.filter(m=>m[0]==='shop'),reply:rp.length?rp[rp.length-1]:null};
+}
+function liveStat(p,g){if(p.spam&&p.spam[g.n])return 'spam';if(p.done&&p.done[g.n]==='order')return 'order';const m=msgState(p,g);return m.reply?'replied':m.sent.length?'waiting':'nosent';}
+function liveCard(p,g,pr){
+  const k=KNOWN[g.n],d=p.done[g.n],buy=g.lines.length,q=qtyOf(g),sp=p.spam[g.n],ms=msgState(p,g);
+  const lf=(p.lf||{})[g.n],gotInfo=!k&&!!lf&&!!lf.lines&&String(lf.phone||'').replace(/\D/g,'').length===10&&addrDone(lf.adr);
+  let h=`<div class="lg${buy?'':' quiet'}${p.liveSel===g.n?' sel':''}${sp?' spam':''}"><div class="li-r"><span class="li-tags" style="align-items:center"><b>@${esc(g.n)}</b>${k?`<span class="pill ok">Khách cũ · ${k.n} đơn</span>`:buy?'<span class="pill doing">Khách mới</span>':''}${d==='order'?'<span class="pill ok">Đã ra đơn</span>':''}</span><label class="spamck"><input type="checkbox" data-spam="${esc(g.n)}"${sp?' checked':''}> Spam</label></div>`;
+  if(buy&&!sp)h+=`<div class="lines">${g.lines.map(l=>`<span class="pill">Size ${l.size} · ${esc(l.color)} × ${l.qty}</span>`).join('')}<b class="num">${q} đôi · ${money(pr.p*q)}</b></div>`;
+  h+=`<div class="cm-list">${g.cmts.map(c=>`<span><span class="time">${c.time}</span>  ${esc(c.t)}</span>`).join('')}</div>`;
+  if(sp)return h+'<div class="hint">Đã đánh dấu spam: không tính vào đơn, không nhắn tin tự động. Bỏ tích để khôi phục.</div></div>';
+  if(buy)h+=k?`<div class="flag ok">Giao đến: ${esc(k.name)} · ${esc(k.phone)} · ${esc(k.addr)} (lấy từ đơn trước)</div>`:gotInfo?`<div class="flag ok">Giao đến: ${esc(lf.name)} · ${esc(lf.phone)} · ${esc(addrText(lf.adr))} (khách gửi qua tin nhắn)</div>`:`<div class="flag">${g.phone?'Có SĐT '+esc(g.phone)+' trong bình luận, còn thiếu tên và địa chỉ.':'Chưa có thông tin giao hàng.'}</div>`;
+  if(ms.sent.length)h+='<div class="hist"><b>Lịch sử nhắn tin</b>'+ms.sent.map(m=>`<span>✉ <span class="time">${m[2]||''}</span> Đã gửi: ${esc(short(m[1]))}</span>`).join('')+(ms.reply?`<span class="ok">↩ <span class="time">${ms.reply[2]||''}</span> Khách trả lời: ${esc(short(ms.reply[1]))}</span>`:'<span class="wait">Khách chưa trả lời</span>')+'</div>';
+  if(d==='order')h+=`<div class="hint">✓ Đã tạo đơn ${esc(p.oid[g.n])}, nằm trong Chờ đẩy vận chuyển.</div>`;
+  else if(gotInfo)h+='<div class="hint">✓ Khách đã gửi thông tin. Bấm Tạo đơn để lên đơn.</div>';
+  const conv=p.conv&&p.conv[g.n];
+  const msgBtn=conv?`<button class="btn" data-act="live-msg" data-v="${esc(g.n)}" type="button">Mở tin nhắn</button>`:(buy&&!k)?`<button class="btn" data-act="live-ask" data-v="${esc(g.n)}" type="button">Nhắn xin thông tin</button>`:`<button class="btn" data-act="live-msg" data-v="${esc(g.n)}" type="button">Nhắn tin</button>`;
+  h+=`<div class="acts">${d==='order'?'':`<button class="btn${buy?' primary':''}" data-act="live-form" data-v="${esc(g.n)}" type="button" style="flex:none">Tạo đơn</button>`}${msgBtn}</div>`;
+  return h+'</div>';
+}
+function ttLiveCol(p){
+  p.done=p.done||{};p.oid=p.oid||{};p.spam=p.spam||{};const lfil=p.lfil||'all',pr=prod(p.set.pid);
+  const gs=liveGroups(p),st={};for(const g of gs)st[g.n]=liveStat(p,g);
+  const live=gs.filter(g=>st[g.n]!=='spam'),buy=live.filter(g=>g.lines.length),other=live.filter(g=>!g.lines.length);
+  const old=buy.filter(g=>KNOWN[g.n]),nw=buy.filter(g=>!KNOWN[g.n]);
+  const oldTodo=old.filter(g=>!p.done[g.n]).length,newTodo=nw.filter(g=>!p.done[g.n]&&st[g.n]==='nosent').length;
+  const cnt=k=>gs.filter(g=>st[g.n]===k).length;
+  const F=[['all','Tất cả',live.length],['nosent','Chưa nhắn tin',cnt('nosent')],['waiting','Đã nhắn, chưa trả lời',cnt('waiting')],['replied','Khách đã trả lời',cnt('replied')],['order','Đã ra đơn',cnt('order')],['spam','Spam',cnt('spam')]];
+  let h=`<div class="col"><div class="col-h"><span>Gom bình luận theo khách · ${buy.length} khách đặt</span><span>${old.length} khách cũ · ${nw.length} khách mới</span></div><div class="filters"><div class="fchips">${F.map(([k,n,c])=>`<button class="fchip${lfil===k?' on':''}" data-act="live-fil" data-v="${k}" type="button">${n} (${c})</button>`).join('')}</div></div><div class="detail">`;
+  if(lfil==='all'){
+    h+=`<div class="acts"><button class="btn primary" data-act="live-old" type="button"${oldTodo?'':' disabled'} style="flex:none">Tạo đơn nhanh ${oldTodo} khách cũ</button><button class="btn" data-act="live-new" type="button"${newTodo?'':' disabled'}>Nhắn xin thông tin ${newTodo} khách mới</button></div>`;
+    h+=buy.map(g=>liveCard(p,g,pr)).join('');
+    if(other.length)h+='<div class="hint" style="margin-top:4px"><span><b>Bình luận chưa nhận ra đơn</b> (hỏi, khen, chưa có size). Khách vẫn có thể chốt sau khi được tư vấn: bấm Tạo đơn và chọn size, màu.</span></div>'+other.map(g=>liveCard(p,g,pr)).join('');
+  }else{
+    const list=gs.filter(g=>st[g.n]===lfil);
+    h+=list.length?list.map(g=>liveCard(p,g,pr)).join(''):'<div class="empty">Không có khách nào ở mục này.</div>';
+  }
+  return h+'</div></div>';
+}
+function liveFormHtml(p){
+  const hd=p.liveSel,g=liveGroups(p).find(x=>x.n===hd),k=KNOWN[hd];
+  const close='<button class="btn ghost" data-act="live-close" type="button">← Về cài đặt phiên live</button>';
+  if(!g){p.liveSel=null;return `<div class="col form" id="live-form"><div class="empty">Không tìm thấy khách này trong phiên live.</div>${close}</div>`;}
+  const done=p.done&&p.done[hd]==='order',conv=p.conv&&p.conv[hd];
+  const msgBtn=(k||conv)?`<button class="btn" data-act="live-msg" data-v="${esc(hd)}" type="button">${conv?'Mở tin nhắn':'Nhắn tin'}</button>`:`<button class="btn" data-act="live-ask" data-v="${esc(hd)}" type="button">Nhắn xin thông tin</button>`;
+  let h=`<div class="col form" id="live-form"><div class="form-h"><b>${done?'Đơn của':'Tạo đơn cho'} @${esc(hd)}</b><small>${k?'Khách cũ: thông tin giao hàng lấy từ đơn trước, không cần xin':'Khách mới: cần xin tên, SĐT, địa chỉ'}</small></div>`;
+  if(done)return h+orderDoneHtml(orders.find(x=>x.id===p.oid[hd]),p.oid[hd])+`<div class="acts">${msgBtn}</div>${close}</div>`;
+  activeCtx={kind:'live',post:p,hd};
+  if(!g.lines.length)h+='<div class="hint">Bình luận chưa có size. Chọn size, màu, số lượng sau khi tư vấn khách.</div>';
+  return h+`<div id="of-box" class="of-box">${ofBoxHtml(activeCtx)}</div><div class="acts">${msgBtn}</div>${close}</div>`;
+}
+const REPLIES=['Nguyễn Văn Phúc, 0868 321 654, 15 Nguyễn Huệ, P. Bến Nghé, Q.1, TP.HCM','Lê Minh Thư, 0909 778 112, 33 Lê Duẩn, P. Thạch Thang, Q. Hải Châu, TP. Đà Nẵng','Phạm Hải Yến, 0912 008 765, 7 Hoàng Diệu, P. Điện Biên, Q. Ba Đình, TP. Hà Nội'];let repI=0;
+function liveReply(n){
+  if(n.status!=='cho')return;const t=REPLIES[repI++%REPLIES.length];n.msgs.push(['kh',t,now()]);
+  const f=form(n),ph=t.match(PHONE_RE);
+  if(ph){const parts=t.split(ph[0]);f.phone=ph[0];f.name=parts[0].replace(/[,\s]+$/,'');f.raw=(parts[1]||'').replace(/^[,\s]+/,'');applyParse(f);if(recvDone(f))f.ed=false;}
+  n.status='moi';n.time=now();bumped.tt=1;
+  toast(`${n.name} đã gửi thông tin giao hàng. Hội thoại TikTok hiện số đỏ, khung Tạo đơn trong phiên live đã tự điền.`);
+  if(view==='ch'&&cur==='tt')render();else renderNav();
+}
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const open=i=>i.status==='moi'||i.status==='dang';
+const prod=id=>PRODUCTS.find(p=>p.id===id)||PRODUCTS[0];
+const PHONE_RE=/0\d{2,3}[\s.]?\d{3}[\s.]?\d{3,4}/;
+function badgeTxt(n){return n>99?'99+':String(n)}
+function count(ch){return items.filter(i=>i.ch===ch&&open(i)).length}
+
+/* ===== Khung chốt đơn chung cho 5 kênh ngoài sàn ===== */
+/* Danh mục hành chính mẫu (3 cấp: tỉnh/thành, quận/huyện, phường/xã). Bản thật dùng danh mục đầy đủ. */
+const ADMIN=[
+  {n:'TP. Hồ Chí Minh',al:['ho chi minh','hcm','tphcm','sai gon'],r:'nam',d:[
+    {n:'Quận 1',w:['Bến Nghé','Bến Thành','Đa Kao','Nguyễn Thái Bình','Phạm Ngũ Lão']},
+    {n:'Quận 3',w:['Võ Thị Sáu','Phường 9','Phường 14']},
+    {n:'Quận 7',w:['Tân Phong','Tân Phú','Tân Thuận Đông','Phú Mỹ']},
+    {n:'Quận Gò Vấp',w:['Phường 1','Phường 5','Phường 10']},
+    {n:'TP. Thủ Đức',w:['Thảo Điền','An Phú','Linh Trung']}]},
+  {n:'TP. Hà Nội',al:['ha noi'],r:'bac',d:[
+    {n:'Quận Ba Đình',w:['Điện Biên','Kim Mã','Ngọc Hà','Quán Thánh','Trúc Bạch']},
+    {n:'Quận Hoàn Kiếm',w:['Hàng Bạc','Hàng Trống','Tràng Tiền','Lý Thái Tổ','Cửa Nam']},
+    {n:'Quận Thanh Xuân',w:['Thanh Xuân Trung','Khương Mai','Nhân Chính']},
+    {n:'Quận Cầu Giấy',w:['Dịch Vọng','Nghĩa Đô','Yên Hòa']},
+    {n:'Quận Long Biên',w:['Bồ Đề','Ngọc Lâm','Gia Thụy']}]},
+  {n:'TP. Đà Nẵng',al:['da nang'],r:'trung',d:[
+    {n:'Quận Hải Châu',w:['Hải Châu I','Thạch Thang','Phước Ninh','Hòa Cường Bắc']},
+    {n:'Quận Thanh Khê',w:['Chính Gián','Thạc Gián','Tân Chính']},
+    {n:'Quận Sơn Trà',w:['An Hải Bắc','Phước Mỹ','Mân Thái']}]},
+  {n:'Tỉnh Thừa Thiên Huế',al:['thua thien hue','hue'],r:'trung',d:[
+    {n:'TP. Huế',w:['Phú Nhuận','Vĩnh Ninh','Phú Hội']}]},
+  {n:'TP. Hải Phòng',al:['hai phong'],r:'bac',d:[
+    {n:'Quận Hồng Bàng',w:['Hoàng Văn Thụ','Minh Khai','Quang Trung']},
+    {n:'Quận Ngô Quyền',w:['Lạch Tray','Đằng Giang','Cầu Đất']}]},
+  {n:'TP. Cần Thơ',al:['can tho'],r:'nam',d:[
+    {n:'Quận Ninh Kiều',w:['Tân An','An Hòa','Xuân Khánh','An Cư']}]}
+];
+const WH={name:'Kho Dép H002',phone:'0901 234 567',adr:{p:'TP. Hồ Chí Minh',d:'Quận 7',w:'Tân Phú',s:'120 Nguyễn Thị Thập'}};
+const SIZES=['38','39','40','41','42','43','44'],COLORS=['Đen','Nâu','Xám','Xanh Navy'];
+const ZN={noi:'Nội tỉnh',vung:'Nội miền',lien:'Liên miền'};
+/* Bảng giá mẫu theo bước khối lượng: giá 500 g đầu + mỗi 500 g tiếp theo, theo vùng. Bản thật lấy giá từ API của hãng. */
+const SHIPPERS=[
+  {id:'ghn',n:'GHN',pre:'GHN',codRate:0,svc:[
+    {id:'std',n:'Chuẩn',eta:{noi:'1 ngày',vung:'1–2 ngày',lien:'3–4 ngày'},sp:{noi:2,vung:3,lien:5},base:{noi:16500,vung:24000,lien:32000},step:{noi:2500,vung:4000,lien:5000}},
+    {id:'fast',n:'Nhanh',eta:{noi:'Trong ngày',vung:'1 ngày',lien:'2 ngày'},sp:{noi:1,vung:2,lien:3},base:{noi:25000,vung:33000,lien:42000},step:{noi:3000,vung:5000,lien:7000}}]},
+  {id:'ghtk',n:'GHTK',pre:'S',codRate:0,svc:[
+    {id:'road',n:'Đường bộ',eta:{noi:'1 ngày',vung:'2 ngày',lien:'4–5 ngày'},sp:{noi:2,vung:4,lien:6},base:{noi:15000,vung:22000,lien:28000},step:{noi:2500,vung:4500,lien:5000}},
+    {id:'fly',n:'Đường bay',eta:{noi:'1 ngày',vung:'1–2 ngày',lien:'2–3 ngày'},sp:{noi:2,vung:3,lien:4},base:{noi:18000,vung:30000,lien:36000},step:{noi:3000,vung:5000,lien:6000}}]},
+  {id:'vtp',n:'Viettel Post',pre:'VTP',codRate:0.5,svc:[
+    {id:'std',n:'Chuyển phát thường',eta:{noi:'1–2 ngày',vung:'2–3 ngày',lien:'4–5 ngày'},sp:{noi:3,vung:4,lien:6},base:{noi:16000,vung:23000,lien:30000},step:{noi:2000,vung:4000,lien:5000}}]},
+  {id:'jt',n:'J&T Express',pre:'JT',codRate:0.5,svc:[
+    {id:'std',n:'Chuẩn',eta:{noi:'1 ngày',vung:'2 ngày',lien:'3–4 ngày'},sp:{noi:2,vung:4,lien:5},base:{noi:17000,vung:23000,lien:29000},step:{noi:2500,vung:4000,lien:4500}}]}
+];
+const vnorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+const ROMAN={i:'1',ii:'2',iii:'3',iv:'4'};
+function admAl(name,kind){
+  const core=name.replace(/^(TP\.|Thành phố|Quận|Huyện|Thị xã|Phường|Xã|Thị trấn|Tỉnh)\s+/i,'');const c=vnorm(core),out=new Set([vnorm(name)]);
+  if(/^\d+$/.test(c)){if(kind==='d')['quan '+c,'q '+c,'q'+c].forEach(x=>out.add(x));else['phuong '+c,'p '+c,'p'+c].forEach(x=>out.add(x));}
+  else out.add(c);
+  const m=c.match(/^(.*) (i|ii|iii|iv)$/);if(m)out.add(m[1]+' '+ROMAN[m[2]]);
+  return [...out].filter(Boolean);
+}
+for(const P of ADMIN)for(const D of P.d){D.al=admAl(D.n,'d');D.wal=D.w.map(w=>admAl(w,'w'));}
+const hasAl=(T,al)=>al.some(a=>T.includes(' '+a+' '));
+function parseAddr(text){
+  const r={p:'',d:'',w:'',s:''},raw=String(text||'').trim();if(!raw)return r;
+  const segs=raw.split(','),first=segs[0].trim(),house=segs.length>1&&/^\s*(số\s*)?\d/i.test(first);
+  const T=' '+vnorm(house?segs.slice(1).join(','):raw)+' ';
+  const findIn=(P)=>{let D=P.d.find(x=>hasAl(T,x.al)),W='';
+    if(D){const k=D.wal.findIndex(al=>hasAl(T,al));if(k>=0)W=D.w[k];}
+    else{const hits=[];for(const x of P.d)x.wal.forEach((al,k)=>{if(hasAl(T,al))hits.push([x,x.w[k]]);});if(hits.length===1){D=hits[0][0];W=hits[0][1];}}
+    return {D,W};};
+  let P=ADMIN.find(x=>hasAl(T,x.al)),found=P?findIn(P):{D:null,W:''};
+  if(!P){const hits=ADMIN.map(x=>[x,findIn(x)]).filter(([,f])=>f.D);if(hits.length===1){P=hits[0][0];found=hits[0][1];}}
+  if(P){r.p=P.n;if(found.D){r.d=found.D.n;r.w=found.W;}}
+  const Tf=' '+vnorm(first)+' ';
+  const isAdm=ADMIN.some(x=>hasAl(Tf,x.al)||x.d.some(D=>hasAl(Tf,D.al)||D.wal.some(al=>hasAl(Tf,al))));
+  if(house||(segs.length>1&&!isAdm&&/đường|ngõ|hẻm|kiệt|ngách/i.test(first)))r.s=first;
+  return r;
+}
+const wardLabel=w=>!w?'':/^(Phường|Xã|Thị trấn)/.test(w)?w:'P. '+w;
+const addrDone=a=>!!(a&&a.p&&a.d&&a.w&&String(a.s||'').trim());
+const addrText=a=>a?[String(a.s||'').trim(),wardLabel(a.w),a.d,a.p].filter(Boolean).join(', '):'';
+const recvDone=d=>!!String(d.name||'').trim()&&String(d.phone||'').replace(/\D/g,'').length===10&&addrDone(d.adr);
+const RECV_KEYS=['tên người nhận','SĐT đủ 10 số','tỉnh/thành phố','quận/huyện','phường/xã','số nhà, tên đường'];
+function normColor(c){const x=vnorm(c);if(!x)return '';if(x.includes('navy')||x.includes('xanh'))return 'Xanh Navy';if(x.includes('den'))return 'Đen';if(x.includes('nau'))return 'Nâu';if(x.includes('xam'))return 'Xám';return '';}
+function guessVar(t){const s=String(t||'').match(/(^|\D)(3[89]|4[0-4])(?!\d)/),c=String(t||'').match(/đen|nâu|xám|navy|xanh/i);return {size:s?s[2]:'',color:c?normColor(c[0]):''};}
+function mkLine(pid,qty,size,color){const p=prod(pid),l={pid:p.id,qty:qty||1,price:p.p,size:'',color:'',vt:''};
+  if(p.var==='sc'){l.size=SIZES.includes(String(size))?String(size):'';l.color=normColor(color);}
+  else if(p.var==='txt')l.vt=[size?'Size '+size:'',color||''].filter(Boolean).join(' · ');
+  return l;}
+const lineName=l=>{const p=prod(l.pid);return p.var==='sc'?`Dép H002 · size ${l.size||'?'} · ${l.color||'?'}`:p.var==='txt'&&l.vt?`${p.n} (${l.vt})`:p.n;};
+function newDraft(o){const d=Object.assign({name:'',phone:'',raw:'',adr:{p:'',d:'',w:'',s:''},lines:[],ship:25000,disc:0,coupon:'',paid:false,note:'',call:'',zalo:true,car:null,pnote:''},o);if(d.raw)applyParse(d);return d;}
+function applyParse(d){const r=parseAddr(d.raw),got=[],miss=[];
+  d.adr=d.adr||{p:'',d:'',w:'',s:''};
+  if(r.p){d.adr.p=r.p;d.adr.d=r.d;d.adr.w=r.w;}
+  if(r.s)d.adr.s=r.s;
+  [['tỉnh/thành',d.adr.p],['quận/huyện',d.adr.d],['phường/xã',d.adr.w],['số nhà, đường',d.adr.s]].forEach(([n,v])=>(v?got:miss).push(n));
+  d.pnote=!d.raw?'':!r.p&&!r.s?'Chưa nhận diện được địa chỉ, chọn tay bên dưới.':miss.length?'Đã tự điền '+got.join(', ')+'. Còn thiếu '+miss.join(', ')+'.':'Đã tự điền đủ địa chỉ, kiểm tra lại trước khi tạo đơn.';
+}
+function form(i){
+  if(!i.f){
+    if(i.liveRef){i.f=liveDraft(i.liveRef.p,i.liveRef.h);return i.f;}
+    let phone=i.phone||'',raw=i.addr||'';
+    const km=(i.msgs||[]).filter(m=>m[0]==='kh').map(m=>m[1]);
+    if(!phone){for(const t of km){const r=t.match(PHONE_RE);if(r){phone=r[0];const after=t.slice(t.indexOf(r[0])+r[0].length).replace(/^[,\s]+/,'');if(after&&!raw)raw=after;}}}
+    const d=newDraft({name:i.name,phone,raw,ship:i.ship!=null?i.ship:(i.ch==='web'?30000:25000),disc:i.disc||0,coupon:i.coupon||'',paid:i.pay==='paid'});
+    if(i.lines&&i.lines.length)d.lines=i.lines.map(l=>mkLine(i.pid,l.qty,l.size,l.color));
+    else{const g=guessVar(km.join(' ')+(i.ans?' size '+(i.ans.size||'')+' '+(i.ans.color||''):'')),ln=mkLine(i.pid,i.qty||1,g.size,g.color);
+      if(prod(i.pid).var==='txt'&&i.ans)ln.vt=[i.ans.size?'Size '+i.ans.size:'',i.ans.color||''].filter(Boolean).join(' · ');
+      d.lines=[ln];}
+    i.f=d;
+  }
+  return i.f;
+}
+function liveDraft(p,hd){
+  p.lf=p.lf||{};if(p.lf[hd]&&p.lf[hd].lines)return p.lf[hd];
+  const g=liveGroups(p).find(x=>x.n===hd)||{lines:[],phone:''},k=KNOWN[hd];
+  const d=newDraft({name:k?k.name:'',phone:k?k.phone:(g.phone||''),raw:k?k.addr:'',ship:25000});
+  d.lines=g.lines.length?g.lines.map(l=>mkLine(p.set.pid,l.qty,l.size,l.color)):[mkLine(p.set.pid,1)];
+  return p.lf[hd]=d;
+}
+let activeCtx=null;
+function draftOf(ctx){if(!ctx)return null;if(ctx.kind==='live')return liveDraft(ctx.post,ctx.hd);const i=items.find(x=>x.id===ctx.id);return i?form(i):null;}
+const subOf=d=>d.lines.reduce((s,l)=>s+(+l.price||0)*(+l.qty||0),0);
+const qtyAll=d=>d.lines.reduce((s,l)=>s+(+l.qty||0),0);
+const weightOf=d=>d.lines.reduce((s,l)=>s+prod(l.pid).w*(+l.qty||0),0);
+const codOf=d=>d.paid?0:Math.max(0,subOf(d)+(+d.ship||0)-(+d.disc||0));
+function total(f){return codOf(f)}
+const fmtW=w=>w>=1000?(Math.round(w/100)/10).toLocaleString('vi-VN')+' kg':w+' g';
+function zoneOf(a){const P=ADMIN.find(x=>x.n===(a&&a.p));if(!P)return 'lien';if(P.n===WH.adr.p)return 'noi';return P.r===ADMIN.find(x=>x.n===WH.adr.p).r?'vung':'lien';}
+function quotesFor(adr,w,cod){
+  const z=zoneOf(adr),steps=Math.max(0,Math.ceil((w-500)/500)),q=[];
+  for(const c of SHIPPERS)for(const s of c.svc){const ship=s.base[z]+steps*s.step[z],codFee=Math.round(cod*c.codRate/100/100)*100;
+    q.push({cid:c.id,sid:s.id,cn:c.n,sn:s.n,ship,codFee,total:ship+codFee,eta:s.eta[z],sp:s.sp[z],base:s.base[z],step:s.step[z],steps,z,w});}
+  const minT=Math.min(...q.map(x=>x.total)),minS=Math.min(...q.map(x=>x.sp));
+  q.forEach(x=>{x.cheap=x.total===minT;x.fast=x.sp===minS;});
+  return q.sort((a,b)=>a.total-b.total||a.sp-b.sp);
+}
+const quotes=d=>quotesFor(d.adr,weightOf(d),codOf(d));
+function readyIssues(d,ctx){
+  const m=[],a=d.adr||{};
+  if(ctx&&ctx.kind==='item'){const i=items.find(x=>x.id===ctx.id);if(i&&i.ch==='lp'&&d.call!=='ok')m.push('kết quả gọi "Đồng ý chốt đơn"');}
+  if(!String(d.name||'').trim())m.push('tên người nhận');
+  if(String(d.phone||'').replace(/\D/g,'').length!==10)m.push('SĐT đủ 10 số');
+  if(!a.p)m.push('tỉnh/thành phố');else if(!a.d)m.push('quận/huyện');else if(!a.w)m.push('phường/xã');
+  if(!String(a.s||'').trim())m.push('số nhà, tên đường');
+  if(!d.lines.length)m.push('sản phẩm');
+  d.lines.forEach((l,ix)=>{const p=prod(l.pid),n=d.lines.length>1?' (sản phẩm '+(ix+1)+')':'';
+    if(!(+l.qty>=1))m.push('số lượng'+n);
+    if(p.var==='sc'&&(!l.size||!l.color))m.push('size, màu'+n);
+    if(l.price===''||isNaN(+l.price)||+l.price<0)m.push('giá bán'+n);});
+  return m;
+}
+function chgHtml(l){const p=prod(l.pid),pr=+l.price||0;return l.price!==''&&pr!==p.p?`Giá niêm yết ${money(p.p)} · ${pr<p.p?'giảm '+money(p.p-pr):'tăng '+money(pr-p.p)}`:'';}
+function ltHtml(l){return money((+l.price||0)*(+l.qty||0));}
+function lineHtml(l,ix,n){
+  const p=prod(l.pid),L='sản phẩm '+(ix+1);
+  let v='<span class="of-none">Không có</span>';
+  if(p.var==='sc')v=`<div class="of-var"><select id="of-l${ix}-size" data-ofl="size" data-i="${ix}" aria-label="Size ${L}"><option value="">Size</option>${SIZES.map(s=>`<option${s===l.size?' selected':''}>${s}</option>`).join('')}</select><select id="of-l${ix}-color" data-ofl="color" data-i="${ix}" aria-label="Màu ${L}"><option value="">Màu</option>${COLORS.map(s=>`<option${s===l.color?' selected':''}>${s}</option>`).join('')}</select></div>`;
+  else if(p.var==='txt')v=`<input id="of-l${ix}-vt" data-ofl="vt" data-i="${ix}" value="${esc(l.vt)}" placeholder="VD: 40 + 42, Đen + Xám" aria-label="Phân loại ${L}" autocomplete="off">`;
+  return `<div class="of-ln"><div class="of-r1"><select id="of-l${ix}-pid" data-ofl="pid" data-i="${ix}" aria-label="Tên ${L}">${PRODUCTS.map(x=>`<option value="${x.id}"${x.id===l.pid?' selected':''}>${esc(x.n)}</option>`).join('')}</select><b class="of-amt" id="of-lt-${ix}">${ltHtml(l)}</b>${n>1?`<button class="iconx" data-act="of-del" data-v="${ix}" type="button" aria-label="Xóa ${L}">✕</button>`:''}</div><div class="of-r2">${v}<input id="of-l${ix}-qty" type="number" min="1" step="1" data-ofl="qty" data-i="${ix}" value="${esc(l.qty)}" aria-label="Số lượng ${L}"><input id="of-l${ix}-price" type="number" min="0" step="1000" data-ofl="price" data-i="${ix}" value="${esc(l.price)}" aria-label="Giá bán ${L}"></div><div class="of-chg" id="of-chg-${ix}">${chgHtml(l)}</div></div>`;
+}
+function sumHtml(d){const sub=subOf(d),cod=codOf(d),ship=+d.ship||0,disc=+d.disc||0;
+  return `<div class="of-total"><div><span>${d.paid?'Đã thanh toán trước · thu hộ':'Tiền thu hộ (COD)'}</span><small>${qtyAll(d)} sp ${money(sub)} + ship ${money(ship)}${disc?' − giảm '+money(disc)+(d.coupon?' ('+esc(d.coupon)+')':''):''}${d.paid?' · khách đã trả '+money(Math.max(0,sub+ship-disc)):''}</small></div><b>${money(cod)}</b></div>`;}
+function stepTable(x){
+  const rows=[0,1,2].map(k=>[`${fmtW(k*500)} – ${fmtW((k+1)*500)}`,x.base+k*x.step,x.steps===k]);
+  return `<details class="steps-tbl"><summary>Bước giá ${esc(x.cn)} (${ZN[x.z].toLowerCase()}): 500 g đầu ${money(x.base)}, mỗi 500 g tiếp +${money(x.step)}</summary><table><tbody>${rows.map(r=>`<tr${r[2]?' class="on"':''}><td>${r[0]}</td><td class="num">${money(r[1])}</td></tr>`).join('')}<tr${x.steps>2?' class="on"':''}><td>Mỗi 500 g tiếp theo</td><td class="num">+${money(x.step)}</td></tr></tbody></table><div class="note">Đơn ${fmtW(x.w)}: ${money(x.base)} + ${x.steps} × ${money(x.step)} = ${money(x.ship)}${x.codFee?` · phí thu hộ ${money(x.codFee)}`:''}</div></details>`;
+}
+function carRow(x,sel){const on=!!sel&&sel===x;return `<button class="car${on?' on':''}" data-act="of-car" data-v="${x.cid}|${x.sid}" type="button" role="radio" aria-checked="${on}"><span class="radio"></span><span class="car-n"><b>${esc(x.cn)}</b> ${esc(x.sn)}${x.cheap?' <em class="tg ok">Rẻ nhất</em>':''}${x.fast?' <em class="tg">Nhanh nhất</em>':''}</span><span class="car-eta">${esc(x.eta)}</span><span class="fee">${money(x.total)}</span></button>`;}
+function shipHtml(ctx){
+  const d=draftOf(ctx);if(!d)return '';const iss=readyIssues(d,ctx);
+  if(iss.length)return `<div class="of-wait"><b>Vận chuyển:</b> còn thiếu ${esc(iss.join(', '))}.</div>`;
+  const q=quotes(d);if(d.car&&!q.find(x=>x.cid===d.car.c&&x.sid===d.car.s))d.car=null;
+  const sel=d.car&&q.find(x=>x.cid===d.car.c&&x.sid===d.car.s),shown=d.moreCar?q.slice():q.slice(0,3);
+  if(sel&&!shown.includes(sel))shown.push(sel);
+  let h=`<div class="of-sec"><div class="of-sec-h"><b>Vận chuyển</b><span class="note">Từ kho Q.7, TP.HCM · ${ZN[q[0].z]} · ${fmtW(q[0].w)}</span></div><div class="car-list" role="radiogroup" aria-label="Đơn vị vận chuyển">${shown.map(x=>carRow(x,sel)).join('')}</div>`;
+  if(q.length>3)h+=`<button class="of-link" data-act="of-more" type="button" aria-expanded="${!!d.moreCar}">${d.moreCar?'Thu gọn':'Xem thêm '+(q.length-shown.length)+' lựa chọn'}</button>`;
+  if(sel)h+=stepTable(sel);
+  return h+`<button class="btn primary of-go" data-act="of-create" type="button"${sel?'':' disabled'}>${sel?`Tạo đơn, đẩy sang ${esc(sel.cn)} · ${money(sel.total)}`:'Chọn đơn vị vận chuyển để tạo đơn'}</button><button class="of-link of-later" data-act="of-later" type="button">Lưu đơn, đẩy vận chuyển sau</button></div>`;
+}
+function ofBoxHtml(ctx){
+  const d=draftOf(ctx);if(!d)return '';const a=d.adr,P=ADMIN.find(x=>x.n===a.p),D=P&&P.d.find(x=>x.n===a.d);
+  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null;
+  if(d.ed===undefined)d.ed=!recvDone(d);
+  let h='';
+  if(!d.ed){const cr=carrier(d.phone);
+    h+=`<div class="of-card"><div class="of-sec-h"><b>Người nhận</b><button class="of-link" data-act="of-edit" type="button">Sửa</button></div><div><b>${esc(d.name)}</b> · ${esc(d.phone)}${cr?` <span class="pill">${cr}</span>`:''}</div><div class="of-addr">${esc(addrText(a))}</div></div>`;}
+  else{
+    h+=`<div class="of-sec of-first"><div class="of-sec-h"><b>Người nhận</b><button class="of-link" data-act="of-done" type="button">Xong</button></div>`;
+    h+=`<div class="of-g2"><input id="of-name" data-of="name" value="${esc(d.name)}" placeholder="Tên người nhận" aria-label="Tên người nhận" autocomplete="off"><input id="of-phone" data-of="phone" value="${esc(d.phone)}" inputmode="tel" placeholder="Số điện thoại" aria-label="Số điện thoại" autocomplete="off"></div>`;
+    h+=`<div class="of-paste"><input id="of-raw" data-of="raw" value="${esc(d.raw)}" placeholder="Dán địa chỉ khách gửi để tự tách" aria-label="Dán địa chỉ khách gửi để tự tách" autocomplete="off"><button class="btn" data-act="of-parse" type="button">Tách</button></div>`;
+    if(d.pnote)h+=`<div class="hint">${esc(d.pnote)}</div>`;
+    h+=`<div class="of-g2"><select id="of-p" data-of="p" aria-label="Tỉnh / Thành phố"><option value="">Tỉnh / Thành phố</option>${ADMIN.map(x=>`<option${x.n===a.p?' selected':''}>${esc(x.n)}</option>`).join('')}</select><select id="of-d" data-of="d" aria-label="Quận / Huyện"${P?'':' disabled'}><option value="">Quận / Huyện</option>${P?P.d.map(x=>`<option${x.n===a.d?' selected':''}>${esc(x.n)}</option>`).join(''):''}</select></div>`;
+    h+=`<div class="of-g2"><select id="of-w" data-of="w" aria-label="Phường / Xã"${D?'':' disabled'}><option value="">Phường / Xã</option>${D?D.w.map(x=>`<option value="${esc(x)}"${x===a.w?' selected':''}>${esc(wardLabel(x))}</option>`).join(''):''}</select><input id="of-s" data-of="s" value="${esc(a.s)}" placeholder="Số nhà, tên đường" aria-label="Số nhà, tên đường" autocomplete="off"></div></div>`;
+  }
+  h+=`<div class="of-sec"><div class="of-sec-h"><b>Sản phẩm</b><button class="of-link" data-act="of-add" type="button">＋ Thêm sản phẩm</button></div><div class="of-ph" aria-hidden="true"><span>Phân loại</span><span>SL</span><span>Giá bán</span></div>${d.lines.map((l,ix)=>lineHtml(l,ix,d.lines.length)).join('')}</div>`;
+  h+=`<div class="of-g2"><div class="of-fl"><label for="of-ship">Ship thu khách</label><input id="of-ship" data-of="ship" type="number" min="0" step="1000" value="${esc(d.ship)}"></div><div class="of-fl"><label for="of-note">Ghi chú giao hàng</label><input id="of-note" data-of="note" value="${esc(d.note)}" placeholder="Cho xem hàng…" autocomplete="off"></div></div>`;
+  if(it0&&it0.ch==='zl')h+=`<label class="hint" for="of-zalo"><input type="checkbox" id="of-zalo" data-of="zalo" style="width:auto"${d.zalo?' checked':''}> Gửi thông báo xác nhận đơn qua ZNS</label>`;
+  return h+`<div id="of-sum">${sumHtml(d)}</div><div id="of-ship-box">${shipHtml(ctx)}</div>`;
+}
+function ofPartial(){const d=draftOf(activeCtx);if(!d)return;const s=$('#of-sum'),b=$('#of-ship-box');if(s)s.innerHTML=sumHtml(d);if(b)b.innerHTML=shipHtml(activeCtx);}
+function ofFull(focusId){const b=$('#of-box');if(!b)return;b.innerHTML=ofBoxHtml(activeCtx);if(focusId){const el=document.getElementById(focusId);if(el)el.focus();}}
+function ofInput(el){
+  if(el.tagName==='SELECT'||el.type==='checkbox')return;const d=draftOf(activeCtx);if(!d)return;
+  if(el.dataset.of){const k=el.dataset.of;if(k==='s')d.adr.s=el.value;else d[k]=el.value;}
+  else{const ix=el.dataset.i,l=d.lines[+ix];if(!l)return;l[el.dataset.ofl]=el.value;const lt=$('#of-lt-'+ix),cg=$('#of-chg-'+ix);if(lt)lt.innerHTML=ltHtml(l);if(cg)cg.textContent=chgHtml(l);}
+  if(el.dataset.of!=='raw')ofPartial();
+}
+function ofChange(el){
+  const d=draftOf(activeCtx);if(!d)return;
+  if(el.dataset.of){const k=el.dataset.of,v=el.type==='checkbox'?el.checked:el.value;
+    if(k==='p'){d.adr.p=v;d.adr.d='';d.adr.w='';}
+    else if(k==='d'){d.adr.d=v;d.adr.w='';}
+    else if(k==='w')d.adr.w=v;
+    else if(k==='s')d.adr.s=v;
+    else if(k==='raw'){d.raw=v;applyParse(d);}
+    else d[k]=v;
+    if(k==='p'||k==='d'||k==='w'||k==='raw')return ofFull(el.id);
+    return ofPartial();}
+  const l=d.lines[+el.dataset.i];if(!l)return;const k=el.dataset.ofl;l[k]=el.value;
+  if(k==='pid'){const p=prod(l.pid);l.size='';l.color='';l.vt='';l.price=p.p;return ofFull(el.id);}
+  const lt=$('#of-lt-'+el.dataset.i),cg=$('#of-chg-'+el.dataset.i);if(lt)lt.innerHTML=ltHtml(l);if(cg)cg.textContent=chgHtml(l);ofPartial();
+}
+function setCarrier(o,cid,sid){const c=SHIPPERS.find(x=>x.id===cid)||SHIPPERS[0],s=c.svc.find(x=>x.id===sid)||c.svc[0];
+  const q=quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0).find(x=>x.cid===c.id&&x.sid===s.id);
+  Object.assign(o,{cid:c.id,sid:s.id,carrier:c.n,svcName:s.n,fee:q?q.total:0});}
+function pushOrder(o){
+  if(!o.cid){const q=quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0)[0];setCarrier(o,q.cid,q.sid);}
+  const c=SHIPPERS.find(x=>x.id===o.cid);
+  o.code=c.pre+(c.id==='ghn'?Math.random().toString(36).slice(2,10).toUpperCase():String(Math.floor(1e9+Math.random()*9e9)));o.pushedAt=now();
+}
+function createCore(ctx,push){
+  const d=draftOf(ctx);if(!d)return {err:'Không tìm thấy đơn.'};
+  const iss=readyIssues(d,ctx);if(iss.length)return {err:'Còn thiếu: '+iss.join(', ')+'.'};
+  let q=null;if(push){q=d.car&&quotes(d).find(x=>x.cid===d.car.c&&x.sid===d.car.s);if(!q)return {err:'Chọn một đơn vị vận chuyển trước.'};}
+  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null,ch=it0?it0.ch:'tt',id='DH'+(ordSeq++);
+  const o={id,ch,name:String(d.name).trim(),phone:d.phone,addr:addrText(d.adr),adr:Object.assign({},d.adr),lines:d.lines.map(l=>Object.assign({},l,{qty:+l.qty,price:+l.price})),pid:d.lines[0].pid,qty:qtyAll(d),cod:codOf(d),ship:+d.ship||0,w:weightOf(d),note:d.note,carrier:'',code:null,at:now()};
+  if(d.car)setCarrier(o,d.car.c,d.car.s);
+  if(push)pushOrder(o);
+  orders.push(o);
+  if(it0){it0.status='chot';it0.order=id;if(it0.liveRef){const r=it0.liveRef.p;r.done=r.done||{};r.oid=r.oid||{};r.done[it0.liveRef.h]='order';r.oid[it0.liveRef.h]=id;}}
+  else{const P=ctx.post;P.done=P.done||{};P.oid=P.oid||{};P.done[ctx.hd]='order';P.oid[ctx.hd]=id;const ci=P.conv&&P.conv[ctx.hd]&&items.find(x=>x.id===P.conv[ctx.hd]);if(ci&&ci.status!=='chot'){ci.status='chot';ci.order=id;}}
+  return {o,zns:!!(it0&&it0.ch==='zl'&&d.zalo)};
+}
+function createOrder(ctx,push){
+  const r=createCore(ctx,push);if(r.err){toast(r.err);return;}
+  const o=r.o,zns=r.zns?' Đã gửi thông báo ZNS xác nhận đơn.':'';
+  toast(push?`Đã tạo đơn ${o.id} và đẩy sang ${o.carrier}. Mã vận đơn ${o.code}.`+zns:`Đã lưu đơn ${o.id}, đơn nằm trong "Chờ đẩy vận chuyển".`+zns);
+  render();
+}
+function orderDoneHtml(o,id){
+  if(!o)return `<div class="flag ok">Đã chốt đơn ${esc(id||'')}.</div>`;
+  let h=o.code?`<div class="flag ok"><b>Đã tạo đơn ${esc(o.id)} và đẩy sang ${esc(o.carrier)}</b><br>Dịch vụ ${esc(o.svcName||'')} · phí ${money(o.fee||0)}<br>Mã vận đơn <span class="code">${esc(o.code)}</span></div>`:`<div class="flag">Đã lưu đơn ${esc(o.id)}, đang chờ đẩy vận chuyển.</div>`;
+  h+=`<dl class="kv"><dt>Người nhận</dt><dd>${esc(o.name)} · ${esc(o.phone)}</dd><dt>Địa chỉ</dt><dd>${esc(o.addr||'')}</dd><dt>Hàng</dt><dd>${(o.lines||[]).map(l=>`${esc(lineName(l))} × ${l.qty} · ${money(l.price*l.qty)}`).join('<br>')||esc(prod(o.pid).n)+' × '+o.qty}</dd><dt>Thu hộ</dt><dd>${money(o.cod)}</dd></dl>`;
+  return h+`<div class="acts">${o.code?`<button class="btn primary" data-act="of-label" data-v="${esc(o.id)}" type="button">In label đơn hàng</button>`:`<button class="btn primary" data-act="go-ship" type="button">Mở Chờ đẩy vận chuyển</button>`}</div>`;
+}
+function barsHtml(code){let h='<i style="width:2px"></i><i class="g" style="width:1px"></i><i style="width:1px"></i>';
+  for(const ch of String(code)){const c=ch.charCodeAt(0);h+=`<i style="width:${1+(c%3)}px"></i><i class="g" style="width:${1+((c>>1)%2)}px"></i><i style="width:${1+((c>>2)%3)}px"></i><i class="g" style="width:${1+((c>>3)%2)}px"></i>`;}
+  return h+'<i style="width:1px"></i><i class="g" style="width:1px"></i><i style="width:2px"></i>';}
+function showLabel(id){
+  const o=orders.find(x=>x.id===id);if(!o||!o.code)return;
+  let m=document.getElementById('lbl-modal');if(!m){m=document.createElement('div');m.id='lbl-modal';m.className='lbl-back';document.body.appendChild(m);}
+  m.innerHTML=`<div class="lbl-wrap" role="dialog" aria-modal="true" aria-label="Label đơn ${esc(o.id)}"><div class="lbl"><div class="lbl-h"><b class="lbl-car">${esc(o.carrier)}</b><span>${esc(o.svcName||'')}</span></div><div class="bc" role="img" aria-label="Mã vạch ${esc(o.code)}">${barsHtml(o.code)}</div><div class="lbl-code">${esc(o.code)}</div><div class="lbl-g"><div><small>Người gửi</small><b>${esc(WH.name)}</b><span>${esc(WH.phone)}</span><span>${esc(addrText(WH.adr))}</span></div><div><small>Người nhận</small><b>${esc(o.name)}</b><span>${esc(o.phone)}</span><span>${esc(o.addr||'')}</span></div></div><div class="lbl-items"><small>Nội dung hàng · ${o.qty} sản phẩm · ${fmtW(o.w||0)}</small>${(o.lines||[]).map(l=>`<span>${esc(lineName(l))} × ${l.qty}</span>`).join('')}</div><div class="lbl-f"><div><small>Tiền thu người nhận</small><b class="lbl-cod">${money(o.cod)}</b></div><div><small>Mã đơn shop</small><b>${esc(o.id)}</b><small>Tạo lúc ${esc(o.pushedAt||o.at||'')}</small></div></div><div class="lbl-note">Ghi chú: ${esc(o.note||'Cho xem hàng, không cho thử')}</div></div><div class="lbl-acts"><span class="note">Bản thật tải file label PDF khổ A6 từ ${esc(o.carrier)} để in bằng máy in nhiệt.</span><button class="btn" data-lbl="close" type="button">Đóng</button></div></div>`;
+  m.hidden=false;const c=m.querySelector('[data-lbl="close"]');if(c)c.focus();
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-lbl="close"]')||e.target.id==='lbl-modal'){const m=document.getElementById('lbl-modal');if(m)m.hidden=true;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('lbl-modal');if(m&&!m.hidden)m.hidden=true;}});
+
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,3200)}
+
+function renderNav(){
+  let h='<div class="nav-h">Kênh ngoài sàn</div>';
+  for(const k in CH){const c=count(k);
+    h+=`<button class="navi${view==='ch'&&cur===k?' cur':''}" data-ch="${k}" type="button"><span class="mono">${CH[k].m}${c?`<span class="badge${bumped[k]?' bump':''}">${badgeTxt(c)}</span>`:''}</span><span class="navi-t"><b>${CH[k].n}</b><small>${CH[k].mode}</small></span></button>`;}
+  $('#nav').innerHTML=h;
+  const t=items.filter(open).length;const tb=$('#total-badge');tb.textContent=badgeTxt(t);tb.hidden=!t;
+  if(Object.keys(bumped).length){tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump');}
+  bumped={};
+  const w=orders.filter(o=>!o.code).length;const sc=$('#ship-count');sc.textContent=w;sc.className='pill'+(w?' doing':'');
+  $('#btn-ship').classList.toggle('on',view==='ship');
+}
+
+function statusPill(i){
+  if(i.status==='moi')return '<span class="pill new">Mới</span>';
+  if(i.status==='dang')return '<span class="pill doing">Đang xử lý</span>';
+  if(i.status==='cho')return '<span class="pill doing">Chờ khách trả lời</span>';
+  if(i.status==='chot')return '<span class="pill ok">Đã chốt</span>';
+  return '<span class="pill">'+(CH[i.ch].kind==='chat'?'Không có đơn':'Đã hủy')+'</span>';
+}
+function preview(i){
+  if(CH[i.ch].kind==='chat'){const m=i.msgs[i.msgs.length-1];return (m[0]==='shop'?'Bạn: ':'')+m[1];}
+  if(i.ch==='lp')return i.phone+' · '+prod(i.pid).n;
+  return 'Đơn '+i.code+' · '+prod(i.pid).n;
+}
+
+function renderMain(){
+  if(view==='ship')return renderShip();
+  if(cur==='fb'||cur==='tt'||cur==='zl'){socLoad(cur);return renderFb();}
+  if(cur==='lp')return renderLp();
+  if(cur==='web')return renderWeb();
+  const list=items.filter(i=>i.ch===cur).sort((a,b)=>(open(b)-open(a)));
+  if(!sel||!list.find(i=>i.id===sel)){const f=list.find(open)||list[0];sel=f?f.id:null;}
+  const i=items.find(x=>x.id===sel);
+  if(i&&i.status==='moi'){i.status='dang';}
+  const kind=CH[cur].kind;
+  const label={chat:'Hội thoại',lead:'Lead từ landing page',order:'Đơn từ website'}[kind];
+  let h=`<div class="work"><div class="col"><div class="col-h"><span>${label}</span><span>${count(cur)} cần xử lý</span></div><div class="list">`;
+  for(const x of list){h+=`<button class="li${x.id===sel?' cur':''}${open(x)?'':' done'}" data-sel="${x.id}" type="button"><span class="li-r"><span class="li-n">${x.status==='moi'?'<span class="dot"></span>':''}${esc(x.name)}</span><span class="time">${x.time}</span></span><span class="li-p">${esc(preview(x))}</span><span>${statusPill(x)}</span></button>`;}
+  if(!list.length)h+='<div class="empty">Chưa có gì ở kênh này.</div>';
+  h+='</div></div>';
+  if(!i){h+='<div class="col"><div class="empty">Chọn một mục bên trái.</div></div><div class="col form"></div></div>';$('#main').innerHTML=h;renderNav();return;}
+  h+='<div class="col">'+detail(i)+'</div><div class="col form" id="form">'+formHtml(i)+'</div></div>';
+  $('#main').innerHTML=h;renderNav();
+  const d=document.querySelector('.detail');if(d&&kind==='chat')d.scrollTop=d.scrollHeight;
+}
+
+function detail(i){
+  const k=CH[i.ch].kind;
+  let h=`<div class="col-h"><span>${esc(i.name)} · ${esc(i.src||CH[i.ch].n)}</span>${statusPill(i)}</div><div class="detail">`;
+  if(k==='chat'){
+    if(i.old)h+=`<div class="flag ok">Khách cũ: đã mua ${i.old} đơn. Thông tin giao hàng được điền sẵn từ đơn gần nhất.</div>`;
+    for(const m of i.msgs){let t=esc(m[1]);const r=m[0]==='kh'&&m[1].match(PHONE_RE);if(r)t=t.replace(esc(r[0]),'<span class="phone-hit" title="Đã tự nhặt vào khung chốt">'+esc(r[0])+'</span>');
+      h+=`<div class="bub${m[0]==='shop'?' out':''}"><small>${m[0]==='shop'?'Shop':esc(i.name)}</small>${t}</div>`;}
+    h+='</div><div class="reply"><div class="chips">';
+    for(const q of ['Dạ còn hàng ạ','Chị cho em xin SĐT và địa chỉ nhé','Đơn của mình đã được chốt ạ'])h+=`<button class="chip" data-act="quick" data-q="${esc(q)}" type="button">${q}</button>`;
+    h+=`</div><div class="reply-row"><input id="reply-input" placeholder="Nhập tin trả lời…" autocomplete="off"><button class="btn" data-act="send" type="button">Gửi</button></div><div class="hint">Số điện thoại tô vàng được hệ thống tự nhặt vào khung chốt đơn.</div></div>`;
+    return h;
+  }
+  if(k==='lead'){
+    h+=`<dl class="kv"><dt>Họ tên</dt><dd>${esc(i.name)}</dd><dt>Điện thoại</dt><dd>${esc(i.phone)}</dd><dt>Quan tâm</dt><dd>${esc(prod(i.pid).n)}</dd><dt>Landing page</dt><dd><code>${esc(i.landing)}</code></dd><dt>Nguồn</dt><dd>${esc(i.utm)}</dd><dt>Thời gian</dt><dd>${i.time} hôm nay</dd><dt>Đã gọi</dt><dd>${i.calls} lần</dd></dl>`;
+    h+='<div class="hint">Mọi landing page đổ lead về cùng một dạng này và dùng chung một khung chốt. Thêm landing page mới không cần làm lại khung.</div></div>';
+    return h;
+  }
+  h+=`<dl class="kv"><dt>Mã đơn web</dt><dd><span class="code">${esc(i.code)}</span></dd><dt>Khách</dt><dd>${esc(i.name)} · ${esc(i.phone)}</dd><dt>Địa chỉ</dt><dd>${esc(i.addr)}</dd><dt>Sản phẩm</dt><dd>${esc(prod(i.pid).n)} × 1</dd><dt>Thanh toán</dt><dd>${esc(i.pay)}</dd></dl>`;
+  h+='<div class="flag ok">Còn hàng trong kho · Địa chỉ hợp lệ</div><div class="hint">Đơn web đã đủ thông tin nên không cần chat, chỉ cần duyệt.</div></div>';
+  return h;
+}
+
+function formHtml(i){
+  const f=form(i),k=CH[i.ch].kind,done=!open(i)&&i.status!=='cho';
+  const head={chat:['Khung chốt đơn','Chốt ngay bên cạnh hội thoại '+CH[i.ch].n],lead:['Khung chốt chung cho landing page','Gọi xác nhận, khách đồng ý thì chốt'],order:['Duyệt đơn web','Đơn đã đủ thông tin. Gọi xác nhận nếu cần, rồi duyệt']}[k];
+  activeCtx={kind:'item',id:i.id};
+  let h=`<div class="form-h"><b>${head[0]}</b><small>${head[1]}</small></div>`;
+  if(done){
+    if(i.status==='chot')return h+orderDoneHtml(orders.find(o=>o.id===i.order),i.order);
+    h+=`<div class="flag">${i.cancel?`Đã hủy lúc ${i.cancel.t} bởi ${esc(i.cancel.by)}.<br>Lý do: ${esc(i.cancel.r)}${i.cancel.note?' – '+esc(i.cancel.note):''}`:'Mục này đã đóng.'}</div>`;
+    if((k==='lead'||k==='order')&&i.status==='bo')h+=`<div class="acts"><button class="btn" data-act="lp-restore" type="button">Khôi phục ${k==='order'?'đơn':'lead'}</button></div>`;
+    return h;}
+  if(k==='lead')h+=`<div class="${f.call==='ok'?'flag ok':'hint'}">${f.call==='ok'?'✓ Khách đã đồng ý chốt đơn.':'Gọi khách rồi chọn kết quả ngay cạnh nút Gọi. Chọn "Đồng ý chốt đơn" để mở phần vận chuyển.'}</div>`;
+  if(k==='order'&&f.call==='ok')h+='<div class="flag ok">✓ Khách đã xác nhận đơn qua điện thoại.</div>';
+  if((k==='lead'||k==='order')&&i.cancelOpen)return h+cancelPanel(i);
+  if(i.ch==='tt'&&i.src)h+=`<div class="hint">Nguồn: ${esc(i.src)}${i.post?' · '+esc(i.post):''}. Đơn ghi lại nguồn này để thống kê.</div>`;
+  h+=`<div id="of-box" class="of-box">${ofBoxHtml(activeCtx)}</div>`;
+  h+=`<div class="acts"><button class="btn" data-act="bo" type="button">${k==='chat'?'Không có đơn':k==='lead'?'Hủy lead':'Hủy đơn'}</button></div>`;
+  return h;
+}
+
+function renderShip(){
+  let h='<div class="ship"><div class="col-h" style="padding:0;border:0;min-height:0"><span>Đơn đã chốt từ mọi kênh</span></div>';
+  if(!orders.length){h+='<div class="empty"><b>Chưa có đơn chờ đẩy.</b><span>Vào một kênh bên trái và chốt thử một đơn, đơn sẽ hiện ở đây.</span></div></div>';$('#main').innerHTML=h;renderNav();return;}
+  const waiting=orders.filter(o=>!o.code).length;
+  h+=`<div class="acts"><button class="btn primary" data-act="pushall" type="button"${waiting?'':' disabled'} style="flex:none">Đẩy tất cả ${waiting} đơn chờ</button></div><div class="tbl-wrap"><table><thead><tr><th>Mã đơn</th><th>Kênh</th><th>Người nhận</th><th>Hàng</th><th>COD</th><th>Đơn vị vận chuyển</th><th>Mã vận đơn</th></tr></thead><tbody>`;
+  for(const o of orders){
+    if(!o.code&&!o.cid){const q=quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0)[0];setCarrier(o,q.cid,q.sid);}
+    const qs=o.code?[]:quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0);
+    h+=`<tr><td class="code">${o.id}</td><td>${CH[o.ch].n}</td><td>${esc(o.name)}<br><span class="note">${esc(o.phone)}</span><br><span class="note">${esc(o.addr||'')}</span></td><td>${(o.lines||[]).map(l=>esc(lineName(l))+' × '+l.qty).join('<br>')||esc(prod(o.pid).n)+' × '+o.qty}</td><td class="num">${money(o.cod)}</td><td>${o.code?`${esc(o.carrier)} · ${esc(o.svcName||'')}<br><span class="note">Phí ${money(o.fee||0)}</span>`:`<select data-car="${o.id}" aria-label="Đơn vị vận chuyển cho ${o.id}">${qs.map(q=>`<option value="${q.cid}|${q.sid}"${q.cid===o.cid&&q.sid===o.sid?' selected':''}>${esc(q.cn)} · ${esc(q.sn)} · ${money(q.total)}</option>`).join('')}</select>`}</td><td>${o.code?`<span class="code">${o.code}</span> <span class="pill ok">Đã đẩy</span><br><button class="btn" data-act="of-label" data-v="${o.id}" type="button" style="margin-top:6px">In label</button>`:`<button class="btn" data-act="push" data-o="${o.id}" type="button">Đẩy đơn</button>`}</td></tr>`;}
+  h+='</tbody></table></div><div class="hint">Mã vận đơn và giá ở đây là giả lập. Bản thật lấy giá và mã vận đơn từ API của từng hãng.</div></div>';
+  $('#main').innerHTML=h;renderNav();
+}
+
+function push(o){pushOrder(o);}
+
+const tagDef=id=>TAGS.find(t=>t.id===id);
+const tagHtml=id=>{const t=tagDef(id);return t?`<span class="tag" style="--tc:var(${t.c})">${t.n}</span>`:''};
+const fill=(t,i)=>t.replace(/\{ten_khach\}/g,i.name);
+function carrier(p){const d=String(p||'').replace(/\D/g,'').slice(0,3);
+  if(['086','096','097','098','032','033','034','035','036','037','038','039'].includes(d))return 'Viettel';
+  if(['089','090','093','070','076','077','078','079'].includes(d))return 'Mobifone';
+  if(['088','091','094','081','082','083','084','085'].includes(d))return 'Vinaphone';return '';}
+function sw(id,t,d,on){return `<label class="sw" for="${id}"><span><b>${t}</b><small>${esc(d)}</small></span><input type="checkbox" class="tog" id="${id}" data-sw="${id}"${on?' checked':''}></label>`}
+
+function fbList(){
+  const q=fbQ.trim().toLowerCase();
+  return items.filter(i=>i.ch===socCh).filter(i=>{
+    const ph=!!form(i).phone;
+    if(fbF==='open'&&!open(i))return false;
+    if(fbF==='phone'&&!ph)return false;
+    if(fbF==='nophone'&&ph)return false;
+    if(fbF==='ads'&&!i.ad)return false;
+    if(fbF==='cmt'&&i.via!=='cmt')return false;
+    if(fbF==='live'&&i.via!=='live')return false;
+    if(fbF==='follow'&&!i.follow)return false;
+    if(fbF==='nofollow'&&i.follow)return false;
+    if(fbF==='wait'&&i.status!=='cho')return false;
+    if(fbTag&&!(i.tags||[]).includes(fbTag))return false;
+    if(q&&!(i.name.toLowerCase().includes(q)||String(form(i).phone).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'#')||i.msgs.some(m=>m[1].toLowerCase().includes(q))))return false;
+    return true;}).sort((a,b)=>open(b)-open(a));
+}
+function fbListHtml(list){
+  if(!list.length)return '<div class="empty">Không có hội thoại khớp bộ lọc.</div>';
+  return list.map(x=>`<button class="li${x.id===sel?' cur':''}${open(x)?'':' done'}" data-sel="${x.id}" type="button"><span class="li-r"><span class="li-n">${x.status==='moi'?'<span class="dot"></span>':''}${esc(x.name)}</span><span class="time">${x.time}</span></span><span class="li-p">${esc(preview(x))}</span><span class="li-tags">${statusPill(x)}<span class="pill">${x.via==='cmt'?'Bình luận':x.via==='live'?'Từ live':x.ad?'Quảng cáo':'Tin nhắn'}</span>${form(x).phone?'<span class="pill ok">Có SĐT</span>':''}${x.ch==='zl'?(x.follow?'<span class="pill ok">Đã quan tâm OA</span>':'<span class="pill">Chưa quan tâm OA</span>'):''}${(x.tags||[]).map(tagHtml).join('')}</span></button>`).join('');
+}
+function renderFb(){
+  const live=posts.some(p=>p.live),c=count(socCh);
+  const tabs=[['chat','Hội thoại',c?` <span class="badge inline">${badgeTxt(c)}</span>`:''],['post',L().posts,live?' <span class="pill new">LIVE</span>':''],['cfg',L().cfg,'']];
+  let h='<div class="subtabs" role="tablist">'+tabs.map(([k,n,x])=>`<button class="subtab${fbTab===k?' cur':''}" data-act="fbtab" data-v="${k}" type="button" role="tab" aria-selected="${fbTab===k}">${n}${x}</button>`).join('')+'</div>';
+  h+=fbTab==='chat'?fbChat():fbTab==='post'?fbPosts():fbCfg();
+  $('#main').innerHTML=h;renderNav();
+  const d=document.querySelector('.detail');if(d&&fbTab==='chat')d.scrollTop=d.scrollHeight;
+}
+function fbChat(){
+  const list=fbList();
+  if(!sel||!list.find(i=>i.id===sel)){const f=list.find(open)||list[0];sel=f?f.id:null;}
+  const i=items.find(x=>x.id===sel);
+  if(i&&i.status==='moi')i.status='dang';
+  const F=socCh==='zl'?[['all','Tất cả'],['open','Chưa xử lý'],['phone','Có SĐT'],['nophone','Chưa có SĐT'],['follow','Đã quan tâm OA'],['nofollow','Chưa quan tâm OA']]:socCh==='tt'?[['all','Tất cả'],['open','Chưa xử lý'],['live','Từ live'],['wait','Chờ khách trả lời'],['phone','Có SĐT'],['nophone','Chưa có SĐT']]:[['all','Tất cả'],['open','Chưa xử lý'],['phone','Có SĐT'],['nophone','Chưa có SĐT'],['ads','Từ quảng cáo'],['cmt','Bình luận']];
+  let h=`<div class="work"><div class="col"><div class="filters"><input id="fb-q" placeholder="Tìm tên, nội dung, SĐT…" value="${esc(fbQ)}" autocomplete="off" aria-label="Tìm hội thoại"><div class="fchips">${F.map(([k,n])=>`<button class="fchip${fbF===k?' on':''}" data-act="fbf" data-v="${k}" type="button">${n}</button>`).join('')}</div><select id="fb-tag" aria-label="Lọc theo thẻ"><option value="">Lọc theo thẻ: tất cả</option>${TAGS.map(t=>`<option value="${t.id}"${fbTag===t.id?' selected':''}>${t.n}</option>`).join('')}</select></div><div class="list" id="fb-list">${fbListHtml(list)}</div></div>`;
+  if(!i)return h+'<div class="col"><div class="empty">Chọn bộ lọc khác để xem hội thoại.</div></div><div class="col form"></div></div>';
+  return h+'<div class="col">'+fbDetail(i)+'</div><div class="col form" id="form">'+fbRightHtml(i)+'</div></div>';
+}
+function fbDetail(i){
+  let h=`<div class="col-h"><span>${esc(i.name)} · ${esc(i.src)}</span>${statusPill(i)}</div><div class="detail">`;
+  if(i.ad)h+=`<div class="sysmsg">Khách nhắn từ quảng cáo</div><div class="adcard"><div class="ad-h"><b>${esc(i.ad.name)}</b><small>Mã quảng cáo ${esc(i.ad.id)}</small></div><div class="ad-img">Ảnh / video quảng cáo</div><div class="ad-t">${esc(i.ad.text)}</div></div>`;
+  if(i.ch==='zl')h+=`<div class="sysmsg">${i.follow?'Khách đã quan tâm OA':'Khách chưa quan tâm OA'}${i.from?' · '+esc(i.from):''}</div>`;
+  if(i.post)h+=`<div class="sysmsg">${i.via==='live'?'Gom từ phiên live':'Bình luận trên '+L().post}: ${esc(i.post)}</div>`;
+  for(const m of i.msgs){let t=esc(m[1]);const r=cfg['c-phone']&&m[0]==='kh'&&m[1].match(PHONE_RE);if(r)t=t.replace(esc(r[0]),'<span class="phone-hit" title="Đã tự nhặt vào khung chốt">'+esc(r[0])+'</span>');
+    h+=`<div class="bub${m[0]==='shop'?' out':''}"><small>${m[0]==='shop'?L().me:esc(i.name)}</small>${t}</div>`;}
+  h+='</div><div class="reply"><div class="tagbar" aria-label="Thẻ hội thoại">'+TAGS.map(t=>`<button class="tagbtn${(i.tags||[]).includes(t.id)?' on':''}" style="--tc:var(${t.c})" data-act="fbtag" data-v="${t.id}" type="button" aria-pressed="${(i.tags||[]).includes(t.id)}">${t.n}</button>`).join('')+'</div>';
+  h+='<div class="chips">'+templates.map((t,ix)=>`<button class="chip" data-act="tpl" data-v="${ix}" type="button" title="${esc(fill(t.t,i))}">${esc(t.k)}</button>`).join('')+'</div>';
+  h+=`<div class="reply-row"><input id="reply-input" placeholder="Trả lời từ ${L().me}, gõ /gia để dùng mẫu" autocomplete="off"><button class="btn" data-act="send" type="button">Gửi</button></div><div class="hint">Bấm thẻ màu để phân loại hội thoại. Bấm mã mẫu để gửi tin nhắn mẫu, tên khách tự điền.</div></div>`;
+  return h;
+}
+function fbRightHtml(i){
+  let h=`<div class="rtabs">${[['don','Tạo đơn'],['info','Thông tin khách']].map(([k,n])=>`<button class="subtab${fbRight===k?' cur':''}" data-act="fbr" data-v="${k}" type="button">${n}</button>`).join('')}</div>`;
+  if(fbRight==='don')return h+formHtml(i);
+  const f=form(i),cr=cfg['c-carrier']?carrier(f.phone):'',pd=String(f.phone).replace(/\D/g,'');
+  const hist=orders.filter(o=>pd&&String(o.phone).replace(/\D/g,'')===pd);
+  h+=`<dl class="kv"><dt>Tên</dt><dd>${esc(f.name)}</dd><dt>SĐT</dt><dd>${f.phone?esc(f.phone)+(cr?` <span class="pill">${cr}</span>`:''):'Chưa có'}</dd><dt>Nguồn</dt><dd>${esc(i.ad?'Quảng cáo: '+i.ad.name:i.post?'Bình luận: '+i.post:i.src)}</dd><dt>Thẻ</dt><dd>${(i.tags||[]).map(tagHtml).join(' ')||'Chưa gắn'}</dd><dt>Phụ trách</dt><dd>Bạn (đang xử lý)</dd></dl>`;
+  h+=`<div class="fld"><label for="fb-note">Ghi chú nội bộ</label><textarea id="fb-note" placeholder="Chỉ nhân viên thấy, khách không thấy">${esc(i.note||'')}</textarea></div>`;
+  h+=`<div class="fld"><label>Đơn của khách</label>${hist.map(o=>`<div class="flag ok"><span class="code">${o.id}</span> · ${esc(prod(o.pid).n)} × ${o.qty} · ${money(o.cod)} · ${o.code?'Đã đẩy':'Chờ đẩy'}</div>`).join('')}${i.old&&cfg['c-old']?`<div class="flag ok">Khách cũ: ${i.old} đơn trước đây</div>`:''}${!hist.length&&!i.old?'<div class="hint">Chưa có đơn nào.</div>':''}</div>`;
+  return h;
+}
+function fbPosts(){
+  if(socCh==='zl')return znsHtml();
+  const p=posts.find(x=>x.id===curPost);
+  const typ=x=>x.type==='live'?(x.live?'Đang live':'Live'):x.type==='ads'?'Quảng cáo':L().normal;
+  let h=`<div class="work"><div class="col"><div class="col-h"><span>${L().list}</span></div><div class="list">`;
+  h+=posts.map(x=>`<button class="li${x.id===curPost?' cur':''}" data-act="post" data-v="${x.id}" type="button"><span class="li-n">${esc(x.title)}</span><span class="li-tags"><span class="pill${x.live?' new':''}">${typ(x)}</span><span class="pill">${x.cmts.length} bình luận</span><span class="pill ok">${x.cmts.filter(c=>c.order).length+Object.values(x.done||{}).filter(v=>v==='order').length} đơn</span></span></button>`).join('');
+  h+='</div></div>';
+  if(socCh==='tt'&&p.type==='live')h+=ttLiveCol(p);else{
+  h+=`<div class="col"><div class="col-h"><span>Bình luận · ${typ(p)}</span><span>${p.cmts.filter(c=>PHONE_RE.test(c.t)).length} có SĐT</span></div><div class="detail" style="gap:0;padding-top:4px">`;
+  p.cmts.forEach((c,ix)=>{const ph=c.t.match(PHONE_RE),buy=/chốt|lấy|mua|\bH\d{3}\b/i.test(c.t),hid=c.hidden||(p.set.hide&&ph&&!c.shown);
+    let t=esc(c.t);if(ph)t=t.replace(esc(ph[0]),`<span class="phone-hit">${esc(ph[0])}</span>`);
+    h+=`<div class="cmt${hid?' hid':''}"><div class="li-r"><b>${esc(c.n)}</b><span class="time">${c.time}</span></div><div>${t}</div><div class="li-tags">${ph?'<span class="pill ok">Có SĐT</span>':''}${buy?'<span class="pill doing">Có ý mua</span>':''}${hid?'<span class="pill">Đã ẩn với người xem</span>':''}${c.order?'<span class="pill ok">Đã chuyển vào Hội thoại</span>':''}</div><div class="acts">${c.order?'':`<button class="btn" data-act="cmt2chat" data-v="${ix}" type="button">Tạo đơn</button>`}<button class="btn ghost" data-act="cmtreply" data-v="${ix}" type="button">Nhắn riêng</button><button class="btn ghost" data-act="cmthide" data-v="${ix}" type="button">${hid?'Hiện lại':'Ẩn'}</button></div></div>`;});
+  h+='</div></div>';}
+  if(socCh==='tt'&&p.type==='live'&&p.liveSel)return h+liveFormHtml(p)+'</div>';
+  h+=`<div class="col form"><div class="form-h"><b>Cài đặt cho ${p.type==='live'?'phiên live':L().post} này</b><small>${p.type==='live'?'Áp dụng trong lúc đang live':'Áp dụng cho bình luận mới'}</small></div><div>`;
+  h+=sw('p-hide','Tự ẩn bình luận có SĐT','Người xem khác không thấy số của khách',p.set.hide);
+  h+=sw('p-reply','Tự trả lời bình luận','"Shop đã inbox, anh/chị xem tin nhắn nhé"',p.set.reply);
+  h+=sw('p-inbox','Tự nhắn riêng cho người bình luận','Gửi tin mẫu /gia vào '+L().dm+' của khách',p.set.inbox);
+  h+='</div>';
+  if(p.type==='live')h+=`<div class="fld"><label for="p-syntax">Cú pháp chốt khi live</label><input id="p-syntax" data-p="syntax" value="${esc(p.set.syntax)}"></div><div class="hint">Bình luận đúng cú pháp được đánh dấu "Có ý mua" và xếp theo thứ tự ai chốt trước.</div>`;
+  h+=`<div class="fld"><label for="p-prod">Sản phẩm gắn với ${L().post}</label><select id="p-prod" data-p="pid">${PRODUCTS.map(x=>`<option value="${x.id}"${x.id===p.set.pid?' selected':''}>${x.n}</option>`).join('')}</select></div></div></div>`;
+  return h;
+}
+function fbCfg(){
+  let h='<div class="cfg">';
+  h+=`<div class="box"><h3>${L().conn}</h3>${pages.map((p,ix)=>`<div class="pg"><span>${esc(p.n)}</span>${p.ok?'<span class="pill ok">Đang kết nối</span>':`<button class="btn" data-act="reconnect" data-v="${ix}" type="button">Hết hạn · Kết nối lại</button>`}</div>`).join('')}<button class="btn" data-act="addpage" type="button">＋ Thêm ${L().acc}</button></div>`;
+  h+=`<div class="box"><h3>Bật/tắt tính năng</h3><div>${sw('c-phone','Tự nhặt SĐT trong tin nhắn','Điền sẵn vào khung chốt đơn',cfg['c-phone'])}${sw('c-old','Nhận diện khách cũ','Gộp theo SĐT, hiện đơn trước đây',cfg['c-old'])}${socCh==='zl'?'':sw('c-hide','Tự ẩn bình luận có SĐT','Mặc định cho mọi bài viết mới',cfg['c-hide'])}${sw('c-carrier','Hiện nhà mạng của SĐT','Viettel, Mobifone, Vinaphone…',cfg['c-carrier'])}${sw('c-sound','Âm báo khi có tin mới','Phát trên máy của nhân viên',cfg['c-sound'])}</div></div>`;
+  h+=`<div class="box"><h3>Tin nhắn mẫu</h3><div>${templates.map(t=>`<div class="tpl"><code>${esc(t.k)}</code><span>${esc(t.t)}</span></div>`).join('')}</div><div class="row2" style="grid-template-columns:90px minmax(0,1fr)"><input id="tpl-k" placeholder="/ma" aria-label="Mã mẫu"><input id="tpl-t" placeholder="Nội dung, dùng {ten_khach} để tự điền tên" aria-label="Nội dung mẫu"></div><button class="btn" data-act="tpladd" type="button">Thêm mẫu</button></div>`;
+  h+=`<div class="box"><h3>Tin nhắn tự động</h3><div>${sw('c-first','Chào khi khách nhắn lần đầu','Gửi mẫu /chao',cfg['c-first'])}${sw('c-off','Trả lời ngoài giờ làm việc','21:00 đến 08:00: "Shop sẽ trả lời sớm vào sáng mai ạ"',cfg['c-off'])}${socCh==='zl'?'':sw('c-cmt','Tự trả lời bình luận','Áp dụng cho bài nào bật cài đặt này',cfg['c-cmt'])}</div><div class="hint">${L().name} giới hạn thời gian và cách shop được nhắn cho khách. Dev cần kiểm tra quy định hiện hành.</div></div>`;
+  h+=`<div class="box"><h3>Thẻ hội thoại</h3><div class="li-tags">${TAGS.map(t=>tagHtml(t.id)).join('')}</div><p>Shop tự đặt tên và màu. Dùng để lọc hội thoại và thống kê lý do khách nhắn.</p></div>`;
+  h+=`<div class="box"><h3>Chia hội thoại cho nhân viên</h3><select id="c-assign" aria-label="Cách chia hội thoại">${[['free','Ai nhận trước thì làm'],['even','Chia đều cho nhân viên đang trực'],['page','Chia theo '+L().acc]].map(([k,n])=>`<option value="${k}"${cfg.assign===k?' selected':''}>${n}</option>`).join('')}</select><p>Người đã nhận hội thoại sẽ hiện tên để người khác không trả lời trùng.</p></div>`;
+  if(socCh==='zl')h+=`<div class="box"><h3>Kéo khách sang OA</h3><div class="li-r" style="align-items:flex-start;gap:12px"><div class="qr" role="img" aria-label="Mã QR mẫu của OA"></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><code>zalo.me/dep-h002-official</code><button class="btn" data-act="zl-qr" type="button">Lấy mã QR để in lên gói hàng</button></div></div><div>${sw('c-invite','Mời quan tâm OA trong tin ZNS','Thêm lời mời vào thông báo giao thành công',cfg['c-invite'])}${sw('c-gift','Tặng mã giảm giá khi quan tâm','Tự gửi mã GIAM10K khi khách bấm Quan tâm',cfg['c-gift'])}</div></div>`;
+  return h+'</div>';
+}
+
+/* ---- Landing page ---- */
+const LANDINGS=[
+  {id:'lp-h002-sale-11',n:'Dép H002 – Sale 11/11',url:'h002.vn/sale-11',pid:'p4',on:true,base:[214,61]},
+  {id:'lp-h002-combo2',n:'Combo 2 đôi H002',url:'h002.vn/combo2',pid:'p5',on:true,base:[97,22]},
+  {id:'lp-dep-nam-moi',n:'Dép nam mẫu mới',url:'h002.vn/nam-moi',pid:'p4',on:false,base:[41,9]}
+];
+const LP_SORT=[['uncalled','Chưa gọi lên đầu'],['new','Mới nhất trước'],['old','Cũ nhất trước'],['callback','Hẹn gọi lại lên đầu'],['landing','Theo landing page'],['calls','Ít lần gọi nhất']];
+let lpTab='lead',lpF='all',lpLand='',lpQ='',lpSort='uncalled';
+const lpCfg={'l-dup':true,'l-valid':true,'l-remind':true,'l-sound':true,'l-f-prod':true,'l-f-size':true,'l-f-addr':true,'l-f-note':true,'l-f-utm':true,'l-f-camp':true,sort:'uncalled','l-assign':'even','l-dupwin':'24','l-maxcall':'3'};
+const landOf=i=>LANDINGS.find(l=>l.id===i.landing);
+const ME='Thu Trang (Sales)';
+const CANCEL_R=['Sai số / không liên lạc được','Không có nhu cầu','Chê giá cao','Đã mua chỗ khác','Trùng lead','Spam / phá rối','Lý do khác'];
+const CANCEL_W=['Khách đổi ý','Đặt nhầm / đặt thử','Trùng đơn','Hết hàng','Sai số / không liên lạc được','Địa chỉ ngoài vùng giao','Khách hay hoàn hàng','Lý do khác'];
+function cancelPanel(i){
+  return `<div class="cancel"><b>${i.ch==='web'?'Hủy đơn':'Hủy lead'}: chọn lý do</b><div class="chips">${(i.ch==='web'?CANCEL_W:CANCEL_R).map(r=>`<button class="chip${i.cancelR===r?' on':''}" data-act="lp-cr" data-v="${esc(r)}" type="button" aria-pressed="${i.cancelR===r}">${r}</button>`).join('')}</div><div class="fld"><label for="lp-cnote">Ghi chú${i.cancelR==='Lý do khác'?' (bắt buộc)':' (không bắt buộc)'}</label><textarea id="lp-cnote" placeholder="Ví dụ: khách nói đã mua ở cửa hàng">${esc(i.cancelNote||'')}</textarea></div><div class="hint">Người hủy, thời gian và lý do được ghi vào lịch sử lead.</div><div class="acts"><button class="btn danger" data-act="lp-cancel-ok" type="button"${i.cancelR?'':' disabled'}>Xác nhận hủy</button><button class="btn" data-act="lp-cancel-x" type="button">Không hủy</button></div></div>`;
+}
+/* Kết quả cuộc gọi lead (đặt cạnh nút Gọi) */
+const CALL_RES=[['ok','Đồng ý chốt đơn','good'],['later','Hẹn gọi lại','mid'],['no','Không nghe máy',''],['off','Thuê bao',''],['refuse','Từ chối đơn','bad'],['wrong','Số sai','bad']];
+const CALL_LAB={ok:'Đồng ý chốt đơn',later:'Hẹn gọi lại',no:'Không nghe máy',off:'Thuê bao không liên lạc được',refuse:'Từ chối đơn',wrong:'Số sai',bad:'Sai số / không mua'};
+const REFUSE_R=['Không có nhu cầu','Chê giá cao','Đã mua chỗ khác','Chỉ hỏi, chưa muốn mua','Đổi ý','Lý do khác'];
+const LATER_OPT=[['30','30 phút nữa'],['60','1 giờ nữa'],['120','2 giờ nữa'],['17:00','17:00 hôm nay'],['m09:00','9:00 sáng mai']];
+/* Thanh gọi + kết quả cuộc gọi, dùng chung cho lead Landing page và đơn Web */
+function callBarHtml(i,last,dial){
+  const closed=i.status==='chot'||i.status==='bo',wd=i.ch==='web'?'đơn':'lead';
+  let h=`<div class="call-bar" role="group" aria-label="Gọi và chọn kết quả cuộc gọi"><button class="btn primary" data-act="lp-dial" type="button">☎ ${esc(dial)} ${esc(i.phone)}</button><span class="call-lbl">Kết quả:</span>${CALL_RES.map(([v,t,c])=>{const on=!closed&&(last===v||(v==='later'&&i.laterOpen)||(v==='refuse'&&i.refuseOpen));return `<button class="btn cr${c?' '+c:''}${on?' on':''}" data-act="call" data-v="${v}" type="button"${closed?' disabled':''} aria-pressed="${on}">${t}</button>`;}).join('')}</div>`;
+  if(!closed&&i.laterOpen)h+=`<div class="call-panel"><b>Hẹn gọi lại lúc</b><div class="chips">${LATER_OPT.map(([v,t])=>`<button class="chip${i.laterV===v?' on':''}" data-act="lp-later" data-v="${v}" type="button" aria-pressed="${i.laterV===v}">${t}</button>`).join('')}</div><div class="acts"><button class="btn primary" data-act="lp-later-ok" type="button"${i.laterV?'':' disabled'}>Lưu hẹn</button><button class="btn" data-act="lp-later-x" type="button">Bỏ qua</button></div></div>`;
+  if(!closed&&i.refuseOpen)h+=`<div class="call-panel bad"><b>Từ chối đơn: chọn lý do</b><div class="chips">${REFUSE_R.map(r=>`<button class="chip${i.refuseR===r?' on':''}" data-act="lp-rf" data-v="${esc(r)}" type="button" aria-pressed="${i.refuseR===r}">${r}</button>`).join('')}</div><input id="lp-rnote" value="${esc(i.refuseNote||'')}" placeholder="${i.refuseR==='Lý do khác'?'Ghi rõ lý do (bắt buộc)':'Ghi chú thêm (không bắt buộc)'}" aria-label="Ghi chú lý do từ chối" autocomplete="off"><div class="hint">Người ghi, thời gian và lý do được lưu vào lịch sử ${wd}.</div><div class="acts"><button class="btn danger" data-act="lp-rf-ok" type="button"${i.refuseR?'':' disabled'}>Xác nhận từ chối</button><button class="btn" data-act="lp-rf-x" type="button">Bỏ qua</button></div></div>`;
+  if(!closed)h+=`<div class="fld"><label for="lp-callnote">Ghi chú cuộc gọi (không bắt buộc)</label><input id="lp-callnote" value="${esc(i.callNote||'')}" placeholder="Gõ ghi chú trước khi chọn kết quả, ghi chú được lưu vào lịch sử" autocomplete="off"></div>`;
+  return h;
+}
+function cbKey(i){if(i.cbts)return i.cbts;const m=/^(\d{2}):(\d{2})$/.exec(i.callback||'');if(!m)return Infinity;const d=new Date();d.setHours(+m[1],+m[2],0,0);return d.getTime();}
+function leadSt(i){
+  if(i.status==='chot')return ['chot','Đã chốt','ok'];
+  if(i.status==='bo')return ['huy','Đã hủy'+(i.cancel?': '+i.cancel.r:''),''];
+  const log=i.callLog||[],l=log.filter(c=>['ok','later','no','off'].includes(c.r)).slice(-1)[0];
+  if(!l)return ['new','Chưa gọi','new'];
+  if(l.r==='ok')return ['ok','Đồng ý, chờ tạo đơn','doing'];
+  if(l.r==='later')return ['later','Hẹn gọi lại '+(i.callback||''),'doing'];
+  const n=log.filter(c=>c.r===l.r).length;
+  if(l.r==='off')return ['off','Thuê bao ('+n+' lần)','doing'];
+  return ['no','Không nghe máy ('+n+' lần)','doing'];
+}
+function lpList(){
+  const q=lpQ.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  const arr=items.filter(i=>i.ch==='lp').filter(i=>{const s=leadSt(i)[0];
+    if(lpF==='check'){if(!(i.dup||i.bad))return false;}else if(lpF!=='all'&&s!==lpF)return false;
+    if(lpLand&&i.landing!==lpLand)return false;
+    if(q&&!(i.name.toLowerCase().includes(q)||(qd&&i.phone.replace(/\D/g,'').includes(qd))))return false;
+    return true;});
+  const rank={new:0,later:1,no:2,off:2,ok:3,chot:4,huy:5},R=i=>rank[leadSt(i)[0]];
+  const S={new:(a,b)=>b.time.localeCompare(a.time),old:(a,b)=>a.time.localeCompare(b.time),
+    uncalled:(a,b)=>(R(a)-R(b))||a.time.localeCompare(b.time),
+    callback:(a,b)=>((leadSt(b)[0]==='later')-(leadSt(a)[0]==='later'))||(cbKey(a)-cbKey(b))||0,
+    landing:(a,b)=>a.landing.localeCompare(b.landing)||b.time.localeCompare(a.time),calls:(a,b)=>a.calls-b.calls};
+  return arr.sort(S[lpSort]||S.new);
+}
+function lpListHtml(arr){
+  if(!arr.length)return '<div class="empty">Không có lead khớp bộ lọc.</div>';
+  return arr.map(x=>{const s=leadSt(x),l=landOf(x);return `<button class="li${x.id===sel?' cur':''}${open(x)?'':' done'}" data-sel="${x.id}" type="button"><span class="li-r"><span class="li-n">${s[0]==='new'?'<span class="dot"></span>':''}${esc(x.name)}</span><span class="time">${x.time}</span></span><span class="li-p">${esc(x.phone)} · ${esc(l?l.n:x.landing)}</span><span class="li-tags"><span class="pill ${s[2]}">${esc(s[1])}</span>${x.dup?`<span class="pill doing">Điền ${x.dup} lần</span>`:''}${x.bad?'<span class="pill new">SĐT sai</span>':''}</span></button>`}).join('');
+}
+function renderLp(){
+  const c=count('lp');
+  const tabs=[['lead','Lead',c?` <span class="badge inline">${badgeTxt(c)}</span>`:''],['land','Landing page',''],['cfg','Cấu hình landing','']];
+  let h='<div class="subtabs" role="tablist">'+tabs.map(([k,n,x])=>`<button class="subtab${lpTab===k?' cur':''}" data-act="lptab" data-v="${k}" type="button" role="tab" aria-selected="${lpTab===k}">${n}${x}</button>`).join('')+'</div>';
+  h+=lpTab==='lead'?lpLead():lpTab==='land'?lpLands():lpCfgHtml();
+  $('#main').innerHTML=h;renderNav();
+}
+function lpLead(){
+  const arr=lpList();
+  if(!sel||!arr.find(i=>i.id===sel)){const f=arr.find(open)||arr[0];sel=f?f.id:null;}
+  const i=items.find(x=>x.id===sel);if(i&&i.status==='moi')i.status='dang';
+  const all=items.filter(x=>x.ch==='lp'),cn=k=>all.filter(x=>leadSt(x)[0]===k).length;
+  const F=[['all','Tất cả',all.length],['new','Chưa gọi',cn('new')],['later','Hẹn gọi lại',cn('later')],['no','Không nghe máy',cn('no')],['off','Thuê bao',cn('off')],['ok','Đồng ý',cn('ok')],['chot','Đã chốt',cn('chot')],['huy','Đã hủy',cn('huy')],['check','Trùng / sai số',all.filter(x=>x.dup||x.bad).length]];
+  let h=`<div class="work"><div class="col"><div class="filters"><input id="lp-q" placeholder="Tìm tên, SĐT…" value="${esc(lpQ)}" autocomplete="off" aria-label="Tìm lead"><div class="fchips">${F.map(([k,n,c])=>`<button class="fchip${lpF===k?' on':''}" data-act="lpf" data-v="${k}" type="button">${n} (${c})</button>`).join('')}</div><select id="lp-land" aria-label="Lọc theo landing page"><option value="">Mọi landing page</option>${LANDINGS.map(l=>`<option value="${l.id}"${lpLand===l.id?' selected':''}>${esc(l.n)}</option>`).join('')}</select><select id="lp-sort" aria-label="Sắp xếp theo">${LP_SORT.map(([k,n])=>`<option value="${k}"${lpSort===k?' selected':''}>Sắp xếp: ${n}</option>`).join('')}</select></div><div class="list" id="lp-list">${lpListHtml(arr)}</div></div>`;
+  if(!i)return h+'<div class="col"><div class="empty">Không có lead khớp bộ lọc.</div></div><div class="col form"></div></div>';
+  return h+'<div class="col">'+lpDetail(i)+'</div><div class="col form" id="form">'+formHtml(i)+'</div></div>';
+}
+function lpDetail(i){
+  const s=leadSt(i),l=landOf(i),cr=carrier(i.phone),a=i.ans||{},log=i.callLog||[];
+  let h=`<div class="col-h"><span>${esc(i.name)} · Lead landing page</span><span class="pill ${s[2]}">${esc(s[1])}</span></div><div class="detail">`;
+  if(i.bad)h+='<div class="flag">Số điện thoại không đúng định dạng (không đủ 10 số). Gọi không được thì chọn "Số sai".</div>';
+  if(i.dup)h+=`<div class="flag">Khách đã điền form ${i.dup} lần trong 24 giờ. Hệ thống đã gộp thành một lead.</div>`;
+  if(i.status==='bo'&&i.cancel)h+=`<div class="flag">Lead đã hủy lúc ${i.cancel.t} bởi <b>${esc(i.cancel.by)}</b>. Lý do: ${esc(i.cancel.r)}${i.cancel.note?' – '+esc(i.cancel.note):''}</div>`;
+  h+=`<dl class="kv"><dt>Họ tên</dt><dd>${esc(i.name)}</dd><dt>SĐT</dt><dd>${esc(i.phone)}${cr?` <span class="pill">${cr}</span>`:''}</dd><dt>Landing page</dt><dd>${esc(l?l.n:i.landing)}${l?`<br><code>${esc(l.url)}</code>`:''}</dd><dt>Nguồn</dt><dd>${esc(i.utm)}</dd><dt>Chiến dịch</dt><dd>${esc(i.camp||'Không có')}</dd><dt>Thời gian điền</dt><dd>${i.time} hôm nay</dd></dl>`;
+  h+=`<div class="fld"><label>Khách điền trên form</label><dl class="kv"><dt>Sản phẩm</dt><dd>${esc(prod(i.pid).n)}</dd>${a.size?`<dt>Size</dt><dd>${esc(a.size)}</dd>`:''}${a.color?`<dt>Màu</dt><dd>${esc(a.color)}</dd>`:''}<dt>Địa chỉ</dt><dd>${esc(i.addr||'Không điền')}</dd>${a.note?`<dt>Ghi chú</dt><dd>${esc(a.note)}</dd>`:''}</dl></div>`;
+  h+=callBarHtml(i,s[0],'Gọi');
+  h+=`<div class="hist"><b>Lịch sử lead (${log.filter(c=>!['cancel','restore'].includes(c.r)).length} lần gọi)</b>${log.length?log.map(c=>`<span class="${c.r==='ok'||c.r==='restore'?'ok':['cancel','bad','refuse','wrong'].includes(c.r)?'bad':'wait'}"><span class="time">${c.t}</span> ${esc(c.l)}${c.note?': '+esc(c.note):''}${c.by?` · <i>${esc(c.by)}</i>`:''}</span>`).join(''):'<span>Chưa gọi lần nào.</span>'}</div>`;
+  return h+'</div>';
+}
+function lpLands(){
+  let h='<div class="ship"><div class="acts"><button class="btn primary" data-act="lp-add" type="button" style="flex:none">＋ Thêm landing page</button></div><div class="hint">Mọi landing page dùng chung một công thức: cùng link nhận dữ liệu, cùng danh sách lead, cùng khung gọi và chốt đơn. Thêm landing mới chỉ cần gắn link nhận dữ liệu vào form.</div><div class="tbl-wrap"><table><thead><tr><th>Landing page</th><th>Sản phẩm</th><th>Lead hôm nay</th><th>Tổng lead</th><th>Đã chốt</th><th>Tỉ lệ chốt</th><th>Nhận lead</th></tr></thead><tbody>';
+  for(const l of LANDINGS){const its=items.filter(i=>i.ch==='lp'&&i.landing===l.id),chn=its.filter(i=>i.status==='chot').length,tot=l.base[0]+its.length,c=l.base[1]+chn;
+    h+=`<tr><td><b>${esc(l.n)}</b><br><code>${esc(l.url)}</code></td><td>${esc(prod(l.pid).n)}</td><td class="num">${its.length}</td><td class="num">${tot}</td><td class="num">${c}</td><td class="num">${Math.round(c/tot*100)}%</td><td><input type="checkbox" class="tog" data-lpon="${l.id}"${l.on?' checked':''} aria-label="Nhận lead từ ${esc(l.n)}"></td></tr>`;}
+  return h+'</tbody></table></div><div class="hint">Tạm dừng một landing khi ngừng chạy quảng cáo. Lead đến sau đó vẫn được lưu nhưng gắn nhãn "Landing đã tạm dừng".</div></div>';
+}
+function lpCfgHtml(){
+  const FM=[['name','Họ tên','Tên khách',1],['phone','Số điện thoại','SĐT',1],['prod','Sản phẩm','Sản phẩm'],['size','Size, màu','Ghi chú đơn'],['addr','Địa chỉ','Địa chỉ giao'],['note','Ghi chú','Ghi chú lead'],['utm','utm_source','Nguồn quảng cáo'],['camp','utm_campaign','Chiến dịch']];
+  const opt=(id,list)=>list.map(([k,n])=>`<option value="${k}"${lpCfg[id]===k?' selected':''}>${n}</option>`).join('');
+  const last=items.filter(i=>i.ch==='lp').map(i=>i.time).sort().pop()||'';
+  let h='<div class="cfg">';
+  h+=`<div class="box"><h3>Link nhận dữ liệu</h3><p>Dán link này vào phần gửi dữ liệu form của landing page. Mọi landing dùng chung một link, hệ thống tự nhận ra landing nào gửi.</p><div class="reply-row"><input id="lp-url" value="https://banhang.example.vn/api/leads/lp_7f3k9q" readonly aria-label="Link nhận dữ liệu"><button class="btn" data-act="lp-copy" type="button">Sao chép</button></div><dl class="kv"><dt>Mã bảo mật</dt><dd><code>••••••••k29x</code></dd><dt>Lead gần nhất</dt><dd>${last} hôm nay</dd><dt>Trạng thái</dt><dd><span class="pill ok">Đang nhận</span></dd></dl></div>`;
+  h+=`<div class="box"><h3>Dữ liệu lấy về</h3><div class="tbl-wrap"><table><thead><tr><th>Ô trên form</th><th>Lưu vào</th><th>Lấy</th></tr></thead><tbody>${FM.map(([k,a,b,req])=>`<tr><td>${a}</td><td>${b}</td><td>${req?'<span class="pill ok">Bắt buộc</span>':`<input type="checkbox" class="tog" data-sw="l-f-${k}"${lpCfg['l-f-'+k]?' checked':''} aria-label="Lấy ô ${a}">`}</td></tr>`).join('')}</tbody></table></div><button class="btn" data-act="lp-addfield" type="button">＋ Thêm ô dữ liệu</button></div>`;
+  h+=`<div class="box"><h3>Sắp xếp và chia lead</h3><div class="fld"><label for="l-sort">Sắp xếp mặc định danh sách lead</label><select id="l-sort">${LP_SORT.map(([k,n])=>`<option value="${k}"${lpCfg.sort===k?' selected':''}>${n}</option>`).join('')}</select></div><div class="fld"><label for="l-assign">Chia lead cho sales</label><select id="l-assign">${opt('l-assign',[['even','Chia đều lần lượt cho sales đang trực'],['free','Ai nhận trước thì gọi'],['land','Theo landing page (mỗi landing một nhóm sales)']])}</select></div></div>`;
+  h+=`<div class="box"><h3>Lọc dữ liệu rác</h3><div>${sw('l-dup','Gộp lead trùng SĐT','Khách điền nhiều lần chỉ tạo một lead, ghi số lần điền',lpCfg['l-dup'])}${sw('l-valid','Kiểm tra SĐT hợp lệ','Đánh dấu số không đủ 10 số hoặc sai đầu số',lpCfg['l-valid'])}</div><div class="fld"><label for="l-dupwin">Coi là trùng nếu điền lại trong</label><select id="l-dupwin">${opt('l-dupwin',[['24','24 giờ'],['72','3 ngày'],['168','7 ngày']])}</select></div></div>`;
+  h+=`<div class="box"><h3>Kết quả gọi và lý do hủy</h3><div class="li-tags">${CALL_RES.map(([,t])=>`<span class="pill">${t}</span>`).join('')}</div><p>Lý do từ chối đơn (bắt buộc chọn khi bấm "Từ chối đơn"):</p><div class="li-tags">${REFUSE_R.map(t=>`<span class="pill">${t}</span>`).join('')}</div><p>Lý do hủy lead (bắt buộc chọn khi hủy):</p><div class="li-tags">${CANCEL_R.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="fld"><label for="l-maxcall">Không nghe máy mấy lần thì tự hủy lead</label><select id="l-maxcall">${opt('l-maxcall',[['3','3 lần'],['5','5 lần'],['0','Không tự hủy']])}</select></div></div>`;
+  h+=`<div class="box"><h3>Thông báo</h3><div>${sw('l-remind','Nhắc hẹn gọi lại','Đến giờ hẹn, lead nhảy lên đầu và hiện số đỏ',lpCfg['l-remind'])}${sw('l-sound','Âm báo khi có lead mới','Phát trên máy của sales',lpCfg['l-sound'])}</div></div>`;
+  return h+'</div>';
+}
+
+/* ---- Web ---- */
+const WEBSITES=[
+  {id:'w1',n:'h002.vn',plat:'WooCommerce',on:true,ok:true,base:[612,548,37]},
+  {id:'w2',n:'shop.dep-h002.com',plat:'Haravan',on:true,ok:true,base:[188,161,14]}
+];
+const WEB_SORT=[['new','Mới nhất trước'],['old','Cũ nhất trước'],['wait','Chờ xác nhận lên đầu'],['check','Cần kiểm tra lên đầu'],['value','Giá trị đơn cao nhất'],['site','Theo website']];
+let WEBLOG=[{t:'11:12',code:'W1046',r:'ok',m:'Đã nhận'},{t:'11:12',code:'W1046',r:'dup',m:'Gửi lại, trùng mã đơn – bỏ qua'},{t:'11:05',code:'W1045',r:'ok',m:'Đã nhận'},{t:'09:31',code:'—',r:'err',m:'Sai mã bảo mật – từ chối'}];
+let webTab='don',webF='all',webQ='',webSort='new',webSite='',webPlat='woo';
+const webCfg={'w-autopaid':true,'w-hold':true,'w-dup':true,'w-risk':true,'w-sync-status':true,'w-sync-track':true,'w-sync-stock':false,'w-callmin':'0','w-sort':'new','w-assign':'even'};
+const siteOf=i=>WEBSITES.find(w=>w.id===i.site);
+function webChecks(i){
+  const c=[];
+  c.push(i.oos?[0,`Size ${i.lines[0].size} ${i.lines[0].color.toLowerCase()} chỉ còn 1 đôi, đơn cần ${i.qty}`]:[1,'Còn đủ hàng trong kho']);
+  c.push(i.addrWarn?[0,'Địa chỉ thiếu phường/xã, nên gọi xác nhận']:[1,'Địa chỉ đủ phường/xã và tỉnh/thành']);
+  c.push(String(i.phone).replace(/\D/g,'').length===10?[1,'SĐT hợp lệ']:[0,'SĐT không hợp lệ']);
+  c.push(i.dupOf?[0,`Trùng SĐT với đơn ${i.dupOf} trong 24 giờ`]:[1,'Không trùng đơn']);
+  if(i.returns)c.push([0,`Khách đã hoàn ${i.returns} đơn trước đây`]);
+  c.push(i.pay==='paid'?[1,'Đã chuyển khoản, khớp số tiền']:[1,'Thanh toán khi nhận hàng (COD)']);
+  return c;
+}
+const webWarn=i=>webChecks(i).some(c=>!c[0]);
+function webSt(i){
+  if(i.status==='chot')return ['chot','Đã duyệt','ok'];
+  if(i.status==='bo')return ['huy','Đã hủy'+(i.cancel?': '+i.cancel.r:''),''];
+  const log=i.callLog||[],l=log.filter(c=>['ok','no','later','off'].includes(c.r)).slice(-1)[0];
+  if(!l)return ['new','Chờ xác nhận','new'];
+  if(l.r==='ok')return ['ok','Khách đã xác nhận','doing'];
+  if(l.r==='later')return ['later','Hẹn gọi lại '+(i.callback||''),'doing'];
+  const n=log.filter(c=>c.r===l.r).length;
+  if(l.r==='off')return ['off','Thuê bao ('+n+' lần)','doing'];
+  return ['no','Không nghe máy ('+n+' lần)','doing'];
+}
+const webVal=i=>prod(i.pid).p*i.qty+(i.ship||0)-(i.disc||0);
+function webList(){
+  const q=webQ.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  const arr=items.filter(i=>i.ch==='web').filter(i=>{const s=webSt(i)[0];
+    if(webF==='check'){if(!webWarn(i)||!open(i))return false;}else if(webF!=='all'&&s!==webF)return false;
+    if(webSite&&i.site!==webSite)return false;
+    if(q&&!(i.name.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)||(qd&&i.phone.replace(/\D/g,'').includes(qd))))return false;
+    return true;});
+  const S={new:(a,b)=>b.time.localeCompare(a.time),old:(a,b)=>a.time.localeCompare(b.time),
+    wait:(a,b)=>((webSt(b)[0]==='new')-(webSt(a)[0]==='new'))||a.time.localeCompare(b.time),
+    check:(a,b)=>((webWarn(b)&&open(b))-(webWarn(a)&&open(a)))||b.time.localeCompare(a.time),
+    value:(a,b)=>webVal(b)-webVal(a),site:(a,b)=>a.site.localeCompare(b.site)||b.time.localeCompare(a.time)};
+  return arr.sort(S[webSort]||S.new);
+}
+function webListHtml(arr){
+  if(!arr.length)return '<div class="empty">Không có đơn khớp bộ lọc.</div>';
+  return arr.map(x=>{const s=webSt(x);return `<button class="li${x.id===sel?' cur':''}${open(x)?'':' done'}" data-sel="${x.id}" type="button"><span class="li-r"><span class="li-n">${s[0]==='new'?'<span class="dot"></span>':''}<span class="code">${esc(x.code)}</span> ${esc(x.name)}</span><span class="time">${x.time}</span></span><span class="li-p">${money(webVal(x))} · ${x.pay==='paid'?'Đã thanh toán':'COD'} · ${esc((siteOf(x)||{}).n||'')}</span><span class="li-tags"><span class="pill ${s[2]}">${esc(s[1])}</span>${open(x)&&webWarn(x)?'<span class="pill doing">Cần kiểm tra</span>':''}${x.test?'<span class="pill">Đơn thử</span>':''}</span></button>`}).join('');
+}
+function renderWeb(){
+  const c=count('web');
+  const tabs=[['don','Đơn web',c?` <span class="badge inline">${badgeTxt(c)}</span>`:''],['site','Website',''],['cfg','Cấu hình web','']];
+  let h='<div class="subtabs" role="tablist">'+tabs.map(([k,n,x])=>`<button class="subtab${webTab===k?' cur':''}" data-act="webtab" data-v="${k}" type="button" role="tab" aria-selected="${webTab===k}">${n}${x}</button>`).join('')+'</div>';
+  h+=webTab==='don'?webOrders():webTab==='site'?webSites():webCfgHtml();
+  $('#main').innerHTML=h;renderNav();
+}
+function webOrders(){
+  const arr=webList();
+  if(!sel||!arr.find(i=>i.id===sel)){const f=arr.find(open)||arr[0];sel=f?f.id:null;}
+  const i=items.find(x=>x.id===sel);if(i&&i.status==='moi')i.status='dang';
+  const all=items.filter(x=>x.ch==='web'),cn=k=>all.filter(x=>webSt(x)[0]===k).length;
+  const F=[['all','Tất cả',all.length],['new','Chờ xác nhận',cn('new')],['check','Cần kiểm tra',all.filter(x=>open(x)&&webWarn(x)).length],['later','Hẹn gọi lại',cn('later')],['no','Không nghe máy',cn('no')],['off','Thuê bao',cn('off')],['ok','Khách đã xác nhận',cn('ok')],['chot','Đã duyệt',cn('chot')],['huy','Đã hủy',cn('huy')]];
+  let h=`<div class="work"><div class="col"><div class="filters"><input id="web-q" placeholder="Tìm mã đơn, tên, SĐT…" value="${esc(webQ)}" autocomplete="off" aria-label="Tìm đơn web"><div class="fchips">${F.map(([k,n,c])=>`<button class="fchip${webF===k?' on':''}" data-act="webf" data-v="${k}" type="button">${n} (${c})</button>`).join('')}</div><select id="web-site" aria-label="Lọc theo website"><option value="">Mọi website</option>${WEBSITES.map(w=>`<option value="${w.id}"${webSite===w.id?' selected':''}>${esc(w.n)}</option>`).join('')}</select><select id="web-sort" aria-label="Sắp xếp theo">${WEB_SORT.map(([k,n])=>`<option value="${k}"${webSort===k?' selected':''}>Sắp xếp: ${n}</option>`).join('')}</select></div><div class="list" id="web-list">${webListHtml(arr)}</div></div>`;
+  if(!i)return h+'<div class="col"><div class="empty">Không có đơn khớp bộ lọc.</div></div><div class="col form"></div></div>';
+  return h+'<div class="col">'+webDetail(i)+'</div><div class="col form" id="form">'+formHtml(i)+'</div></div>';
+}
+function webDetail(i){
+  const s=webSt(i),site=siteOf(i)||{},log=i.callLog||[],pr=prod(i.pid),cr=carrier(i.phone),sub=pr.p*i.qty;
+  let h=`<div class="col-h"><span>Đơn web <span class="code">${esc(i.code)}</span> · ${esc(i.name)}</span><span class="pill ${s[2]}">${esc(s[1])}</span></div><div class="detail">`;
+  if(i.status==='bo'&&i.cancel)h+=`<div class="flag">Đơn đã hủy lúc ${i.cancel.t} bởi <b>${esc(i.cancel.by)}</b>. Lý do: ${esc(i.cancel.r)}${i.cancel.note?' – '+esc(i.cancel.note):''}</div>`;
+  h+=`<div class="hist"><b>Hệ thống tự kiểm tra khi đơn về</b>${webChecks(i).map(([ok,t])=>`<span class="${ok?'ok':'wait'}">${ok?'✓':'⚠'} ${esc(t)}</span>`).join('')}</div>`;
+  h+=`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Phân loại</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${i.lines.map(l=>`<tr><td>${esc(pr.n)}</td><td>Size ${esc(l.size)} · ${esc(l.color)}</td><td class="num">${l.qty}</td><td class="num">${money(pr.p*l.qty)}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<dl class="kv"><dt>Tạm tính</dt><dd>${money(sub)}</dd>${i.disc?`<dt>Giảm giá</dt><dd>−${money(i.disc)} (mã ${esc(i.coupon||'')})</dd>`:''}<dt>Phí ship</dt><dd>${i.ship?money(i.ship):'Miễn phí'}</dd><dt>Tổng đơn</dt><dd><b>${money(webVal(i))}</b></dd><dt>Thanh toán</dt><dd>${i.pay==='paid'?'Đã chuyển khoản':'Thanh toán khi nhận hàng (COD)'}</dd></dl>`;
+  h+=`<dl class="kv"><dt>Khách</dt><dd>${esc(i.name)}</dd><dt>SĐT</dt><dd>${esc(i.phone)}${cr?` <span class="pill">${cr}</span>`:''}</dd>${i.email?`<dt>Email</dt><dd>${esc(i.email)}</dd>`:''}<dt>Địa chỉ</dt><dd>${esc(i.addr)}</dd><dt>Website</dt><dd>${esc(site.n||'')} · ${esc(site.plat||'')}</dd><dt>Trang đặt</dt><dd><code>${esc(i.page||'')}</code></dd><dt>Nguồn</dt><dd>${esc(i.utm||'')}</dd><dt>Thời gian đặt</dt><dd>${i.time} hôm nay</dd></dl>`;
+  h+=callBarHtml(i,s[0],'Gọi xác nhận');
+  h+=`<div class="hist"><b>Lịch sử đơn</b><span><span class="time">${i.time}</span> Đơn đổ về từ ${esc(site.n||'website')}</span>${log.map(c=>`<span class="${c.r==='ok'||c.r==='restore'?'ok':['cancel','bad','refuse','wrong'].includes(c.r)?'bad':'wait'}"><span class="time">${c.t}</span> ${esc(c.l)}${c.note?': '+esc(c.note):''}${c.by?` · <i>${esc(c.by)}</i>`:''}</span>`).join('')}${i.status==='chot'?`<span class="ok">✓ Đã duyệt thành đơn ${esc(i.order)}</span>`:''}</div>`;
+  return h+'</div>';
+}
+function webSites(){
+  let h='<div class="ship"><div class="acts"><button class="btn primary" data-act="web-connect" type="button" style="flex:none">＋ Kết nối website</button></div><div class="tbl-wrap"><table><thead><tr><th>Website</th><th>Nền tảng</th><th>Kết nối</th><th>Đơn hôm nay</th><th>Tổng đơn</th><th>Đã duyệt</th><th>Tỉ lệ hủy</th><th>Nhận đơn</th></tr></thead><tbody>';
+  for(const w of WEBSITES){const its=items.filter(i=>i.ch==='web'&&i.site===w.id),ok=its.filter(i=>i.status==='chot').length,cx=its.filter(i=>i.status==='bo').length,tot=w.base[0]+its.length;
+    h+=`<tr><td><b>${esc(w.n)}</b></td><td>${esc(w.plat)}</td><td><span class="pill ok">Đang nhận</span></td><td class="num">${its.length}</td><td class="num">${tot}</td><td class="num">${w.base[1]+ok}</td><td class="num">${Math.round((w.base[2]+cx)/tot*100)}%</td><td><input type="checkbox" class="tog" data-webon="${w.id}"${w.on?' checked':''} aria-label="Nhận đơn từ ${esc(w.n)}"></td></tr>`;}
+  return h+'</tbody></table></div><div class="hint">Mỗi website kết nối theo cách riêng của nền tảng (xem Cấu hình web), nhưng đơn về đều vào chung danh sách Đơn web và dùng chung khung duyệt.</div></div>';
+}
+const PLATS={
+  woo:{n:'WooCommerce',steps:['Vào WooCommerce → Cài đặt → Nâng cao → Webhooks → Thêm webhook.','Chủ đề: "Đơn hàng được tạo". Trạng thái: Hoạt động.','Dán Link nhận đơn vào ô URL gửi đi, dán Mã bảo mật vào ô Bí mật. WooCommerce ký mỗi lần gửi bằng mã này để hệ thống kiểm tra.','Lưu, rồi đặt thử 1 đơn trên web để kiểm tra.']},
+  shopify:{n:'Shopify',steps:['Vào Settings → Notifications → Webhooks → Create webhook.','Sự kiện: tạo đơn hàng (Order creation), định dạng JSON.','Dán Link nhận đơn. Hệ thống kiểm tra chữ ký bằng khóa ký webhook của Shopify.','Bấm gửi thông báo thử để kiểm tra.']},
+  hrv:{n:'Haravan',steps:['Tạo ứng dụng riêng trong trang quản trị Haravan để lấy mã truy cập.','Đăng ký webhook sự kiện tạo đơn hàng, trỏ về Link nhận đơn.','Dev đối chiếu tài liệu Haravan về tên sự kiện và cách xác thực chữ ký trước khi làm.']},
+  sapo:{n:'Sapo Web',steps:['Tạo ứng dụng riêng trong Sapo để lấy mã truy cập.','Đăng ký webhook đơn hàng mới, hoặc dùng API kéo đơn định kỳ.','Dev đối chiếu tài liệu Sapo trước khi làm.']},
+  custom:{n:'Web tự làm',steps:['Khi khách bấm Đặt hàng, website gửi đơn về Link nhận đơn (POST, dữ liệu JSON như mẫu dưới).','Gửi kèm Mã bảo mật trong header để hệ thống biết đơn từ web của shop.','Dùng mã đơn web làm khóa: gửi lại cùng mã sẽ không tạo đơn trùng.']},
+  pull:{n:'Dự phòng',steps:['Hệ thống tự kéo đơn mới từ website 5 phút một lần, dùng khi webhook hay lỗi hoặc nền tảng không có webhook.','Hoặc nhập file Excel đơn hàng xuất từ website.','Cả hai cách đều chống trùng theo mã đơn web.']}
+};
+function webCfgHtml(){
+  const P=PLATS[webPlat];
+  const sample=`{
+  "ma_don": "W1047",
+  "khach": { "ten": "Nguyễn Văn A", "sdt": "0903xxxxxx", "email": "a@gmail.com" },
+  "dia_chi": { "tinh": "TP. Đà Nẵng", "phuong": "P. Hải Châu", "chi_tiet": "45 Trần Phú" },
+  "san_pham": [ { "sku": "H002-41-DEN", "so_luong": 1, "don_gia": 289000 } ],
+  "phi_ship": 30000, "giam_gia": 0, "ma_giam_gia": "",
+  "thanh_toan": "cod", "ghi_chu": "", "utm_source": "facebook",
+  "trang_dat": "h002.vn/dep-h002", "thoi_gian": "2026-11-05T10:02:00+07:00"
+}`;
+  const opt=(id,list)=>list.map(([k,n])=>`<option value="${k}"${webCfg[id]===k?' selected':''}>${n}</option>`).join('');
+  let h='<div class="cfg">';
+  h+=`<div class="box" style="grid-column:1/-1"><h3>Cách kết nối website</h3><div class="fchips">${Object.entries(PLATS).map(([k,v])=>`<button class="fchip${webPlat===k?' on':''}" data-act="web-plat" data-v="${k}" type="button">${v.n}</button>`).join('')}</div><ol class="steps-sm">${P.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${webPlat==='custom'?`<pre class="code-block">${esc(sample)}</pre>`:''}</div>`;
+  h+=`<div class="box"><h3>Link nhận đơn</h3><div class="reply-row"><input id="web-url" value="https://banhang.example.vn/api/web-orders/wb_91xk2" readonly aria-label="Link nhận đơn"><button class="btn" data-act="web-copy" type="button">Sao chép</button></div><dl class="kv"><dt>Mã bảo mật</dt><dd><code>••••••••p7Qz</code></dd><dt>Trạng thái</dt><dd><span class="pill ok">Đang nhận</span></dd></dl><button class="btn" data-act="web-test" type="button">Gửi đơn thử</button><div class="tbl-wrap"><table><thead><tr><th>Giờ</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>${WEBLOG.slice(0,5).map(l=>`<tr><td class="num">${l.t}</td><td class="code">${esc(l.code)}</td><td class="log-${l.r}">${esc(l.m)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  h+=`<div class="box"><h3>Dữ liệu lấy về và ghép mã sản phẩm</h3><p>Lấy: mã đơn web, khách, SĐT, email, địa chỉ, sản phẩm (SKU), số lượng, giá, giảm giá, phí ship, thanh toán, ghi chú, nguồn, trang đặt.</p><div class="tbl-wrap"><table><thead><tr><th>SKU trên web</th><th>Sản phẩm trong hệ thống</th></tr></thead><tbody><tr><td class="code">H002-41-DEN</td><td>Dép H002 · size 41 · Đen</td></tr><tr><td class="code">H002-38-NAU</td><td>Dép H002 · size 38 · Nâu</td></tr><tr><td class="code">COMBO2-H002</td><td>Combo 2 đôi H002</td></tr><tr><td class="code">H002-45-DEN</td><td><span class="pill doing">Chưa ghép</span></td></tr></tbody></table></div><p>SKU chưa ghép thì đơn vào mục Cần kiểm tra, không tự duyệt.</p><button class="btn" data-act="web-addsku" type="button">＋ Ghép SKU</button></div>`;
+  h+=`<div class="box"><h3>Quy tắc tự động</h3><div>${sw('w-autopaid','Tự duyệt đơn đã thanh toán','Chỉ khi mọi bước kiểm tra đều đạt',webCfg['w-autopaid'])}${sw('w-hold','Giữ hàng khi đơn về','Trừ tạm tồn kho, hủy đơn thì trả lại',webCfg['w-hold'])}${sw('w-dup','Chặn đơn trùng SĐT trong 24 giờ','Đơn sau vào mục Cần kiểm tra',webCfg['w-dup'])}${sw('w-risk','Cảnh báo khách từng hoàn hàng','Dựa trên lịch sử đơn của SĐT',webCfg['w-risk'])}</div><div class="fld"><label for="w-callmin">Bắt buộc gọi xác nhận đơn COD</label><select id="w-callmin">${opt('w-callmin',[['0','Mọi đơn COD'],['500000','Đơn COD từ 500.000đ'],['1000000','Đơn COD từ 1.000.000đ'],['none','Không bắt buộc']])}</select></div></div>`;
+  h+=`<div class="box"><h3>Đồng bộ ngược về website</h3><div>${sw('w-sync-status','Cập nhật trạng thái đơn trên website','Đã duyệt, đang giao, đã giao, đã hủy',webCfg['w-sync-status'])}${sw('w-sync-track','Gửi mã vận đơn về website','Khách tra cứu được trên web',webCfg['w-sync-track'])}${sw('w-sync-stock','Đồng bộ tồn kho lên website','Hết hàng trong kho thì web báo hết',webCfg['w-sync-stock'])}</div></div>`;
+  h+=`<div class="box"><h3>Sắp xếp, chia đơn, lý do hủy</h3><div class="fld"><label for="w-sort">Sắp xếp mặc định</label><select id="w-sort">${opt('w-sort',WEB_SORT)}</select></div><div class="fld"><label for="w-assign">Chia đơn cho nhân viên</label><select id="w-assign">${opt('w-assign',[['even','Chia đều lần lượt'],['free','Ai nhận trước thì làm'],['site','Theo website']])}</select></div><p>Lý do hủy đơn (bắt buộc chọn):</p><div class="li-tags">${CANCEL_W.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div>`;
+  return h+'</div>';
+}
+
+function render(){renderMain()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ch],[data-sel],[data-act]');if(!b||!b.closest('#app'))return;
+  if(b.dataset.ch){view='ch';cur=b.dataset.ch;sel=null;return render();}
+  if(b.dataset.sel){sel=b.dataset.sel;return render();}
+  const a=b.dataset.act,i=items.find(x=>x.id===sel);
+  if(a==='quick'&&i){i.msgs.push(['shop',b.dataset.q,now()]);return render();}
+  if(a==='send'&&i){let v=$('#reply-input').value.trim();if(!v)return;const tp=templates.find(t=>t.k===v);if(tp)v=fill(tp.t,i);i.msgs.push(['shop',v,now()]);return render();}
+  if(a==='fbtab'){fbTab=b.dataset.v;return render();}
+  if(a==='zns-new'){toast('Bản thật: soạn nội dung, chọn tham số (tên khách, mã đơn…), gửi Zalo duyệt. Duyệt xong mới bật được.');return;}
+  if(a==='zl-qr'){toast('Bản thật: tải ảnh mã QR của OA để in lên tem, túi hàng, phiếu cảm ơn.');return;}
+  if(a==='lptab'){lpTab=b.dataset.v;return render();}
+  if(a==='lpf'){lpF=b.dataset.v;return render();}
+  if(a==='lp-dial'){toast('Bản thật: bấm để gọi qua tổng đài hoặc điện thoại, gọi xong chọn kết quả cuộc gọi.');return;}
+  if(a==='lp-add'){toast('Bản thật: nhập tên, link, sản phẩm của landing mới rồi gắn link nhận dữ liệu vào form.');return;}
+  if(a==='lp-addfield'){toast('Bản thật: chọn tên ô trên form và nơi lưu trong hệ thống.');return;}
+  if(a==='lp-copy'){const el=$('#lp-url'),fb=()=>{el.select();toast('Chưa sao chép tự động được. Link đã được bôi đen, nhấn Ctrl+C.');};
+    try{navigator.clipboard.writeText(el.value).then(()=>toast('Đã sao chép link nhận dữ liệu.'),fb);}catch(e){fb();}return;}
+  if(a==='fbf'){fbF=b.dataset.v;return render();}
+  if(a==='fbr'){fbRight=b.dataset.v;return render();}
+  if(a==='fbtag'&&i){const v=b.dataset.v,t=i.tags||[];i.tags=t.includes(v)?t.filter(x=>x!==v):t.concat(v);return render();}
+  if(a==='tpl'&&i){i.msgs.push(['shop',fill(templates[+b.dataset.v].t,i),now()]);return render();}
+  if(a==='post'){curPost=b.dataset.v;return render();}
+  const P=posts.find(x=>x.id===curPost),C=P&&P.cmts[+b.dataset.v];
+  if(a&&a.startsWith('live-')&&P){
+    P.done=P.done||{};P.oid=P.oid||{};
+    const all=liveGroups(P),gs=all.filter(g=>g.lines.length),g=all.find(x=>x.n===b.dataset.v),pr=prod(P.set.pid);
+    const mkOrder=g=>{const r=createCore({kind:'live',post:P,hd:g.n},false);return r.err?0:1;};
+    const ask=g=>{const q=qtyOf(g),n=it({ch:'tt',name:'@'+g.n,src:'Tin nhắn TikTok',via:'live',post:P.title,pid:P.set.pid,qty:q,tags:['mh'],status:'cho',time:now(),
+      msgs:g.cmts.map(c=>['kh',c.t]).concat([['shop',`Shop đã nhận đơn ${q} đôi H002 của bạn trong live (${g.lines.map(l=>'size '+l.size+' '+l.color).join(', ')}). Bạn gửi giúp shop tên người nhận, SĐT và địa chỉ nhé.`,now()]])});
+      items.push(n);n.base=g.cmts.length;P.done[g.n]='asked';P.conv=P.conv||{};P.conv[g.n]=n.id;n.liveRef={p:P,h:g.n};setTimeout(()=>liveReply(n),2500+Math.random()*2000);};
+    if(a==='live-order'&&g){if(!mkOrder(g)){P.liveSel=g.n;toast(`Đơn của @${g.n} còn thiếu thông tin, mở khung tạo đơn để bổ sung.`);return render();}toast(`Đã lưu đơn ${P.oid[g.n]} cho @${g.n}, chuyển sang Chờ đẩy vận chuyển.`);return render();}
+    if(a==='live-edit'&&g){const k=KNOWN[g.n],n=it({ch:'tt',name:k.name,src:'Tin nhắn TikTok',via:'live',post:P.title,pid:P.set.pid,qty:qtyOf(g),phone:k.phone,addr:k.addr,old:k.n,tags:['mh'],time:now(),msgs:g.cmts.map(c=>['kh',c.t])});items.push(n);P.done[g.n]='edit';fbTab='chat';fbF='all';fbTag='';fbQ='';fbRight='don';sel=n.id;return render();}
+    if(a==='live-ask'&&g){ask(g);toast(`Đã nhắn hỏi thông tin @${g.n}. Khách trả lời thì Hội thoại hiện số đỏ.`);return render();}
+    if(a==='live-old'){let c=0,miss=0;for(const x of gs)if(KNOWN[x.n]&&!P.done[x.n]&&!(P.spam||{})[x.n]){if(mkOrder(x))c++;else miss++;}toast(`Đã lưu ${c} đơn cho khách cũ, chuyển sang Chờ đẩy vận chuyển.`+(miss?` ${miss} khách còn thiếu thông tin, mở Tạo đơn để bổ sung.`:''));return render();}
+    if(a==='live-new'){let c=0;for(const x of gs)if(!KNOWN[x.n]&&!P.done[x.n]&&!(P.spam||{})[x.n]&&!(P.conv||{})[x.n]){ask(x);c++;}toast(`Đã nhắn hỏi thông tin ${c} khách mới qua tin nhắn TikTok.`);return render();}
+    if(a==='live-fil'){P.lfil=b.dataset.v;return render();}
+    if(a==='live-form'&&g){P.liveSel=g.n;return render();}
+    if(a==='live-close'){P.liveSel=null;return render();}
+    if(a==='live-msg'&&g){P.conv=P.conv||{};let n=P.conv[g.n]&&items.find(x=>x.id===P.conv[g.n]);
+      if(!n){const k=KNOWN[g.n];n=it({ch:'tt',name:k?k.name:'@'+g.n,src:'Tin nhắn TikTok',via:'live',post:P.title,pid:P.set.pid,qty:Math.max(1,qtyOf(g)),phone:k?k.phone:'',addr:k?k.addr:'',old:k?k.n:0,tags:['mh'],status:'dang',time:now(),msgs:g.cmts.map(c=>['kh',c.t])});
+        if(P.done[g.n]==='order'){n.status='chot';n.order=P.oid[g.n];}n.liveRef={p:P,h:g.n};n.base=g.cmts.length;items.push(n);P.conv[g.n]=n.id;}
+      fbTab='chat';fbF='all';fbTag='';fbQ='';fbRight='don';sel=n.id;return render();}
+    if(a==='live-dm'){toast(`Đã nhắn riêng cho @${b.dataset.v} qua tin nhắn TikTok.`);return;}
+  }
+  if(a==='cmt2chat'&&C){const n=it({ch:socCh,name:C.n,src:'Bình luận '+(P.type==='live'?'live':L().post),via:'cmt',post:P.title,pid:P.set.pid,time:C.time,tags:['mh'],msgs:[['kh',C.t]]});items.push(n);C.order=true;fbTab='chat';fbF='all';fbTag='';fbQ='';fbRight='don';sel=n.id;bumped[socCh]=1;toast(`Đã chuyển bình luận của ${C.n} vào Hội thoại, khung chốt đơn đã điền sẵn.`);return render();}
+  if(a==='cmtreply'&&C){toast(`Đã nhắn riêng cho ${C.n} qua ${L().dm}.`);return;}
+  if(a==='cmthide'&&C){const ph=PHONE_RE.test(C.t),hid=C.hidden||(P.set.hide&&ph&&!C.shown);if(hid){C.hidden=false;C.shown=true;}else{C.hidden=true;C.shown=false;}return render();}
+  if(a==='reconnect'){pages[+b.dataset.v].ok=true;toast(`Đã kết nối lại ${L().acc}. Tin nhắn trong lúc mất kết nối sẽ được lấy bù.`);return render();}
+  if(a==='addpage'){toast(`Bản thật sẽ mở cửa sổ đăng nhập ${L().name} để chọn ${L().acc} cần kết nối.`);return;}
+  if(a==='tpladd'){let k=$('#tpl-k').value.trim(),t=$('#tpl-t').value.trim();if(!k||!t){toast('Nhập mã mẫu và nội dung rồi bấm Thêm mẫu.');return;}if(k[0]!=='/')k='/'+k;templates.push({k,t});toast(`Đã thêm mẫu ${k}.`);return render();}
+  if(a==='call'&&i){const f=form(i),v=b.dataset.v;
+    const wd=i.ch==='web'?'Đơn':'Lead';
+    if(v==='later'){i.laterOpen=!i.laterOpen;i.refuseOpen=false;if(!i.laterOpen)i.laterV='';return render();}
+    if(v==='refuse'){i.refuseOpen=!i.refuseOpen;i.laterOpen=false;if(!i.refuseOpen){i.refuseR='';i.refuseNote='';}return render();}
+    const nt=$('#lp-callnote'),note=String(i.callNote!=null?i.callNote:(nt?nt.value:'')).trim();
+    i.calls++;i.callNote='';i.laterOpen=false;i.refuseOpen=false;
+    (i.callLog=i.callLog||[]).push({t:now(),r:v,l:CALL_LAB[v]||v,note,by:ME});
+    if(v==='wrong'){i.status='bo';i.cancel={t:now(),by:ME,r:'Số sai',note};f.call='';toast(`Đã ghi: số sai. ${wd} chuyển sang Đã hủy, vẫn khôi phục được.`);return render();}
+    f.call=v;
+    if(v==='no')toast(`Đã ghi: không nghe máy. ${wd} vẫn nằm trong danh sách cần gọi.`);
+    if(v==='off')toast(`Đã ghi: thuê bao không liên lạc được. ${wd} vẫn nằm trong danh sách cần gọi.`);
+    if(v==='ok')toast(i.ch==='web'?'Khách xác nhận đơn. Kiểm tra thông tin rồi chọn đơn vị vận chuyển để duyệt.':'Khách đồng ý. Kiểm tra thông tin rồi chọn đơn vị vận chuyển để tạo đơn.');
+    return render();}
+  if(a==='lp-later'&&i){i.laterV=b.dataset.v;return render();}
+  if(a==='lp-later-x'&&i){i.laterOpen=false;i.laterV='';return render();}
+  if(a==='lp-later-ok'&&i){const v=i.laterV;if(!v){toast('Chọn giờ hẹn gọi lại trước.');return;}
+    let ts;if(/^\d+$/.test(v))ts=Date.now()+(+v)*60e3;else{const m=/(\d{2}):(\d{2})/.exec(v),d=new Date();if(v[0]==='m')d.setDate(d.getDate()+1);d.setHours(+m[1],+m[2],0,0);ts=d.getTime();}
+    const d=new Date(ts),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),cb=v[0]==='m'?hm+' mai':hm;
+    const note=String(i.callNote||'').trim();i.calls++;i.callNote='';i.callback=cb;i.cbts=ts;i.laterOpen=false;i.laterV='';form(i).call='later';
+    (i.callLog=i.callLog||[]).push({t:now(),r:'later',l:'Hẹn gọi lại lúc '+cb,note,by:ME});
+    toast(`Đã hẹn gọi lại lúc ${cb}. Đến giờ hệ thống sẽ nhắc và đưa ${i.ch==='web'?'đơn':'lead'} lên đầu danh sách.`);return render();}
+  if(a==='lp-rf'&&i){i.refuseR=b.dataset.v;return render();}
+  if(a==='lp-rf-x'&&i){i.refuseOpen=false;i.refuseR='';i.refuseNote='';return render();}
+  if(a==='lp-rf-ok'&&i){const r=i.refuseR,rn=String(i.refuseNote||'').trim();
+    if(!r){toast('Chọn lý do từ chối trước.');return;}
+    if(r==='Lý do khác'&&!rn){toast('Chọn "Lý do khác" thì cần ghi rõ lý do.');return;}
+    const note=[rn,String(i.callNote||'').trim()].filter(Boolean).join(' · ');
+    i.calls++;i.callNote='';i.status='bo';i.refuseOpen=false;i.cancel={t:now(),by:ME,r:'Từ chối đơn – '+r,note};form(i).call='';
+    (i.callLog=i.callLog||[]).push({t:now(),r:'refuse',l:'Từ chối đơn – '+r,note,by:ME});
+    i.refuseR='';i.refuseNote='';
+    toast(`Đã ghi khách từ chối đơn. Lý do: ${r}. ${i.ch==='web'?'Đơn':'Lead'} chuyển sang Đã hủy, vẫn khôi phục được.`);return render();}
+  if(a==='of-edit'){const d=draftOf(activeCtx);if(d){d.ed=true;ofFull('of-name');}return;}
+  if(a==='of-done'){const d=draftOf(activeCtx);if(!d)return;if(recvDone(d)){d.ed=false;ofFull();}else toast('Còn thiếu: '+readyIssues(d,activeCtx).filter(x=>RECV_KEYS.includes(x)).join(', ')+'.');return;}
+  if(a==='of-more'){const d=draftOf(activeCtx);if(d){d.moreCar=!d.moreCar;const bx=$('#of-ship-box');if(bx)bx.innerHTML=shipHtml(activeCtx);}return;}
+  if(a==='of-add'){const d=draftOf(activeCtx);if(d){d.lines.push(mkLine(d.lines.length?d.lines[d.lines.length-1].pid:'p4',1));ofFull('of-l'+(d.lines.length-1)+'-pid');}return;}
+  if(a==='of-del'){const d=draftOf(activeCtx);if(d&&d.lines.length>1){d.lines.splice(+b.dataset.v,1);ofFull();}return;}
+  if(a==='of-car'){const d=draftOf(activeCtx);if(d){const [c,s]=b.dataset.v.split('|');d.car={c,s};const bx=$('#of-ship-box');if(bx)bx.innerHTML=shipHtml(activeCtx);const go=document.querySelector('.of-go');if(go)go.focus();}return;}
+  if(a==='of-parse'){const d=draftOf(activeCtx),r=$('#of-raw');if(d&&r){d.raw=r.value;applyParse(d);ofFull('of-raw');}return;}
+  if(a==='of-create'){createOrder(activeCtx,true);return;}
+  if(a==='of-later'){createOrder(activeCtx,false);return;}
+  if(a==='of-label'){showLabel(b.dataset.v);return;}
+  if(a==='go-ship'){view='ship';return render();}
+  if(a==='bo'&&i&&(i.ch==='lp'||i.ch==='web')){i.cancelOpen=true;return render();}
+  if(a==='webtab'){webTab=b.dataset.v;return render();}
+  if(a==='webf'){webF=b.dataset.v;return render();}
+  if(a==='web-plat'){webPlat=b.dataset.v;return render();}
+  if(a==='web-connect'){toast('Bản thật: chọn nền tảng website, làm theo các bước trong Cấu hình web để gắn link nhận đơn.');return;}
+  if(a==='web-addsku'){toast('Bản thật: chọn mã SKU trên web và sản phẩm, size, màu tương ứng trong hệ thống.');return;}
+  if(a==='web-copy'){const el=$('#web-url'),fb=()=>{el.select();toast('Chưa sao chép tự động được. Link đã được bôi đen, nhấn Ctrl+C.');};
+    try{navigator.clipboard.writeText(el.value).then(()=>toast('Đã sao chép link nhận đơn.'),fb);}catch(e){fb();}return;}
+  if(a==='web-test'){const code='TEST-'+(WEBLOG.length+1),n=it({ch:'web',code,site:'w1',name:'Đơn thử',phone:'0900 000 000',addr:'Địa chỉ thử, P. Bến Nghé, TP. Hồ Chí Minh',pid:'p4',lines:[{size:'40',color:'Đen',qty:1}],qty:1,ship:0,pay:'cod',time:now(),page:'(gửi thử từ Cấu hình web)',utm:'Thử kết nối',test:true});
+    items.push(n);WEBLOG.unshift({t:now(),code,r:'ok',m:'Đã nhận (đơn thử)'});bumped.web=1;toast(`Đã nhận đơn thử ${code}. Kết nối hoạt động. Đơn thử nằm trong tab Đơn web, hủy với lý do "Đặt nhầm / đặt thử".`);return render();}
+  if(a==='lp-cr'&&i){i.cancelR=b.dataset.v;return render();}
+  if(a==='lp-cancel-x'&&i){i.cancelOpen=false;i.cancelR='';i.cancelNote='';return render();}
+  if(a==='lp-cancel-ok'&&i){const note=(i.cancelNote||'').trim();
+    if(!i.cancelR){toast('Chọn lý do hủy trước.');return;}
+    if(i.cancelR==='Lý do khác'&&!note){toast('Chọn "Lý do khác" thì cần ghi chú cụ thể.');return;}
+    i.status='bo';i.cancelOpen=false;i.cancel={t:now(),by:ME,r:i.cancelR,note};
+    const wd=i.ch==='web'?'đơn':'lead';
+    (i.callLog=i.callLog||[]).push({t:now(),r:'cancel',l:'Hủy '+wd+' – '+i.cancelR,note,by:ME});
+    toast(`Đã hủy ${wd} ${i.code||i.name}. Lý do: ${i.cancelR}. Số đỏ giảm 1.`);return render();}
+  if(a==='lp-restore'&&i){i.status='dang';i.cancel=null;i.cancelR='';i.cancelNote='';
+    (i.callLog=i.callLog||[]).push({t:now(),r:'restore',l:'Khôi phục '+(i.ch==='web'?'đơn':'lead'),note:'',by:ME});
+    toast('Đã khôi phục lead. Việc khôi phục được ghi vào lịch sử.');return render();}
+  if(a==='bo'&&i){i.status='bo';toast('Đã đóng mục này. Số đỏ giảm 1.');sel=null;return render();}
+  if(a==='push'){const o=orders.find(x=>x.id===b.dataset.o);if(!o||o.code)return;push(o);toast(`Đã đẩy ${o.id} sang ${o.carrier}. Mã vận đơn ${o.code}.`);return render();}
+  if(a==='pushall'){let n=0;for(const o of orders)if(!o.code){push(o);n++;}toast(`Đã đẩy ${n} đơn sang đơn vị vận chuyển.`);return render();}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='lp-cnote'){const n=items.find(x=>x.id===sel);if(n)n.cancelNote=el.value;return;}
+  if(el.id==='lp-callnote'){const n=items.find(x=>x.id===sel);if(n)n.callNote=el.value;return;}
+  if(el.id==='lp-rnote'){const n=items.find(x=>x.id===sel);if(n)n.refuseNote=el.value;return;}
+  if(el.id==='web-q'){webQ=el.value;const l=$('#web-list');if(l)l.innerHTML=webListHtml(webList());return;}
+  if(el.id==='lp-q'){lpQ=el.value;const l=$('#lp-list');if(l)l.innerHTML=lpListHtml(lpList());return;}
+  if(el.id==='fb-q'){fbQ=el.value;const l=$('#fb-list');if(l)l.innerHTML=fbListHtml(fbList());return;}
+  if(el.id==='fb-note'){const n=items.find(x=>x.id===sel);if(n)n.note=el.value;return;}
+  if(el.dataset&&(el.dataset.of||el.dataset.ofl)){ofInput(el);return;}
+  if(el.dataset&&el.dataset.p){const p=posts.find(x=>x.id===curPost);if(p)p.set[el.dataset.p]=el.value;return;}
+  if(!el.dataset||!el.dataset.k||!el.closest('#form'))return;const i=items.find(x=>x.id===sel);if(!i)return;
+  form(i)[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;$('#f-total').textContent=money(total(form(i)));
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&(el.dataset.of||el.dataset.ofl)){ofChange(el);return;}
+  if(el.id==='fb-tag'){fbTag=el.value;return render();}
+  if(el.dataset&&el.dataset.spam){const p=posts.find(x=>x.id===curPost);if(!p)return;p.spam=p.spam||{};const hd=el.dataset.spam;p.spam[hd]=el.checked;if(el.checked&&p.liveSel===hd)p.liveSel=null;
+    toast(el.checked?`Đã đánh dấu @${hd} là spam. Xem lại trong bộ lọc Spam.`:`Đã bỏ đánh dấu spam cho @${hd}.`);return render();}
+  if(el.id==='c-assign'){cfg.assign=el.value;toast('Đã đổi cách chia hội thoại: '+el.options[el.selectedIndex].text+'.');return;}
+  if(el.dataset&&el.dataset.zns){const z=ZNS_T[+el.dataset.zns];z.on=el.checked;toast((el.checked?'Đã bật tự gửi: ':'Đã tắt tự gửi: ')+z.n+'.');return render();}
+  if(el.id==='web-sort'){webSort=el.value;return render();}
+  if(el.id==='web-site'){webSite=el.value;return render();}
+  if(el.id==='w-callmin'||el.id==='w-sort'||el.id==='w-assign'){webCfg[el.id]=el.value;if(el.id==='w-sort')webSort=el.value;toast('Đã lưu: '+el.options[el.selectedIndex].text+'.');return;}
+  if(el.dataset&&el.dataset.webon){const w=WEBSITES.find(x=>x.id===el.dataset.webon);w.on=el.checked;toast((el.checked?'Đã bật':'Đã tạm dừng')+' nhận đơn từ '+w.n+'.');return;}
+  if(el.id==='lp-land'){lpLand=el.value;return render();}
+  if(el.id==='lp-sort'){lpSort=el.value;return render();}
+  if(el.id==='l-sort'){lpCfg.sort=el.value;lpSort=el.value;toast('Đã đổi cách sắp xếp mặc định: '+el.options[el.selectedIndex].text+'.');return;}
+  if(el.id==='l-assign'||el.id==='l-dupwin'||el.id==='l-maxcall'){lpCfg[el.id]=el.value;toast('Đã lưu: '+el.options[el.selectedIndex].text+'.');return;}
+  if(el.dataset&&el.dataset.lpon){const l=LANDINGS.find(x=>x.id===el.dataset.lpon);l.on=el.checked;toast((el.checked?'Đã bật':'Đã tạm dừng')+' nhận lead từ '+l.n+'.');return;}
+  if(el.dataset&&el.dataset.sw){const id=el.dataset.sw;if(id.startsWith('p-')){const p=posts.find(x=>x.id===curPost);p.set[id.slice(2)]=el.checked;render();}else if(id.startsWith('l-'))lpCfg[id]=el.checked;else if(id.startsWith('w-'))webCfg[id]=el.checked;else cfg[id]=el.checked;
+    const swl=el.closest('.sw'),lab=swl?swl.querySelector('b').textContent:(el.getAttribute('aria-label')||'');toast((el.checked?'Đã bật: ':'Đã tắt: ')+lab+'.');return;}
+  if(el.dataset&&el.dataset.car){const o=orders.find(x=>x.id===el.dataset.car);if(o){const [c,s]=el.value.split('|');setCarrier(o,c,s);}}
+  if(el.dataset&&el.dataset.k&&el.closest('#form')){const i=items.find(x=>x.id===sel);if(i){form(i)[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;$('#f-total').textContent=money(total(form(i)));}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='reply-input'){e.preventDefault();const s=document.querySelector('[data-act="send"]');if(s)s.click();}});
+
+const SIM=[
+  ['fb','Bảo Trâm','Tin nhắn Fanpage','p1','Nồi chiên có mấy màu vậy shop?'],
+  ['tt','Khánh Linh','Bình luận video "Mẹo bếp"','p3','Ib giá giúp em với'],
+  ['zl','Chú Hòa','Zalo OA','p4','Gửi chú 1 đôi H002 size 42 đen, sđt 0983 555 111, 5 Hùng Vương, P. Phú Nhuận, TP. Huế'],
+  ['lp','Võ Thanh Tâm',null,'p1'],
+  ['web','Đặng Mỹ Duyên',null,'p2'],
+  ['fb','Gia Huy','Bình luận livestream','p2','Chốt 1 máy xay nha shop']
+];let simI=0;
+$('#btn-sim').addEventListener('click',()=>{
+  const s=SIM[simI++%SIM.length];const d=new Date();const t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  let o={ch:s[0],name:s[1],src:s[2],pid:s[3],time:t};
+  if(s[4])o.msgs=[['kh',s[4]]];
+  if(['fb','tt','zl'].includes(s[0])){o.via=s[2].startsWith('Bình luận')?'cmt':'inbox';o.pid='p4';o.tags=[];if(s[0]==='zl')o.follow=true;}
+  if(s[0]==='lp'){o.phone='0909 '+Math.floor(100+Math.random()*900)+' '+Math.floor(100+Math.random()*900);o.landing='lp-h002-sale-11';o.utm='Quảng cáo Facebook';o.camp='H002_1111';o.pid='p4';o.ans={size:'40',color:'Đen'};}
+  if(s[0]==='web'){Object.assign(o,{phone:'0937 246 810',email:'duyen.dm@gmail.com',addr:'17 Lý Thường Kiệt, P. Cửa Nam, TP. Hà Nội',code:'W'+(1050+simI),site:'w1',pid:'p4',lines:[{size:'40',color:'Đen',qty:1}],qty:1,ship:0,pay:'paid',page:'h002.vn/dep-h002',utm:'Google'});}
+  items.push(it(o));bumped[s[0]]=1;
+  toast(`Có ${CH[s[0]].kind==='chat'?'tin nhắn':CH[s[0]].kind==='lead'?'lead':'đơn'} mới ở ${CH[s[0]].n}. Số đỏ tăng 1.`);
+  if(view==='ch'&&cur===s[0]){const keep=sel;renderMain();sel=keep;}else renderNav();
+});
+$('#btn-ship').addEventListener('click',()=>{view='ship';render();});
+render();
+})();
+</script>
