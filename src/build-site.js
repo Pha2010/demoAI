@@ -14,6 +14,6 @@ function page(file){
 fs.writeFileSync(path.join(out,'index.html'),page('he-thong.html'));
 fs.writeFileSync(path.join(out,'tai-lieu.html'),page('kenh-ban-hang.html'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
-for(const f of ['kenh-ban-hang.html','shell.js','shell.tpl.html','build.js','build-site.js','serve.js','contrast.js','chay-xem-thu.bat','TINH-TRANG.md'])
+for(const f of ['kenh-ban-hang.html','shell.js','van-hanh.js','shell.tpl.html','build.js','build-site.js','serve.js','contrast.js','chay-xem-thu.bat','TINH-TRANG.md'])
   fs.copyFileSync(path.join(d,f),path.join(src,f));
 console.log('Đã tạo:',fs.readdirSync(out).join(', '),'| src:',fs.readdirSync(src).length,'file');

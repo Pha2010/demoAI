@@ -1,4 +1,5 @@
 <title>Kênh bán hàng ngoài sàn</title>
+<meta name="claude:search" content="Tài liệu thiết kế cho dev về hệ thống bán hàng đa kênh: khung chốt đơn từng kênh, đẩy vận chuyển, vận hành đơn hàng theo gói, kèm mô phỏng bấm thử với dữ liệu mẫu.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7,30 +8,18 @@
 /* Layout: tài liệu đọc dọc, mở đầu bằng bản mô phỏng tương tác rộng; phần đặc tả bên dưới giữ cột chữ hẹp */
 /* Bảng màu đã đo tương phản: chữ chính ≥12:1, chữ phụ ≥7:1, chữ mờ ≥4.8:1, viền ô nhập ≥2.2:1, chữ trắng trên đỏ ≥4.5:1 */
 :root{
-  --bg:#EEF2F1; --surface:#FFFFFF; --surface-2:#EDF2F1; --fg:#0F1917; --fg-2:#2E3D3A; --muted:#4D5D59; --line:#CDD7D5;
-  --field:#FFFFFF; --field-line:#97A7A3;
-  --accent:#07685B; --accent-soft:#CDEBE4; --on-accent:#FFFFFF;
-  --badge:#D12A22; --on-badge:#FFFFFF; --danger:#B8241D; --warn:#7F4A00; --warn-soft:#FCEBCB; --ok:#126B34; --ok-soft:#D6F0DF;
-  --bubble-in:#EDF2F1; --bubble-out:#D7EFE9;
-  --t1:#2A5BC0; --t2:#7E37B3; --t3:#12703A; --t4:#0A6680; --t5:#8A5A0C; --t6:#B0332C;
+  /* Giao diện trắng sáng, xanh dương. Luôn sáng, không đổi theo chế độ tối của máy */
+  color-scheme:light;
+  --bg:#E9ECF1; --chrome:#F2F4F8; --surface:#FFFFFF; --surface-2:#F1F4F8; --fg:#16202E; --fg-2:#344054; --muted:#556072; --line:#DFE4EB;
+  --field:#FFFFFF; --field-line:#A0AABA;
+  --accent:#0B54B5; --accent-soft:#E2EDFC; --on-accent:#FFFFFF;
+  --badge:#D92D25; --on-badge:#FFFFFF; --danger:#C2261E; --warn:#854D00; --warn-soft:#FFF0D1; --ok:#07706C; --ok-soft:#D8F3F0;
+  --bubble-in:#F1F4F8; --bubble-out:#E2EDFC;
+  --t1:#1D5FC4; --t2:#7E37B3; --t3:#12703A; --t4:#0A6680; --t5:#8A5A0C; --t6:#B0332C;
   --f-display:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono","Consolas",monospace;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0A1110; --surface:#141D1C; --surface-2:#1E2A28; --fg:#F0F6F4; --fg-2:#CBD8D5; --muted:#A6B6B2; --line:#2F403D;
-  --field:#0E1615; --field-line:#4F6460;
-  --accent:#52D4BF; --accent-soft:#1C4D45; --on-accent:#04201B;
-  --badge:#D63A2F; --on-badge:#FFFFFF; --danger:#FF8B82; --warn:#F4BB5A; --warn-soft:#3D2E10; --ok:#68DB95; --ok-soft:#153A25;
-  --bubble-in:#22302E; --bubble-out:#1A4039;
-  --t1:#93B6FF; --t2:#D6A9F6; --t3:#72E2A0; --t4:#68D3EC; --t5:#F4C163; --t6:#FF948C; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --bg:#0A1110; --surface:#141D1C; --surface-2:#1E2A28; --fg:#F0F6F4; --fg-2:#CBD8D5; --muted:#A6B6B2; --line:#2F403D;
-  --field:#0E1615; --field-line:#4F6460;
-  --accent:#52D4BF; --accent-soft:#1C4D45; --on-accent:#04201B;
-  --badge:#D63A2F; --on-badge:#FFFFFF; --danger:#FF8B82; --warn:#F4BB5A; --warn-soft:#3D2E10; --ok:#68DB95; --ok-soft:#153A25;
-  --bubble-in:#22302E; --bubble-out:#1A4039;
-  --t1:#93B6FF; --t2:#D6A9F6; --t3:#72E2A0; --t4:#68D3EC; --t5:#F4C163; --t6:#FF948C; color-scheme:dark }
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
@@ -410,7 +399,7 @@ input.tog:checked::after{left:18px}
   <span class="eyebrow">Hệ thống quản lý bán hàng · Phân hệ Bán hàng</span>
   <h1>Kênh bán hàng ngoài sàn</h1>
   <p class="lead">Gom đơn và tin nhắn từ Facebook, TikTok, Landing page, Web và Zalo về một chỗ. Mỗi kênh có khung chốt đơn riêng. Có việc mới thì kênh hiện số đỏ ở góc. Chốt xong thì đẩy đơn sang đơn vị vận chuyển.</p>
-  <div class="meta"><span>Loại tài liệu: <b>Thiết kế ý tưởng để trao đổi với dev</b></span><span>Ngày: <b>05/11/2026</b></span><span>Trạng thái: <b>Bản nháp, còn câu hỏi cần chốt</b></span></div>
+  <div class="meta"><span>Loại tài liệu: <b>Thiết kế ý tưởng để trao đổi với dev</b></span><span>Cập nhật: <b>08/12/2026</b></span><span>Trạng thái: <b>Bản nháp, còn câu hỏi cần chốt</b></span></div>
 </header>
 
 <section>
@@ -823,6 +812,41 @@ input.tog:checked::after{left:18px}
 
 <section>
   <div class="prose">
+    <span class="eyebrow">Menu Vận hành</span>
+    <h2>Đơn hàng: Gói thường và Gói cao</h2>
+    <p>Vận đơn xuất hiện ở Vận hành ngay khi đơn có mã vận đơn, gồm đơn 5 kênh và đơn sàn. Gói của shop quyết định menu nào hiện ra. Trang hệ thống có nút Gói thường / Gói cao ở đầu menu trái để xem thử.</p>
+  </div>
+  <div class="tbl-wrap"><table class="spec-tbl">
+    <thead><tr><th>Gói</th><th>Menu</th><th>Làm gì</th><th>Số đỏ đếm gì</th></tr></thead>
+    <tbody>
+      <tr><td>Cả hai gói</td><td>Đơn hàng</td><td>Bảng mọi đơn đã chốt. Thanh trạng thái: Tất cả, Đơn nháp, Đã xác nhận, Chưa in, Đang giao, Giao thất bại (kèm lần thứ mấy và lý do), Thành công, Hủy, Hoàn. Cột: mã đơn, khách hàng, địa chỉ, sản phẩm, tổng tiền, nguồn đơn, vận đơn, trạng thái, nhân viên tạo đơn, thao tác. Không có cột thanh toán, hóa đơn. Thao tác: in bill kèm số lần đã in, sao chép đơn. Lọc kết hợp SKU với trạng thái chi tiết (chưa tạo vận đơn, chưa in bill, chờ xuất, giao thất bại, đang hoàn về…), nguồn, thời gian. Lọc SKU thì hiện tổng số lượng cần lấy, để in bill và lấy hàng theo từng mã. Bấm mã đơn để xem lịch sử giao. Riêng Gói thường: chọn đơn đã in bill rồi bấm Xuất đi.</td><td>Gói thường: đơn chưa xuất</td></tr>
+      <tr><td>Gói cao</td><td>Xử lí hàng xuất</td><td>In bill → quét hoặc nhập đủ mã vận đơn, nhấn Enter hoặc bấm Xác nhận quay → hệ thống ghi hình lúc đóng gói, dán bill → quét lại mã đó hoặc bấm Kết thúc → video tự lưu vào đơn → xuất cho đơn vị vận chuyển, từng đơn hoặc cả hãng. Đang quay thì không nhận mã đơn khác. Quét lặp trong 3 giây đầu được bỏ qua. Chưa có video thì chưa xuất được.</td><td>Đơn chưa xuất</td></tr>
+      <tr><td>Gói cao</td><td>Xử lí đơn hàng giao</td><td>Bảng danh sách giống Đơn hàng, thanh trạng thái: Tất cả, Giao thất bại lần 1, lần 2, từ 3 lần. Thêm mục Khiếu nại ĐVVC. Mỗi đơn chọn một kết quả xử lí. <b>Đồng ý chuyển hoàn</b>: đơn hoàn về là hợp lí. <b>Yêu cầu giao tiếp</b> (khách chịu nhận) bắt buộc có lí do: shipper fake fail không gọi khách; sai số điện thoại, đã yêu cầu đổi; lí do khác. Yêu cầu kèm lí do gửi sang Allship qua tin nhắn liên kết giữa hai hệ thống (Allship trả lời vào lịch sử đơn) hoặc Zalo. Khách nhận được là hợp lí; lại thất bại hoặc bị hoàn là không hợp lí, hiện tick khiếu nại đơn vị vận chuyển, rồi chọn kết quả khiếu nại. <b>Nhân viên xử lí</b> tách riêng với sales tạo đơn: người xử lí đầu tiên được tự ghi tên theo tài khoản đăng nhập, đổi được, có lưu lịch sử. <b>Thanh hiệu quả</b> cho Yêu cầu giao tiếp và Đã khiếu nại: số đơn, thành công, thất bại, đang chờ, tỉ lệ = thành công / (thành công + thất bại); theo bộ lọc đơn vị vận chuyển. Bấm vào từng số thì bảng hiện đúng các đơn đó để xử lí tiếp. Đếm theo đơn, lấy kết quả mới nhất; đơn đã đồng ý chuyển hoàn thì không đưa vào thanh này. Xử lí xong thì đơn rời danh sách, xem tiếp ở Đơn hàng. Bấm Xử lí thì mở khung bên phải. CSKH lọc đơn thất bại theo lý do, hãng. Nhắn từng khách hoặc hàng loạt, nhắn và gọi shipper. Gửi hãng: giao lại, đổi người nhận, SĐT, địa chỉ, COD, giao hàng 1 phần (GH1P), ghi chú, chuyển hoàn.</td><td>Đơn thất bại chưa xử lí</td></tr>
+      <tr><td>Gói cao</td><td>Xử lí hàng hoàn</td><td>Bố cục giống Xử lí hàng xuất; thao tác nằm liền nhau (quét, tình trạng cùng dòng tên hàng, nhập kho hoặc khiếu nại), video ở dưới. Quét hoặc nhập đủ mã rồi Enter: hệ thống tự nhận kiện về kho và ghi hình; quét lại mã đó để kết thúc và lưu video. Nhận hàng về → quay video khui → đánh dấu từng món (nguyên vẹn, hư hỏng, thiếu, bị tráo) → nhập lại kho hoặc lên khiếu nại kèm video. Đơn khiếu nại chuyển sang <b>bảng Khiếu nại</b>: từng món có ô nhập số lượng bán được để nhập kho trước, không chờ kết quả khiếu nại; sau đó ghi kết quả đền bù. <b>Combo</b> (1 SKU combo) tự tách thành từng món lẻ theo khai báo combo: kiểm tra, khiếu nại và cộng tồn kho theo SKU lẻ, nên 1 combo 2 đôi về kho là 2 đôi; thiếu 1 đôi vẫn nhập được đôi còn lại. Đơn khách chịu nhận nhưng bị hoàn, đang khiếu nại hãng, khui xong cũng vào bảng này.</td><td>Kiện chờ khui</td></tr>
+      <tr><td>Gói cao</td><td>Quản lí video đóng gói</td><td>Tìm, xem lại và tải video đóng gói, video khui hàng theo mã vận đơn. Cũng xem, tải được ngay trong chi tiết đơn hàng và trong khiếu nại.</td><td>Không có</td></tr>
+    </tbody></table></div>
+  <div class="grid2">
+    <div class="box"><h3>Dev cần lưu ý</h3><ul>
+      <li>Mỗi hãng cho đổi thông tin khác nhau sau khi đã gửi hàng. Kiểm tra API từng hãng về đổi SĐT, địa chỉ, COD, giao 1 phần. Hãng không hỗ trợ thì ẩn nút đó.</li>
+      <li>Tên và SĐT shipper chỉ có khi hãng trả về.</li>
+      <li>Đơn sàn: đổi người nhận, địa chỉ, COD trên sàn. Khiếu nại gửi sàn, không gửi hãng.</li>
+      <li>GH1P: phần khách không nhận thành một kiện hoàn riêng, đi qua Xử lí hàng hoàn.</li>
+      <li>Facebook, Zalo giới hạn thời gian chủ động nhắn khách. Quá hạn thì dùng ZNS hoặc SMS.</li>
+      <li>Video gắn mã vận đơn và giờ quay ngay trên hình. Máy quét mã vạch nhập vào ô quét.</li>
+      <li>Mọi thao tác ghi người làm và thời gian.</li>
+    </ul></div>
+    <div class="box"><h3>Cần chốt cho Vận hành</h3><ul>
+      <li>Gói cao: bắt buộc có video mới cho xuất (đang làm vậy), hay cho bỏ qua?</li>
+      <li>Quay bằng camera bàn, webcam hay điện thoại?</li>
+      <li>Lưu video bao lâu: 30, 60 hay 90 ngày?</li>
+      <li>Nhân viên CSKH được tự đổi COD, hay cần quản lý duyệt?</li>
+      <li>Allship có API nhận và trả tin nhắn theo mã vận đơn chưa? Gửi Zalo vào nhóm chung hay vào Zalo của CSKH Allship?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="prose">
     <span class="eyebrow">Cho dev</span>
     <h2>Dữ liệu cần lưu</h2>
   </div>
@@ -906,7 +930,19 @@ input.tog:checked::after{left:18px}
 
 <script>
 (function(){
-const PRODUCTS=[{id:'p1',n:'Nồi chiên không dầu 6L',p:1290000,w:5200},{id:'p2',n:'Máy xay sinh tố mini',p:450000,w:1500},{id:'p3',n:'Bộ dao inox 5 món',p:390000,w:1800},{id:'p4',n:'Dép H002 (size 38–44)',p:289000,w:450,var:'sc'},{id:'p5',n:'Combo 2 đôi H002',p:499000,w:900,var:'txt'}];
+const SIZES=['38','39','40','41','42','43','44'],COLORS=['Đen','Nâu','Xám','Xanh Navy'];
+/* var 'sc': chọn size, màu (sizes rỗng thì chỉ chọn màu). sn: tên ngắn trên đơn. code: phần đầu mã SKU */
+const PRODUCTS=[
+  {id:'p1',n:'Nồi chiên không dầu 6L',code:'NOICHIEN-6L',p:1290000,w:5200},
+  {id:'p2',n:'Máy xay sinh tố mini',code:'MAYXAY-MINI',p:450000,w:1500},
+  {id:'p3',n:'Bộ dao inox 5 món',code:'DAO-5MON',p:390000,w:1800},
+  {id:'p4',n:'Dép H002 (size 38–44)',sn:'Dép H002',code:'H002',p:289000,w:450,var:'sc',sizes:SIZES,colors:COLORS},
+  {id:'p5',n:'Combo 2 đôi H002',code:'COMBO2-H002',p:499000,w:900,var:'txt'},
+  {id:'p6',n:'Áo thun A015 (size S–XL)',sn:'Áo thun A015',code:'A015',p:159000,w:220,var:'sc',sizes:['S','M','L','XL'],colors:['Đen','Trắng','Xám']},
+  {id:'p7',n:'Túi đeo chéo T08',sn:'Túi đeo chéo T08',code:'T08',p:245000,w:400,var:'sc',sizes:[],colors:['Đen','Kem']},
+  {id:'p8',n:'Kem chống nắng 50ml',code:'KCN-50ML',p:189000,w:120},
+  {id:'p9',n:'Bình giữ nhiệt 500ml',code:'BINH-500ML',p:175000,w:420}
+];
 const CH={
   fb:{n:'Facebook',m:'FB',mode:'Hộp thư riêng',kind:'chat'},
   tt:{n:'TikTok',m:'TT',mode:'Hộp thư riêng',kind:'chat'},
@@ -922,6 +958,8 @@ let items=[
   it({ch:'fb',name:'Anh Tuấn',src:'Bình luận bài viết',via:'cmt',post:'Mẫu dép mới về 03/11',time:'09:30',pid:'p4',tags:['ch'],msgs:[['kh','Giá bao nhiêu shop?']]}),
   it({ch:'fb',name:'Minh Thư',src:'Tin nhắn Fanpage Dép H002',via:'inbox',time:'10:05',pid:'p4',tags:['tv'],ad:{name:'Dép H002 giảm còn 289k',id:'1202 5459 3901',text:'Hơn 500k giảm còn 289k, miễn phí ship'},msgs:[['kh','Dép có màu xanh navy không ạ?']]}),
   it({ch:'fb',name:'Hoàng Long',src:'Tin nhắn Fanpage Dép H002',via:'inbox',time:'10:21',pid:'p4',tags:['th'],old:1,phone:'0386 222 444',addr:'9 Phan Đình Phùng, P. Quán Thánh, Q. Ba Đình, TP. Hà Nội',msgs:[['kh','Dép hơi chật, đổi sang size 42 được không shop?']]}),
+  it({ch:'fb',name:'Bảo Ngân',src:'Tin nhắn Fanpage Gia dụng Nhà Xinh',via:'inbox',time:'10:33',pid:'p1',tags:['mh'],msgs:[['kh','Nồi chiên 6L còn hàng không shop?'],['shop','Dạ còn ạ, giá 1.290.000đ ạ'],['kh','Lấy chị 1 cái nhé, sđt 0900 000 151, 45 Nguyễn Trãi, P. Bến Thành, Q.1, TP.HCM']]}),
+  it({ch:'tt',name:'Kim Oanh',src:'Tin nhắn TikTok',via:'inbox',time:'10:29',pid:'p6',qty:2,tags:['mh'],msgs:[['kh','Lấy em 2 áo thun A015 size M màu trắng nha, 0900 000 152, 18 Giang Văn Minh, P. Kim Mã, Q. Ba Đình, TP. Hà Nội']]}),
   it({ch:'tt',name:'Hà Vy',src:'Bình luận video',via:'cmt',post:'Phối đồ với dép H002',time:'08:47',pid:'p4',tags:['ch'],msgs:[['kh','Dép này đi mưa được không shop']]}),
   it({ch:'tt',name:'Quốc Bảo',src:'Tin nhắn TikTok',via:'inbox',time:'10:18',pid:'p4',qty:2,tags:['mh'],msgs:[['kh','Chốt 2 đôi H002 size 42 ship về Đà Nẵng nha, 0905 111 222, 20 Bạch Đằng, Hải Châu']]}),
   it({ch:'tt',name:'Thảo Nhi',src:'Tin nhắn TikTok',via:'inbox',time:'10:40',pid:'p4',tags:['tv'],msgs:[['kh','Màu nâu ngoài đời có đậm không ạ?']]}),
@@ -930,11 +968,16 @@ let items=[
   it({ch:'lp',name:'Phạm Thu Hà',phone:'0868 666 777',pid:'p4',time:'09:41',landing:'lp-h002-sale-11',utm:'Google',camp:'',ans:{size:'39'},calls:1,callback:'14:00',callLog:[{t:'09:50',r:'later',l:'Hẹn gọi lại',note:'Khách đang họp, hẹn 14:00',by:'Thu Trang (Sales)'}]}),
   it({ch:'lp',name:'Đỗ Quang Minh',phone:'0912 555 888',pid:'p4',time:'10:12',landing:'lp-dep-nam-moi',utm:'Quảng cáo Facebook',camp:'NAM_MOI',dup:2,ans:{size:'43',color:'Nâu',note:'Giao giờ hành chính'}}),
   it({ch:'lp',name:'Nguyễn Thị Hoa',phone:'0123 45',pid:'p5',time:'10:30',landing:'lp-h002-combo2',utm:'Quảng cáo TikTok',camp:'COMBO2_T11',bad:true}),
+  it({ch:'lp',name:'Tống Mỹ Dung',phone:'0900 000 153',addr:'5 Xuân Thủy, P. Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội',pid:'p1',time:'10:36',landing:'lp-noi-chien',utm:'Quảng cáo Facebook',camp:'NOICHIEN_T11',ans:{note:'Giao buổi tối'}}),
+  it({ch:'lp',name:'La Thùy Trang',phone:'0900 000 154',pid:'p8',time:'10:44',landing:'lp-kem-chong-nang',utm:'Quảng cáo TikTok',camp:'KCN_T11'}),
   it({ch:'web',code:'W1042',site:'w1',name:'Nguyễn Hoàng Nam',phone:'0903 888 999',email:'nam.nh@gmail.com',addr:'45 Trần Phú, P. Thạch Thang, Q. Hải Châu, TP. Đà Nẵng',pid:'p4',lines:[{size:'41',color:'Đen',qty:1}],qty:1,ship:30000,pay:'cod',time:'10:02',page:'h002.vn/dep-h002',utm:'Quảng cáo Facebook'}),
   it({ch:'web',code:'W1043',site:'w1',name:'Lý Thanh Tú',phone:'0987 120 456',email:'tu.ly@outlook.com',addr:'12 Nguyễn Văn Cừ, P. Ngọc Lâm, Q. Long Biên, TP. Hà Nội',pid:'p5',lines:[{size:'40 + 42',color:'Đen + Xám',qty:1}],qty:1,ship:0,disc:20000,coupon:'GIAM20K',pay:'paid',time:'10:25',page:'h002.vn/combo-2-doi',utm:'Google'}),
   it({ch:'web',code:'W1044',site:'w2',name:'Võ Thị Lan',phone:'0935 777 210',addr:'88 Lê Lợi, Huế',addrWarn:true,pid:'p4',lines:[{size:'38',color:'Nâu',qty:2}],qty:2,ship:30000,pay:'cod',time:'10:48',page:'shop.dep-h002.com/dep-nu',utm:'Zalo'}),
   it({ch:'web',code:'W1045',site:'w1',name:'Trần Bảo',phone:'0369 444 818',addr:'21 Lý Tự Trọng, P. Bến Thành, TP. Hồ Chí Minh',returns:2,oos:true,pid:'p4',lines:[{size:'42',color:'Xám',qty:3}],qty:3,ship:30000,pay:'cod',time:'11:05',page:'h002.vn/dep-h002',utm:'Quảng cáo TikTok'}),
   it({ch:'web',code:'W1046',site:'w1',name:'Nguyễn Hoàng Nam',phone:'0903 888 999',addr:'45 Trần Phú, P. Thạch Thang, Q. Hải Châu, TP. Đà Nẵng',dupOf:'W1042',pid:'p4',lines:[{size:'41',color:'Đen',qty:1}],qty:1,ship:30000,pay:'cod',time:'11:12',page:'h002.vn/dep-h002',utm:'Quảng cáo Facebook'}),
+  it({ch:'web',code:'W1047',site:'w1',name:'Hứa Minh Châu',phone:'0900 000 155',addr:'9 Trần Phú, P. Thạch Thang, Quận Hải Châu, TP. Đà Nẵng',pid:'p7',lines:[{color:'Kem',qty:1}],qty:1,ship:30000,pay:'cod',time:'11:18',page:'h002.vn/tui-t08',utm:'Google'}),
+  it({ch:'web',code:'W1048',site:'w1',name:'Giang Quốc Việt',phone:'0900 000 156',addr:'73 Pasteur, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh',pid:'p9',lines:[{qty:2}],qty:2,ship:0,pay:'paid',time:'11:24',page:'h002.vn/binh-giu-nhiet',utm:'Zalo'}),
+  it({ch:'zl',name:'Chị Hồng',src:'Zalo OA',via:'inbox',follow:true,time:'10:46',pid:'p8',qty:2,tags:['mh'],phone:'0900 000 157',addr:'31 Nguyễn An Ninh, P. Bến Thành, Quận 1, TP. Hồ Chí Minh',old:3,msgs:[['kh','Gửi chị 2 tuýp kem chống nắng như lần trước nhé']]}),
   it({ch:'zl',name:'Cô Lan',src:'Zalo OA',via:'inbox',follow:true,time:'08:10',pid:'p4',tags:['mh'],phone:'0915 123 456',addr:'88 Nguyễn Trãi, P. Thanh Xuân Trung, Q. Thanh Xuân, TP. Hà Nội',old:2,msgs:[['kh','Con ơi lấy cô thêm 1 đôi H002 size 38 màu nâu, giao về nhà như lần trước nha']]}),
   it({ch:'zl',name:'Đức Minh',src:'Zalo OA',via:'inbox',follow:false,from:'Bấm link OA trên website',time:'09:58',pid:'p4',tags:['ch'],msgs:[['kh','Shop gửi bảng giá với ạ']]}),
   it({ch:'zl',name:'Hải Yến',src:'Zalo OA',via:'inbox',follow:true,from:'Quét mã QR trên gói hàng',time:'10:37',pid:'p4',tags:['th'],phone:'0912 008 765',addr:'7 Hoàng Diệu, P. Điện Biên, Q. Ba Đình, TP. Hà Nội',old:1,msgs:[['kh','Đôi hôm trước hơi rộng, em đổi sang size 38 được không ạ?']]})
@@ -963,7 +1006,7 @@ let posts=[
   {id:'po3',type:'post',title:'Mẫu dép mới về 03/11',set:{hide:false,reply:false,inbox:false,syntax:'',pid:'p4'},cmts:[
     {n:'Anh Tuấn',time:'09:30',t:'Giá bao nhiêu shop?',order:true}]}
 ];
-let pages=[{n:'Dép H002 – Fanpage chính',ok:true},{n:'Gia dụng Nhà Xinh',ok:false}];
+let pages=[{n:'Dép H002 – Fanpage chính',ok:true},{n:'Gia dụng Nhà Xinh',ok:true},{n:'Thời trang A015',ok:false}];
 let cfg={'c-phone':true,'c-old':true,'c-hide':true,'c-carrier':true,'c-sound':false,'c-first':true,'c-off':true,'c-cmt':true,assign:'free'};
 let fbTab='chat',fbF='all',fbTag='',fbQ='',fbRight='don',curPost='po1';
 
@@ -1012,7 +1055,7 @@ const ZNS_T=[
   {n:'Đã gửi hàng',use:'Khi đẩy vận chuyển',st:'ok',on:true,t:'Đơn {ma_don} đã giao cho {don_vi_vc}, mã vận đơn {ma_van_don}.'},
   {n:'Giao thành công',use:'Khi giao xong',st:'wait',on:false,t:'Cảm ơn {ten_khach} đã nhận hàng. Quan tâm OA để được đổi size miễn phí.'},
   {n:'Nhắc chuyển khoản',use:'Đơn chờ thanh toán',st:'no',on:false,t:'Đơn {ma_don} đang chờ thanh toán {so_tien}.',why:'Zalo yêu cầu sửa nội dung'}];
-const ZNS_SAMPLE=[{t:'09:12',ph:'0905111222',tp:'Đã gửi hàng',ref:'DH0991 · GHN83920011',ok:true,m:'Đã gửi'},{t:'08:30',ph:'0868123456',tp:'Xác nhận đơn hàng',ref:'DH0990',ok:false,m:'Thất bại: SĐT chưa dùng Zalo'},{t:'08:02',ph:'0932456789',tp:'Xác nhận đơn hàng',ref:'DH0988',ok:true,m:'Đã gửi'}];
+const ZNS_SAMPLE=[{t:'09:12',ph:'0905111222',tp:'Đã gửi hàng',ref:'DH0986 · GHN83920011',ok:true,m:'Đã gửi'},{t:'08:30',ph:'0868123456',tp:'Xác nhận đơn hàng',ref:'DH0985',ok:false,m:'Thất bại: SĐT chưa dùng Zalo'},{t:'08:02',ph:'0932456789',tp:'Xác nhận đơn hàng',ref:'DH0988',ok:true,m:'Đã gửi'}];
 const maskPh=p=>{const d=String(p).replace(/\D/g,'');return d.length<7?d:d.slice(0,4)+'***'+d.slice(-3)};
 function znsLog(){
   const out=[];
@@ -1146,7 +1189,6 @@ const ADMIN=[
     {n:'Quận Ninh Kiều',w:['Tân An','An Hòa','Xuân Khánh','An Cư']}]}
 ];
 const WH={name:'Kho Dép H002',phone:'0901 234 567',adr:{p:'TP. Hồ Chí Minh',d:'Quận 7',w:'Tân Phú',s:'120 Nguyễn Thị Thập'}};
-const SIZES=['38','39','40','41','42','43','44'],COLORS=['Đen','Nâu','Xám','Xanh Navy'];
 const ZN={noi:'Nội tỉnh',vung:'Nội miền',lien:'Liên miền'};
 /* Bảng giá mẫu theo bước khối lượng: giá 500 g đầu + mỗi 500 g tiếp theo, theo vùng. Bản thật lấy giá từ API của hãng. */
 const SHIPPERS=[
@@ -1193,13 +1235,13 @@ const addrDone=a=>!!(a&&a.p&&a.d&&a.w&&String(a.s||'').trim());
 const addrText=a=>a?[String(a.s||'').trim(),wardLabel(a.w),a.d,a.p].filter(Boolean).join(', '):'';
 const recvDone=d=>!!String(d.name||'').trim()&&String(d.phone||'').replace(/\D/g,'').length===10&&addrDone(d.adr);
 const RECV_KEYS=['tên người nhận','SĐT đủ 10 số','tỉnh/thành phố','quận/huyện','phường/xã','số nhà, tên đường'];
-function normColor(c){const x=vnorm(c);if(!x)return '';if(x.includes('navy')||x.includes('xanh'))return 'Xanh Navy';if(x.includes('den'))return 'Đen';if(x.includes('nau'))return 'Nâu';if(x.includes('xam'))return 'Xám';return '';}
-function guessVar(t){const s=String(t||'').match(/(^|\D)(3[89]|4[0-4])(?!\d)/),c=String(t||'').match(/đen|nâu|xám|navy|xanh/i);return {size:s?s[2]:'',color:c?normColor(c[0]):''};}
+function normColor(c){const x=vnorm(c);if(!x)return '';if(x.includes('navy')||x.includes('xanh'))return 'Xanh Navy';if(x.includes('den'))return 'Đen';if(x.includes('nau'))return 'Nâu';if(x.includes('xam'))return 'Xám';if(x.includes('trang'))return 'Trắng';if(x.includes('kem'))return 'Kem';return '';}
+function guessVar(t,p){t=String(t||'');const so=!p.sizes||p.sizes===SIZES,s=so?t.match(/(^|\D)(3[89]|4[0-4])(?!\d)/):t.match(/(size)\s*(XL|[SML])(?![\p{L}\d])/iu),c=(t.match(/đen|nâu|xám|navy|xanh|trắng|kem/gi)||[]).map(normColor).find(x=>(p.colors||COLORS).includes(x));return {size:s?s[2].toUpperCase():'',color:c||''};}
 function mkLine(pid,qty,size,color){const p=prod(pid),l={pid:p.id,qty:qty||1,price:p.p,size:'',color:'',vt:''};
-  if(p.var==='sc'){l.size=SIZES.includes(String(size))?String(size):'';l.color=normColor(color);}
+  if(p.var==='sc'){l.size=p.sizes.includes(String(size))?String(size):'';const c=normColor(color);l.color=p.colors.includes(c)?c:'';}
   else if(p.var==='txt')l.vt=[size?'Size '+size:'',color||''].filter(Boolean).join(' · ');
   return l;}
-const lineName=l=>{const p=prod(l.pid);return p.var==='sc'?`Dép H002 · size ${l.size||'?'} · ${l.color||'?'}`:p.var==='txt'&&l.vt?`${p.n} (${l.vt})`:p.n;};
+const lineName=l=>{const p=prod(l.pid);return p.var==='sc'?`${p.sn}${p.sizes.length?' · size '+(l.size||'?'):''} · ${l.color||'?'}`:p.var==='txt'&&l.vt?`${p.n} (${l.vt})`:p.n;};
 function newDraft(o){const d=Object.assign({name:'',phone:'',raw:'',adr:{p:'',d:'',w:'',s:''},lines:[],ship:25000,disc:0,coupon:'',paid:false,note:'',call:'',zalo:true,car:null,pnote:''},o);if(d.raw)applyParse(d);return d;}
 function applyParse(d){const r=parseAddr(d.raw),got=[],miss=[];
   d.adr=d.adr||{p:'',d:'',w:'',s:''};
@@ -1216,7 +1258,7 @@ function form(i){
     if(!phone){for(const t of km){const r=t.match(PHONE_RE);if(r){phone=r[0];const after=t.slice(t.indexOf(r[0])+r[0].length).replace(/^[,\s]+/,'');if(after&&!raw)raw=after;}}}
     const d=newDraft({name:i.name,phone,raw,ship:i.ship!=null?i.ship:(i.ch==='web'?30000:25000),disc:i.disc||0,coupon:i.coupon||'',paid:i.pay==='paid'});
     if(i.lines&&i.lines.length)d.lines=i.lines.map(l=>mkLine(i.pid,l.qty,l.size,l.color));
-    else{const g=guessVar(km.join(' ')+(i.ans?' size '+(i.ans.size||'')+' '+(i.ans.color||''):'')),ln=mkLine(i.pid,i.qty||1,g.size,g.color);
+    else{const g=guessVar(km.join(' ')+(i.ans?' size '+(i.ans.size||'')+' '+(i.ans.color||''):''),prod(i.pid)),ln=mkLine(i.pid,i.qty||1,g.size,g.color);
       if(prod(i.pid).var==='txt'&&i.ans)ln.vt=[i.ans.size?'Size '+i.ans.size:'',i.ans.color||''].filter(Boolean).join(' · ');
       d.lines=[ln];}
     i.f=d;
@@ -1231,7 +1273,7 @@ function liveDraft(p,hd){
   return p.lf[hd]=d;
 }
 let activeCtx=null;
-function draftOf(ctx){if(!ctx)return null;if(ctx.kind==='live')return liveDraft(ctx.post,ctx.hd);const i=items.find(x=>x.id===ctx.id);return i?form(i):null;}
+function draftOf(ctx){if(!ctx)return null;if(ctx.kind==='man')return ctx.d;if(ctx.kind==='live')return liveDraft(ctx.post,ctx.hd);const i=items.find(x=>x.id===ctx.id);return i?form(i):null;}
 const subOf=d=>d.lines.reduce((s,l)=>s+(+l.price||0)*(+l.qty||0),0);
 const qtyAll=d=>d.lines.reduce((s,l)=>s+(+l.qty||0),0);
 const weightOf=d=>d.lines.reduce((s,l)=>s+prod(l.pid).w*(+l.qty||0),0);
@@ -1258,7 +1300,7 @@ function readyIssues(d,ctx){
   if(!d.lines.length)m.push('sản phẩm');
   d.lines.forEach((l,ix)=>{const p=prod(l.pid),n=d.lines.length>1?' (sản phẩm '+(ix+1)+')':'';
     if(!(+l.qty>=1))m.push('số lượng'+n);
-    if(p.var==='sc'&&(!l.size||!l.color))m.push('size, màu'+n);
+    if(p.var==='sc'&&((p.sizes.length&&!l.size)||!l.color))m.push((p.sizes.length?'size, màu':'màu')+n);
     if(l.price===''||isNaN(+l.price)||+l.price<0)m.push('giá bán'+n);});
   return m;
 }
@@ -1267,7 +1309,7 @@ function ltHtml(l){return money((+l.price||0)*(+l.qty||0));}
 function lineHtml(l,ix,n){
   const p=prod(l.pid),L='sản phẩm '+(ix+1);
   let v='<span class="of-none">Không có</span>';
-  if(p.var==='sc')v=`<div class="of-var"><select id="of-l${ix}-size" data-ofl="size" data-i="${ix}" aria-label="Size ${L}"><option value="">Size</option>${SIZES.map(s=>`<option${s===l.size?' selected':''}>${s}</option>`).join('')}</select><select id="of-l${ix}-color" data-ofl="color" data-i="${ix}" aria-label="Màu ${L}"><option value="">Màu</option>${COLORS.map(s=>`<option${s===l.color?' selected':''}>${s}</option>`).join('')}</select></div>`;
+  if(p.var==='sc')v=`<div class="of-var">${p.sizes.length?`<select id="of-l${ix}-size" data-ofl="size" data-i="${ix}" aria-label="Size ${L}"><option value="">Size</option>${p.sizes.map(s=>`<option${s===l.size?' selected':''}>${s}</option>`).join('')}</select>`:''}<select${p.sizes.length?'':' style="grid-column:1/-1"'} id="of-l${ix}-color" data-ofl="color" data-i="${ix}" aria-label="Màu ${L}"><option value="">Màu</option>${p.colors.map(s=>`<option${s===l.color?' selected':''}>${s}</option>`).join('')}</select></div>`;
   else if(p.var==='txt')v=`<input id="of-l${ix}-vt" data-ofl="vt" data-i="${ix}" value="${esc(l.vt)}" placeholder="VD: 40 + 42, Đen + Xám" aria-label="Phân loại ${L}" autocomplete="off">`;
   return `<div class="of-ln"><div class="of-r1"><select id="of-l${ix}-pid" data-ofl="pid" data-i="${ix}" aria-label="Tên ${L}">${PRODUCTS.map(x=>`<option value="${x.id}"${x.id===l.pid?' selected':''}>${esc(x.n)}</option>`).join('')}</select><b class="of-amt" id="of-lt-${ix}">${ltHtml(l)}</b>${n>1?`<button class="iconx" data-act="of-del" data-v="${ix}" type="button" aria-label="Xóa ${L}">✕</button>`:''}</div><div class="of-r2">${v}<input id="of-l${ix}-qty" type="number" min="1" step="1" data-ofl="qty" data-i="${ix}" value="${esc(l.qty)}" aria-label="Số lượng ${L}"><input id="of-l${ix}-price" type="number" min="0" step="1000" data-ofl="price" data-i="${ix}" value="${esc(l.price)}" aria-label="Giá bán ${L}"></div><div class="of-chg" id="of-chg-${ix}">${chgHtml(l)}</div></div>`;
 }
@@ -1344,12 +1386,13 @@ function createCore(ctx,push){
   const d=draftOf(ctx);if(!d)return {err:'Không tìm thấy đơn.'};
   const iss=readyIssues(d,ctx);if(iss.length)return {err:'Còn thiếu: '+iss.join(', ')+'.'};
   let q=null;if(push){q=d.car&&quotes(d).find(x=>x.cid===d.car.c&&x.sid===d.car.s);if(!q)return {err:'Chọn một đơn vị vận chuyển trước.'};}
-  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null,ch=it0?it0.ch:'tt',id='DH'+(ordSeq++);
-  const o={id,ch,name:String(d.name).trim(),phone:d.phone,addr:addrText(d.adr),adr:Object.assign({},d.adr),lines:d.lines.map(l=>Object.assign({},l,{qty:+l.qty,price:+l.price})),pid:d.lines[0].pid,qty:qtyAll(d),cod:codOf(d),ship:+d.ship||0,w:weightOf(d),note:d.note,carrier:'',code:null,at:now()};
+  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null,ch=it0?it0.ch:ctx.kind==='man'?ctx.ch:'tt',id='DH'+(ordSeq++);
+  const o={id,ch,name:String(d.name).trim(),phone:d.phone,addr:addrText(d.adr),adr:Object.assign({},d.adr),lines:d.lines.map(l=>Object.assign({},l,{qty:+l.qty,price:+l.price})),pid:d.lines[0].pid,qty:qtyAll(d),cod:codOf(d),ship:+d.ship||0,disc:+d.disc||0,coupon:d.coupon||'',w:weightOf(d),note:d.note,carrier:'',code:null,at:now(),ts:Date.now(),by:ME,tot:Math.max(0,subOf(d)+(+d.ship||0)-(+d.disc||0))};
   if(d.car)setCarrier(o,d.car.c,d.car.s);
   if(push)pushOrder(o);
   orders.push(o);
   if(it0){it0.status='chot';it0.order=id;if(it0.liveRef){const r=it0.liveRef.p;r.done=r.done||{};r.oid=r.oid||{};r.done[it0.liveRef.h]='order';r.oid[it0.liveRef.h]=id;}}
+  else if(ctx.kind==='man'){ctx.oid=id;if(ctx.nid)dhDrafts=dhDrafts.filter(x=>x.id!==ctx.nid);}
   else{const P=ctx.post;P.done=P.done||{};P.oid=P.oid||{};P.done[ctx.hd]='order';P.oid[ctx.hd]=id;const ci=P.conv&&P.conv[ctx.hd]&&items.find(x=>x.id===P.conv[ctx.hd]);if(ci&&ci.status!=='chot'){ci.status='chot';ci.order=id;}}
   return {o,zns:!!(it0&&it0.ch==='zl'&&d.zalo)};
 }
@@ -1369,7 +1412,7 @@ function barsHtml(code){let h='<i style="width:2px"></i><i class="g" style="widt
   for(const ch of String(code)){const c=ch.charCodeAt(0);h+=`<i style="width:${1+(c%3)}px"></i><i class="g" style="width:${1+((c>>1)%2)}px"></i><i style="width:${1+((c>>2)%3)}px"></i><i class="g" style="width:${1+((c>>3)%2)}px"></i>`;}
   return h+'<i style="width:1px"></i><i class="g" style="width:1px"></i><i style="width:2px"></i>';}
 function showLabel(id){
-  const o=orders.find(x=>x.id===id);if(!o||!o.code)return;
+  const o=orders.find(x=>x.id===id);if(!o||!o.code)return;o.prints=(o.prints||0)+1;
   let m=document.getElementById('lbl-modal');if(!m){m=document.createElement('div');m.id='lbl-modal';m.className='lbl-back';document.body.appendChild(m);}
   m.innerHTML=`<div class="lbl-wrap" role="dialog" aria-modal="true" aria-label="Label đơn ${esc(o.id)}"><div class="lbl"><div class="lbl-h"><b class="lbl-car">${esc(o.carrier)}</b><span>${esc(o.svcName||'')}</span></div><div class="bc" role="img" aria-label="Mã vạch ${esc(o.code)}">${barsHtml(o.code)}</div><div class="lbl-code">${esc(o.code)}</div><div class="lbl-g"><div><small>Người gửi</small><b>${esc(WH.name)}</b><span>${esc(WH.phone)}</span><span>${esc(addrText(WH.adr))}</span></div><div><small>Người nhận</small><b>${esc(o.name)}</b><span>${esc(o.phone)}</span><span>${esc(o.addr||'')}</span></div></div><div class="lbl-items"><small>Nội dung hàng · ${o.qty} sản phẩm · ${fmtW(o.w||0)}</small>${(o.lines||[]).map(l=>`<span>${esc(lineName(l))} × ${l.qty}</span>`).join('')}</div><div class="lbl-f"><div><small>Tiền thu người nhận</small><b class="lbl-cod">${money(o.cod)}</b></div><div><small>Mã đơn shop</small><b>${esc(o.id)}</b><small>Tạo lúc ${esc(o.pushedAt||o.at||'')}</small></div></div><div class="lbl-note">Ghi chú: ${esc(o.note||'Cho xem hàng, không cho thử')}</div></div><div class="lbl-acts"><span class="note">Bản thật tải file label PDF khổ A6 từ ${esc(o.carrier)} để in bằng máy in nhiệt.</span><button class="btn" data-lbl="close" type="button">Đóng</button></div></div>`;
   m.hidden=false;const c=m.querySelector('[data-lbl="close"]');if(c)c.focus();
@@ -1474,7 +1517,7 @@ function renderShip(){
   for(const o of orders){
     if(!o.code&&!o.cid){const q=quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0)[0];setCarrier(o,q.cid,q.sid);}
     const qs=o.code?[]:quotesFor(o.adr||parseAddr(o.addr),o.w||0,o.cod||0);
-    h+=`<tr><td class="code">${o.id}</td><td>${CH[o.ch].n}</td><td>${esc(o.name)}<br><span class="note">${esc(o.phone)}</span><br><span class="note">${esc(o.addr||'')}</span></td><td>${(o.lines||[]).map(l=>esc(lineName(l))+' × '+l.qty).join('<br>')||esc(prod(o.pid).n)+' × '+o.qty}</td><td class="num">${money(o.cod)}</td><td>${o.code?`${esc(o.carrier)} · ${esc(o.svcName||'')}<br><span class="note">Phí ${money(o.fee||0)}</span>`:`<select data-car="${o.id}" aria-label="Đơn vị vận chuyển cho ${o.id}">${qs.map(q=>`<option value="${q.cid}|${q.sid}"${q.cid===o.cid&&q.sid===o.sid?' selected':''}>${esc(q.cn)} · ${esc(q.sn)} · ${money(q.total)}</option>`).join('')}</select>`}</td><td>${o.code?`<span class="code">${o.code}</span> <span class="pill ok">Đã đẩy</span><br><button class="btn" data-act="of-label" data-v="${o.id}" type="button" style="margin-top:6px">In label</button>`:`<button class="btn" data-act="push" data-o="${o.id}" type="button">Đẩy đơn</button>`}</td></tr>`;}
+    h+=`<tr><td class="code">${o.id}</td><td>${(CH[o.ch]||{n:'Đơn thủ công'}).n}</td><td>${esc(o.name)}<br><span class="note">${esc(o.phone)}</span><br><span class="note">${esc(o.addr||'')}</span></td><td>${(o.lines||[]).map(l=>esc(lineName(l))+' × '+l.qty).join('<br>')||esc(prod(o.pid).n)+' × '+o.qty}</td><td class="num">${money(o.cod)}</td><td>${o.code?`${esc(o.carrier)} · ${esc(o.svcName||'')}<br><span class="note">Phí ${money(o.fee||0)}</span>`:`<select data-car="${o.id}" aria-label="Đơn vị vận chuyển cho ${o.id}">${qs.map(q=>`<option value="${q.cid}|${q.sid}"${q.cid===o.cid&&q.sid===o.sid?' selected':''}>${esc(q.cn)} · ${esc(q.sn)} · ${money(q.total)}</option>`).join('')}</select>`}</td><td>${o.code?`<span class="code">${o.code}</span> <span class="pill ok">Đã đẩy</span><br><button class="btn" data-act="of-label" data-v="${o.id}" type="button" style="margin-top:6px">In label</button>`:`<button class="btn" data-act="push" data-o="${o.id}" type="button">Đẩy đơn</button>`}</td></tr>`;}
   h+='</tbody></table></div><div class="hint">Mã vận đơn và giá ở đây là giả lập. Bản thật lấy giá và mã vận đơn từ API của từng hãng.</div></div>';
   $('#main').innerHTML=h;renderNav();
 }
@@ -1590,6 +1633,8 @@ function fbCfg(){
 const LANDINGS=[
   {id:'lp-h002-sale-11',n:'Dép H002 – Sale 11/11',url:'h002.vn/sale-11',pid:'p4',on:true,base:[214,61]},
   {id:'lp-h002-combo2',n:'Combo 2 đôi H002',url:'h002.vn/combo2',pid:'p5',on:true,base:[97,22]},
+  {id:'lp-noi-chien',n:'Nồi chiên không dầu 6L',url:'h002.vn/noi-chien',pid:'p1',on:true,base:[58,14]},
+  {id:'lp-kem-chong-nang',n:'Kem chống nắng 50ml',url:'h002.vn/kem-chong-nang',pid:'p8',on:true,base:[73,19]},
   {id:'lp-dep-nam-moi',n:'Dép nam mẫu mới',url:'h002.vn/nam-moi',pid:'p4',on:false,base:[41,9]}
 ];
 const LP_SORT=[['uncalled','Chưa gọi lên đầu'],['new','Mới nhất trước'],['old','Cũ nhất trước'],['callback','Hẹn gọi lại lên đầu'],['landing','Theo landing page'],['calls','Ít lần gọi nhất']];
@@ -1701,7 +1746,7 @@ const WEBSITES=[
   {id:'w2',n:'shop.dep-h002.com',plat:'Haravan',on:true,ok:true,base:[188,161,14]}
 ];
 const WEB_SORT=[['new','Mới nhất trước'],['old','Cũ nhất trước'],['wait','Chờ xác nhận lên đầu'],['check','Cần kiểm tra lên đầu'],['value','Giá trị đơn cao nhất'],['site','Theo website']];
-let WEBLOG=[{t:'11:12',code:'W1046',r:'ok',m:'Đã nhận'},{t:'11:12',code:'W1046',r:'dup',m:'Gửi lại, trùng mã đơn – bỏ qua'},{t:'11:05',code:'W1045',r:'ok',m:'Đã nhận'},{t:'09:31',code:'—',r:'err',m:'Sai mã bảo mật – từ chối'}];
+let WEBLOG=[{t:'11:24',code:'W1048',r:'ok',m:'Đã nhận'},{t:'11:18',code:'W1047',r:'ok',m:'Đã nhận'},{t:'11:12',code:'W1046',r:'ok',m:'Đã nhận'},{t:'11:12',code:'W1046',r:'dup',m:'Gửi lại, trùng mã đơn – bỏ qua'},{t:'11:05',code:'W1045',r:'ok',m:'Đã nhận'},{t:'09:31',code:'—',r:'err',m:'Sai mã bảo mật – từ chối'}];
 let webTab='don',webF='all',webQ='',webSort='new',webSite='',webPlat='woo';
 const webCfg={'w-autopaid':true,'w-hold':true,'w-dup':true,'w-risk':true,'w-sync-status':true,'w-sync-track':true,'w-sync-stock':false,'w-callmin':'0','w-sort':'new','w-assign':'even'};
 const siteOf=i=>WEBSITES.find(w=>w.id===i.site);
@@ -1767,7 +1812,7 @@ function webDetail(i){
   let h=`<div class="col-h"><span>Đơn web <span class="code">${esc(i.code)}</span> · ${esc(i.name)}</span><span class="pill ${s[2]}">${esc(s[1])}</span></div><div class="detail">`;
   if(i.status==='bo'&&i.cancel)h+=`<div class="flag">Đơn đã hủy lúc ${i.cancel.t} bởi <b>${esc(i.cancel.by)}</b>. Lý do: ${esc(i.cancel.r)}${i.cancel.note?' – '+esc(i.cancel.note):''}</div>`;
   h+=`<div class="hist"><b>Hệ thống tự kiểm tra khi đơn về</b>${webChecks(i).map(([ok,t])=>`<span class="${ok?'ok':'wait'}">${ok?'✓':'⚠'} ${esc(t)}</span>`).join('')}</div>`;
-  h+=`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Phân loại</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${i.lines.map(l=>`<tr><td>${esc(pr.n)}</td><td>Size ${esc(l.size)} · ${esc(l.color)}</td><td class="num">${l.qty}</td><td class="num">${money(pr.p*l.qty)}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Phân loại</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${i.lines.map(l=>`<tr><td>${esc(pr.n)}</td><td>${[l.size?'Size '+esc(l.size):'',esc(l.color)].filter(Boolean).join(' · ')||'Không có'}</td><td class="num">${l.qty}</td><td class="num">${money(pr.p*l.qty)}</td></tr>`).join('')}</tbody></table></div>`;
   h+=`<dl class="kv"><dt>Tạm tính</dt><dd>${money(sub)}</dd>${i.disc?`<dt>Giảm giá</dt><dd>−${money(i.disc)} (mã ${esc(i.coupon||'')})</dd>`:''}<dt>Phí ship</dt><dd>${i.ship?money(i.ship):'Miễn phí'}</dd><dt>Tổng đơn</dt><dd><b>${money(webVal(i))}</b></dd><dt>Thanh toán</dt><dd>${i.pay==='paid'?'Đã chuyển khoản':'Thanh toán khi nhận hàng (COD)'}</dd></dl>`;
   h+=`<dl class="kv"><dt>Khách</dt><dd>${esc(i.name)}</dd><dt>SĐT</dt><dd>${esc(i.phone)}${cr?` <span class="pill">${cr}</span>`:''}</dd>${i.email?`<dt>Email</dt><dd>${esc(i.email)}</dd>`:''}<dt>Địa chỉ</dt><dd>${esc(i.addr)}</dd><dt>Website</dt><dd>${esc(site.n||'')} · ${esc(site.plat||'')}</dd><dt>Trang đặt</dt><dd><code>${esc(i.page||'')}</code></dd><dt>Nguồn</dt><dd>${esc(i.utm||'')}</dd><dt>Thời gian đặt</dt><dd>${i.time} hôm nay</dd></dl>`;
   h+=callBarHtml(i,s[0],'Gọi xác nhận');
@@ -1803,7 +1848,7 @@ function webCfgHtml(){
   let h='<div class="cfg">';
   h+=`<div class="box" style="grid-column:1/-1"><h3>Cách kết nối website</h3><div class="fchips">${Object.entries(PLATS).map(([k,v])=>`<button class="fchip${webPlat===k?' on':''}" data-act="web-plat" data-v="${k}" type="button">${v.n}</button>`).join('')}</div><ol class="steps-sm">${P.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${webPlat==='custom'?`<pre class="code-block">${esc(sample)}</pre>`:''}</div>`;
   h+=`<div class="box"><h3>Link nhận đơn</h3><div class="reply-row"><input id="web-url" value="https://banhang.example.vn/api/web-orders/wb_91xk2" readonly aria-label="Link nhận đơn"><button class="btn" data-act="web-copy" type="button">Sao chép</button></div><dl class="kv"><dt>Mã bảo mật</dt><dd><code>••••••••p7Qz</code></dd><dt>Trạng thái</dt><dd><span class="pill ok">Đang nhận</span></dd></dl><button class="btn" data-act="web-test" type="button">Gửi đơn thử</button><div class="tbl-wrap"><table><thead><tr><th>Giờ</th><th>Mã đơn</th><th>Kết quả</th></tr></thead><tbody>${WEBLOG.slice(0,5).map(l=>`<tr><td class="num">${l.t}</td><td class="code">${esc(l.code)}</td><td class="log-${l.r}">${esc(l.m)}</td></tr>`).join('')}</tbody></table></div></div>`;
-  h+=`<div class="box"><h3>Dữ liệu lấy về và ghép mã sản phẩm</h3><p>Lấy: mã đơn web, khách, SĐT, email, địa chỉ, sản phẩm (SKU), số lượng, giá, giảm giá, phí ship, thanh toán, ghi chú, nguồn, trang đặt.</p><div class="tbl-wrap"><table><thead><tr><th>SKU trên web</th><th>Sản phẩm trong hệ thống</th></tr></thead><tbody><tr><td class="code">H002-41-DEN</td><td>Dép H002 · size 41 · Đen</td></tr><tr><td class="code">H002-38-NAU</td><td>Dép H002 · size 38 · Nâu</td></tr><tr><td class="code">COMBO2-H002</td><td>Combo 2 đôi H002</td></tr><tr><td class="code">H002-45-DEN</td><td><span class="pill doing">Chưa ghép</span></td></tr></tbody></table></div><p>SKU chưa ghép thì đơn vào mục Cần kiểm tra, không tự duyệt.</p><button class="btn" data-act="web-addsku" type="button">＋ Ghép SKU</button></div>`;
+  h+=`<div class="box"><h3>Dữ liệu lấy về và ghép mã sản phẩm</h3><p>Lấy: mã đơn web, khách, SĐT, email, địa chỉ, sản phẩm (SKU), số lượng, giá, giảm giá, phí ship, thanh toán, ghi chú, nguồn, trang đặt.</p><div class="tbl-wrap"><table><thead><tr><th>SKU trên web</th><th>Sản phẩm trong hệ thống</th></tr></thead><tbody><tr><td class="code">H002-41-DEN</td><td>Dép H002 · size 41 · Đen</td></tr><tr><td class="code">H002-38-NAU</td><td>Dép H002 · size 38 · Nâu</td></tr><tr><td class="code">COMBO2-H002</td><td>Combo 2 đôi H002</td></tr><tr><td class="code">A015-M-TRANG</td><td>Áo thun A015 · size M · Trắng</td></tr><tr><td class="code">T08-DEN</td><td>Túi đeo chéo T08 · Đen</td></tr><tr><td class="code">NOICHIEN-6L</td><td>Nồi chiên không dầu 6L</td></tr><tr><td class="code">H002-45-DEN</td><td><span class="pill doing">Chưa ghép</span></td></tr></tbody></table></div><p>SKU chưa ghép thì đơn vào mục Cần kiểm tra, không tự duyệt.</p><button class="btn" data-act="web-addsku" type="button">＋ Ghép SKU</button></div>`;
   h+=`<div class="box"><h3>Quy tắc tự động</h3><div>${sw('w-autopaid','Tự duyệt đơn đã thanh toán','Chỉ khi mọi bước kiểm tra đều đạt',webCfg['w-autopaid'])}${sw('w-hold','Giữ hàng khi đơn về','Trừ tạm tồn kho, hủy đơn thì trả lại',webCfg['w-hold'])}${sw('w-dup','Chặn đơn trùng SĐT trong 24 giờ','Đơn sau vào mục Cần kiểm tra',webCfg['w-dup'])}${sw('w-risk','Cảnh báo khách từng hoàn hàng','Dựa trên lịch sử đơn của SĐT',webCfg['w-risk'])}</div><div class="fld"><label for="w-callmin">Bắt buộc gọi xác nhận đơn COD</label><select id="w-callmin">${opt('w-callmin',[['0','Mọi đơn COD'],['500000','Đơn COD từ 500.000đ'],['1000000','Đơn COD từ 1.000.000đ'],['none','Không bắt buộc']])}</select></div></div>`;
   h+=`<div class="box"><h3>Đồng bộ ngược về website</h3><div>${sw('w-sync-status','Cập nhật trạng thái đơn trên website','Đã duyệt, đang giao, đã giao, đã hủy',webCfg['w-sync-status'])}${sw('w-sync-track','Gửi mã vận đơn về website','Khách tra cứu được trên web',webCfg['w-sync-track'])}${sw('w-sync-stock','Đồng bộ tồn kho lên website','Hết hàng trong kho thì web báo hết',webCfg['w-sync-stock'])}</div></div>`;
   h+=`<div class="box"><h3>Sắp xếp, chia đơn, lý do hủy</h3><div class="fld"><label for="w-sort">Sắp xếp mặc định</label><select id="w-sort">${opt('w-sort',WEB_SORT)}</select></div><div class="fld"><label for="w-assign">Chia đơn cho nhân viên</label><select id="w-assign">${opt('w-assign',[['even','Chia đều lần lượt'],['free','Ai nhận trước thì làm'],['site','Theo website']])}</select></div><p>Lý do hủy đơn (bắt buộc chọn):</p><div class="li-tags">${CANCEL_W.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div>`;
@@ -1980,9 +2025,9 @@ $('#btn-sim').addEventListener('click',()=>{
   const s=SIM[simI++%SIM.length];const d=new Date();const t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   let o={ch:s[0],name:s[1],src:s[2],pid:s[3],time:t};
   if(s[4])o.msgs=[['kh',s[4]]];
-  if(['fb','tt','zl'].includes(s[0])){o.via=s[2].startsWith('Bình luận')?'cmt':'inbox';o.pid='p4';o.tags=[];if(s[0]==='zl')o.follow=true;}
-  if(s[0]==='lp'){o.phone='0909 '+Math.floor(100+Math.random()*900)+' '+Math.floor(100+Math.random()*900);o.landing='lp-h002-sale-11';o.utm='Quảng cáo Facebook';o.camp='H002_1111';o.pid='p4';o.ans={size:'40',color:'Đen'};}
-  if(s[0]==='web'){Object.assign(o,{phone:'0937 246 810',email:'duyen.dm@gmail.com',addr:'17 Lý Thường Kiệt, P. Cửa Nam, TP. Hà Nội',code:'W'+(1050+simI),site:'w1',pid:'p4',lines:[{size:'40',color:'Đen',qty:1}],qty:1,ship:0,pay:'paid',page:'h002.vn/dep-h002',utm:'Google'});}
+  if(['fb','tt','zl'].includes(s[0])){o.via=s[2].startsWith('Bình luận')?'cmt':'inbox';o.tags=[];if(s[0]==='zl')o.follow=true;}
+  if(s[0]==='lp'){o.phone='0909 '+Math.floor(100+Math.random()*900)+' '+Math.floor(100+Math.random()*900);o.landing='lp-noi-chien';o.utm='Quảng cáo Facebook';o.camp='NOICHIEN_T11';}
+  if(s[0]==='web'){Object.assign(o,{phone:'0937 246 810',email:'duyen.dm@gmail.com',addr:'17 Lý Thường Kiệt, P. Cửa Nam, TP. Hà Nội',code:'W'+(1050+simI),site:'w1',lines:[{qty:1}],qty:1,ship:0,pay:'paid',page:'h002.vn/may-xay',utm:'Google'});}
   items.push(it(o));bumped[s[0]]=1;
   toast(`Có ${CH[s[0]].kind==='chat'?'tin nhắn':CH[s[0]].kind==='lead'?'lead':'đơn'} mới ở ${CH[s[0]].n}. Số đỏ tăng 1.`);
   if(view==='ch'&&cur===s[0]){const keep=sel;renderMain();sel=keep;}else renderNav();

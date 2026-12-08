@@ -1,4 +1,4 @@
-# Hệ thống bán hàng đa kênh – bản thiết kế (cập nhật 05/11/2026)
+# Hệ thống bán hàng đa kênh – bản thiết kế (cập nhật 08/12/2026)
 
 Đây là bản **thiết kế + mô phỏng bấm thử** để trao đổi với dev, chưa phải phần mềm chạy thật.
 Mọi số liệu, tên khách, giá hãng vận chuyển trong mô phỏng là **dữ liệu mẫu**.
@@ -15,6 +15,7 @@ Mọi số liệu, tên khách, giá hãng vận chuyển trong mô phỏng là 
 |---|---|
 | `kenh-ban-hang.html` | Trang tài liệu cho dev. Phần `<script>` chứa **toàn bộ code mô phỏng dùng chung** (5 kênh, khung chốt đơn, vận chuyển, label…) |
 | `shell.js` | Khung hệ thống: menu trái, bảng điều khiển, trang chờ, Sàn thương mại |
+| `van-hanh.js` | Menu Vận hành: Gói thường, Gói cao (dữ liệu mẫu và các màn hình) |
 | `shell.tpl.html` | Khuôn trang hệ thống (thanh trên, menu, CSS khung) |
 | `build.js` | Ghép thành `he-thong.html`: chạy `node build.js` sau mỗi lần sửa |
 | `he-thong.html` | Trang hệ thống hoàn chỉnh (file được ghép ra, không sửa tay) |
@@ -27,8 +28,9 @@ Mọi số liệu, tên khách, giá hãng vận chuyển trong mô phỏng là 
 - **Khung chốt đơn chung** cho 5 kênh ngoài sàn + live TikTok: địa chỉ 3 cấp (tự tách khi dán), nhiều sản phẩm, sửa giá, chọn hãng vận chuyển theo bước giá, tạo đơn đẩy sang hãng, **In label**. Bản gọn: thẻ tóm tắt người nhận, mỗi hãng 1 dòng, cột tự cuộn.
 - Bảng màu mới đã đo tương phản (sáng và tối).
 - Landing page (06/11): 6 kết quả cuộc gọi nằm cạnh nút Gọi: Đồng ý chốt đơn, Hẹn gọi lại (chọn giờ), Không nghe máy, Thuê bao, Từ chối đơn (bắt buộc lý do), Số sai. Thêm bộ lọc "Thuê bao". Đơn Web dùng chung thanh kết quả gọi này, cạnh nút "Gọi xác nhận".
-- Menu để trống chờ cấu hình: Xử lí đơn hàng, Quản lí video đóng gói, Xuất hóa đơn điện tử, Quản lí và phân quyền nhân viên.
-- Vận hành: Xử lí đơn hàng, Quản lí video đóng gói, Vận đơn, Theo dõi giao hàng, Hoàn hàng. Tài chính: Đối soát COD (chuyển từ Vận hành), Công nợ COD, Thu chi, Phí vận chuyển, Xuất hóa đơn điện tử.
+- Menu để trống chờ cấu hình: Xuất hóa đơn điện tử, Quản lí và phân quyền nhân viên.
+- **Vận hành › Đơn hàng (08/12)**, nút đổi gói ở đầu menu trái. Cả hai gói: **Đơn hàng** dạng bảng (in bill, đếm số lần in, thẻ Chưa in, lọc SKU kết hợp trạng thái, sao chép, đơn nháp; Gói thường xuất đi tại đây). Gói cao thêm: Xử lí hàng xuất, Xử lí đơn hàng giao, Xử lí hàng hoàn, Quản lí video đóng gói. Thay cho 5 mục cũ.
+- Tài chính: Đối soát COD (chuyển từ Vận hành), Công nợ COD, Thu chi, Phí vận chuyển, Xuất hóa đơn điện tử.
 
 ## Việc còn lại (mai làm tiếp)
 Vòng rà soát nhiều agent (4 góc nhìn, mỗi lỗi được kiểm chéo lại) đã chạy xong: **cả 17 lỗi dưới đây đều được xác nhận là có thật**, chưa sửa. Chi tiết từng lỗi (cách tái hiện, cách sửa đề xuất) nằm trong `ra-soat-khung-chot-don.json`.
@@ -56,10 +58,11 @@ Vòng rà soát nhiều agent (4 góc nhìn, mỗi lỗi được kiểm chéo l
 16. Dòng nhắc địa chỉ không cập nhật sau khi chọn tay.
 17. Thẻ khách cũ trong live hiện địa chỉ lưu sẵn, không phải địa chỉ vừa sửa.
 
-Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư mục này (bản gốc: `C:\Users\ADMIN\.claude\projects\D--newgame\d76e94ba-1777-4920-bf9c-3179e4ccc053\subagents\workflows\wf_e8d86ac0-156\journal.jsonl`).
+Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư mục này.
 
 ## Câu hỏi đang chờ chủ shop chốt
 - Địa chỉ: giữ 3 cấp (tỉnh, quận, phường) hay theo chuẩn 2 cấp từ 01/07/2025, hay lưu cả hai?
+- Vận hành: có bắt buộc video mới cho xuất? (Đã chốt 09/12: quét hoặc nhập mã, Enter hoặc Xác nhận quay thì ghi hình.) Quay bằng thiết bị gì? Lưu video bao lâu? CSKH tự đổi COD hay cần duyệt?
 - Kho lấy hàng ở đâu, mấy kho? Dùng hãng vận chuyển nào, đã có tài khoản kết nối chưa?
 - Giới hạn giảm giá cho nhân viên? Phí ship mặc định thu khách? Khổ label A6/A7/A5?
 - Facebook: mấy Fanpage, cú pháp chốt live, thẻ hội thoại đủ chưa, có bước Xác nhận đơn không?
@@ -67,3 +70,14 @@ Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư m�
 - Landing page: làm bằng công cụ gì, form có ô nào, gọi bằng tổng đài hay điện thoại?
 - Web: nền tảng gì, thanh toán online không, SKU đã khớp chưa, ngưỡng bắt buộc gọi xác nhận?
 - Zalo OA: đã có và đã xác thực chưa, có dùng ZNS, ngân sách bao nhiêu?
+
+- 08/12/2026: hàng mẫu ngoài dép: nồi chiên, máy xay, bộ dao, áo thun A015 (size S–XL), túi T08 (chỉ chọn màu), kem chống nắng, bình giữ nhiệt. Khai báo ở PRODUCTS trong kenh-ban-hang.html. Phiên live vẫn chỉ tự đọc bình luận đặt dép H002.
+- 09/12/2026: Xử lí hàng xuất có ô quét mã, quay video, tải video (mô phỏng); danh sách đơn ở giữa. Xử lí đơn hàng giao là bảng, chỉ đơn thất bại (lần 1, lần 2, từ 3 lần) + Khiếu nại ĐVVC. Kết quả xử lí: Đồng ý chuyển hoàn (hoàn là hợp lí) / Yêu cầu giao tiếp (khách nhận là hợp lí; thất bại hoặc hoàn thì hiện tick khiếu nại).
+- 09/12/2026: Yêu cầu giao tiếp bắt buộc lí do (fake fail, sai SĐT, khác), gửi Allship qua tin nhắn liên kết hoặc Zalo (mô phỏng). Thêm thanh hiệu quả Yêu cầu giao tiếp và Khiếu nại ĐVVC (số đơn, thành công, thất bại, đang chờ, %), lọc theo hãng; tick khiếu nại xong chọn kết quả khiếu nại. Chưa chốt: tính theo kỳ nào (tuần, tháng).
+- 09/12/2026: bấm vào từng số trên thanh hiệu quả thì bảng lọc ra đúng các đơn đó.
+- 09/12/2026: Xử lí đơn hàng giao có cột NV xử lí (s.xl), tách riêng với sales tạo đơn; tự ghi người xử lí đầu tiên, đổi được trong khung xử lí.
+- 09/12/2026: đơn đã Đồng ý chuyển hoàn không đưa vào thanh hiệu quả (cả số đếm lẫn danh sách).
+- 09/12/2026: Xử lí hàng hoàn làm lại bố cục giống Xử lí hàng xuất (trái quét + camera + kiểm hàng, giữa danh sách, phải khiếu nại + thông tin đơn). Quét mã tự nhận về kho và quay, quét lại để kết thúc.
+- 09/12/2026: Xử lí hàng hoàn có thanh tab (Chờ khui, Đang hoàn về, Khiếu nại, Đã xong). Khiếu nại là bảng, có ô số lượng bán được để nhập kho trước (s.nk); không còn tự nhập kho món nguyên vẹn khi gửi khiếu nại.
+- 09/12/2026: hàng hoàn tách combo thành món lẻ (vhRL), 1 combo 2 đôi nhập kho là 2 đôi.
+- 09/12/2026: đổi giao diện sang trắng sáng, xanh dương (biến màu ở đầu kenh-ban-hang.html, phần chỉnh ở cuối CSS shell.tpl.html). Bỏ chế độ tối.

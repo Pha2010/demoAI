@@ -15,7 +15,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const MENUS=[
   {id:'dash',n:'Bảng điều khiển'},
   {id:'sales',n:'Bán hàng',sub:[['ch:fb','Facebook'],['ch:tt','TikTok'],['ch:lp','Landing page'],['ch:web','Web'],['ch:zl','Zalo OA'],['san','Sàn thương mại'],['ship','Chờ đẩy vận chuyển'],['pg:orders','Tất cả đơn hàng'],['pg:customers','Khách hàng']]},
-  {id:'ops',n:'Vận hành',sub:[['pg:xuly','Xử lí đơn hàng'],['pg:video','Quản lí video đóng gói'],['pg:shipments','Vận đơn'],['pg:tracking','Theo dõi giao hàng'],['pg:returns','Hoàn hàng']]},
+  {id:'ops',n:'Vận hành',get sub(){return VH_MENU[plan];}},
   {id:'wh',n:'Quản lí kho',sub:[['pg:stock','Tồn kho'],['pg:inbound','Nhập kho'],['pg:outbound','Xuất kho'],['pg:count','Kiểm kê'],['pg:transfer','Chuyển kho']]},
   {id:'prod',n:'Quản lí sản phẩm',sub:[['pg:products','Danh sách sản phẩm'],['pg:variants','Phân loại size, màu'],['pg:combo','Combo'],['pg:sku','Ghép mã SKU các kênh']]},
   {id:'cfg',n:'Cấu hình',sub:[['pg:channels','Kết nối kênh bán hàng'],['pg:carriers','Đơn vị vận chuyển'],['pg:staff','Nhân viên và phân quyền'],['pg:lists','Lý do hủy, thẻ, mẫu tin'],['pg:notify','Thông báo']]},
@@ -27,9 +27,6 @@ const MENUS=[
 const DESC={
   orders:'Mọi đơn đã chốt từ 5 kênh trong một danh sách. Lọc theo kênh, trạng thái, nhân viên, ngày. Xem lịch sử từng đơn.',
   customers:'Hồ sơ khách gộp theo SĐT: tài khoản Facebook, TikTok, Zalo đã liên kết, địa chỉ, đơn đã mua, số lần hoàn hàng.',
-  shipments:'Vận đơn đã đẩy sang đơn vị vận chuyển: mã vận đơn, phí, in phiếu gửi, hủy vận đơn.',
-  tracking:'Trạng thái giao hàng cập nhật từ đơn vị vận chuyển: đang lấy, đang giao, giao thành công, giao thất bại.',
-  returns:'Đơn hoàn về: lý do hoàn, nhận lại hàng vào kho, đánh dấu khách hay hoàn.',
   codcheck:'Đối chiếu tiền thu hộ đơn vị vận chuyển chuyển về với đơn đã giao, báo lệch.',
   stock:'Tồn kho theo sản phẩm, size, màu. Hàng đang giữ cho đơn chờ, hàng có thể bán.',
   inbound:'Phiếu nhập hàng từ nhà cung cấp, nhận hàng hoàn.',outbound:'Phiếu xuất cho đơn đã đẩy vận chuyển.',
@@ -46,7 +43,7 @@ const DESC={
   'rep-conv':'Tỉ lệ chốt, tỉ lệ hủy và lý do hủy theo kênh, landing page, video live.','rep-return':'Tỉ lệ hoàn theo kênh, sản phẩm, khu vực.',
   exp:'Lịch sử các lần xuất file Excel: ai xuất, lúc nào, dữ liệu gì, tải lại file.'
 };
-let openM={sales:true},sideOpen=false;
+let openM={sales:true,ops:true},sideOpen=false;
 function isCur(k){
   if(k.startsWith('ch:'))return view==='ch'&&cur===k.slice(3);
   if(k==='ship')return view==='ship';
@@ -57,19 +54,22 @@ function crumbHtml(){
   if(view==='dash')return '<b>Bảng điều khiển</b>';
   for(const m of MENUS){
     if(m.single&&isCur(m.single))return `<b>${m.n}</b>`;
-    const s=(m.sub||[]).find(x=>isCur(x[0]));if(s)return `<span>${m.n}</span> › <b>${s[1]}</b>`;
+    const s=(m.sub||[]).find(x=>isCur(x[0]));if(s)return `<span>${m.n}</span> › ${s[2]?`<span>${s[2]}</span> › `:''}<b>${s[1]}</b>`;
   }
   return '';
 }
 function renderNav(){
   const tot=items.filter(open).length+mkNeed(),wait=orders.filter(o=>!o.code).length;
-  let h='';
+  vhSync();
+  const need=VH_MENU[plan].reduce((t,x)=>t+vhNeed(x[0]),0);
+  let h=`<div class="plan" role="group" aria-label="Xem menu theo gói">${[['thuong','Gói thường'],['cao','Gói cao']].map(([k,n])=>`<button class="${plan===k?'on':''}" data-vh="plan" data-v="${k}" type="button" aria-pressed="${plan===k}">${n}</button>`).join('')}</div>`;
   for(const m of MENUS){
     if(!m.sub){const k=m.single||m.id;h+=`<button class="mi${isCur(k)?' cur':''}" data-act="nav" data-v="${k}" type="button">${svg(m.id)}<span>${m.n}</span></button>`;continue;}
     const isOpen=!!openM[m.id],has=m.sub.some(s=>isCur(s[0]));
-    const bd=m.id==='sales'&&tot?`<span class="badge inline">${badgeTxt(tot)}</span>`:'';
+    const bn=m.id==='sales'?tot:m.id==='ops'?need:0,bd=bn?`<span class="badge inline">${badgeTxt(bn)}</span>`:'';
     h+=`<button class="mi${has&&!isOpen?' cur':has?' on':''}" data-act="menu" data-v="${m.id}" type="button" aria-expanded="${isOpen}">${svg(m.id)}<span>${m.n}</span>${bd}<span class="chev">${isOpen?'▾':'▸'}</span></button>`;
     if(isOpen)h+='<div class="sub">'+m.sub.map(([k,n])=>{let b='';
+      if(k.startsWith('vh-')){const c=vhNeed(k);if(c)b=`<span class="badge inline">${badgeTxt(c)}</span>`;}
       if(k.startsWith('ch:')){const c=count(k.slice(3));if(c)b=`<span class="badge inline${bumped[k.slice(3)]?' bump':''}">${badgeTxt(c)}</span>`;}
       if(k==='san'){const c=mkNeed();if(c)b=`<span class="badge inline${bumped.san?' bump':''}">${badgeTxt(c)}</span>`;}
       if(k==='ship'&&wait)b=`<span class="pill doing">${wait}</span>`;
@@ -90,6 +90,7 @@ function goNav(v){
   else if(v.startsWith('pg:')){view='pg';pgId=v.slice(3);}
   else view=v;
   const m=MENUS.find(m=>m.sub&&m.sub.some(s=>s[0]===v));if(m)openM[m.id]=true;
+  if(v==='vh-don'||v==='vh-giao'){dhMan=null;vhs.sel[v]=null;vhs.v='';}
   const c=document.querySelector('.content');if(c)c.scrollTop=0;
   render();
 }
@@ -98,7 +99,7 @@ function renderDash(){
   const tot=items.length,moi=items.filter(i=>i.status==='moi').length,dang=items.filter(i=>i.status==='dang'||i.status==='cho').length,
     chot=items.filter(i=>i.status==='chot').length,huy=items.filter(i=>i.status==='bo').length,
     wait=orders.filter(o=>!o.code).length,pushed=orders.filter(o=>o.code).length,rev=orders.reduce((s,o)=>s+(o.cod||0),0);
-  let h=`<div class="page"><div class="page-h"><div><h1>Bảng điều khiển</h1><p class="note">Số liệu hôm nay, tính từ dữ liệu mẫu trong mô phỏng. Bấm "Giả lập tin/đơn mới" hoặc chốt đơn để thấy số thay đổi.</p></div><div class="page-f"><select aria-label="Lọc theo kênh"><option>Tất cả kênh</option>${Object.values(CH).map(c=>`<option>${c.n}</option>`).join('')}</select><select aria-label="Khoảng ngày"><option>Hôm nay · 05/11/2026</option><option>7 ngày qua</option><option>Tháng này</option></select></div></div>`;
+  let h=`<div class="page"><div class="page-h"><div><h1>Bảng điều khiển</h1><p class="note">Số liệu hôm nay, tính từ dữ liệu mẫu trong mô phỏng. Bấm "Giả lập tin/đơn mới" hoặc chốt đơn để thấy số thay đổi.</p></div><div class="page-f"><select aria-label="Lọc theo kênh"><option>Tất cả kênh</option>${Object.values(CH).map(c=>`<option>${c.n}</option>`).join('')}</select><select aria-label="Khoảng ngày"><option>Hôm nay · ${mkFmt(Date.now()).slice(0,5)}/${new Date().getFullYear()}</option><option>7 ngày qua</option><option>Tháng này</option></select></div></div>`;
   h+=`<div class="kpis">
     <button class="kpi" data-act="nav" data-v="ch:fb" type="button"><span>Việc chưa xử lý</span><b class="c-red">${items.filter(open).length+mkNeed()}</b><small>Tin nhắn, lead, đơn web, đơn sàn đang chờ</small></button>
     <div class="kpi"><span>Đơn đã chốt hôm nay</span><b class="c-ok">${orders.length}</b><small>Từ ${new Set(orders.map(o=>o.ch)).size} kênh</small></div>
@@ -136,12 +137,14 @@ function renderPg(){
 const MK={shopee:{n:'Shopee',m:'SP',c:'--t6'},lazada:{n:'Lazada',m:'LZ',c:'--t1'},tts:{n:'TikTok Shop',m:'TS',c:'--t2'},tiki:{n:'Tiki',m:'TK',c:'--t4'}};
 const MK_ST={cho_xn:['Chờ xác nhận','new'],cho_lay:['Chờ lấy hàng','doing'],dang_giao:['Đang giao',''],da_giao:['Đã giao','ok'],huy:['Đã hủy',''],tra:['Trả hàng/Hoàn tiền','doing']};
 const mkP2=n=>String(n).padStart(2,'0');
-const mkT=s=>new Date(s.replace(' ','T')+':00+07:00').getTime();
+/* Ngày mẫu viết theo mốc 05/11/2026 11:30, tự dời về hôm nay (hoặc hôm qua nếu đang trước 11:30) */
+const MK_SH=Math.floor((Date.now()-new Date('2026-11-05T11:30:00+07:00').getTime())/864e5)*864e5;
+const mkT=s=>new Date(s.replace(' ','T')+':00+07:00').getTime()+MK_SH;
 const mkFmt=ts=>{const d=new Date(ts);return mkP2(d.getDate())+'/'+mkP2(d.getMonth()+1)+' '+mkP2(d.getHours())+':'+mkP2(d.getMinutes());};
 const mkDay=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+mkP2(d.getMonth()+1)+'-'+mkP2(d.getDate());};
 const dlTxt=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
 const mkShort=ts=>mkDay(ts)===mkDay(Date.now())?mkFmt(ts).slice(6):mkFmt(ts);
-function mko(o){const sub=o.lines.reduce((s,l)=>s+l.price*l.qty,0);return Object.assign({vShop:0,vSan:0,ship:0,fee:0,track:'',log:[]},o,{sub,ts:o.at?mkT(o.at):Date.now()});}
+function mko(o){if(o.at)o=Object.assign({},o,{dl:o.dl&&mkDay(mkT(o.dl+' 12:00')),log:(o.log||[]).map(([t,m])=>[t.replace(/^([0-9]{2})[/]([0-9]{2}) (.*)$/,(x,d,mo,hm)=>mkFmt(mkT(`2026-${mo}-${d} ${hm}`))),m])});const sub=o.lines.reduce((s,l)=>s+l.price*l.qty,0);return Object.assign({vShop:0,vSan:0,ship:0,fee:0,track:'',log:[]},o,{sub,ts:o.at?mkT(o.at):Date.now()});}
 let MK_SHOPS=[
   {mk:'shopee',shop:'Dép H002 Official',ok:true,last:mkT('2026-11-05 11:20')},
   {mk:'lazada',shop:'Dép H002 Store',ok:true,last:mkT('2026-11-05 11:18')},
@@ -150,19 +153,20 @@ let MK_SHOPS=[
 ];
 let mkOrders=[
   mko({id:'251105KX7Q2A',mk:'shopee',buyer:'ng****nh',ph:'*******789',area:'P. Hải Châu, TP. Đà Nẵng',lines:[{sku:'H002-41-DEN',n:'Dép H002 · size 41 · Đen',qty:1,price:289000}],vSan:15000,fee:28900,pay:'COD',st:'cho_xn',at:'2026-11-05 10:52',dl:'2026-11-07',carrier:'SPX Express',log:[['10:52','Kéo đơn mới từ Shopee'],['10:52','Giữ tồn kho: H002-41-DEN −1']]}),
-  mko({id:'578122349901',mk:'tts',buyer:'ha****vy',ph:'*******123',area:'P. Bến Thành, TP. Hồ Chí Minh',lines:[{sku:'H002-40-XAM',n:'Dép H002 · size 40 · Xám',qty:1,price:289000}],vShop:10000,fee:27900,pay:'COD',st:'cho_xn',at:'2026-11-05 11:08',dl:'2026-11-07',carrier:'J&T Express',log:[['11:08','Kéo đơn mới từ TikTok Shop'],['11:08','Giữ tồn kho: H002-40-XAM −1']]}),
+  mko({id:'578122349901',mk:'tts',buyer:'ha****vy',ph:'*******123',area:'P. Bến Thành, TP. Hồ Chí Minh',lines:[{sku:'A015-L-DEN',n:'Áo thun A015 · size L · Đen',qty:2,price:159000}],vShop:10000,fee:30800,pay:'COD',st:'cho_xn',at:'2026-11-05 11:08',dl:'2026-11-07',carrier:'J&T Express',log:[['11:08','Kéo đơn mới từ TikTok Shop'],['11:08','Giữ tồn kho: A015-L-DEN −2']]}),
+  mko({id:'251105KV8T5N',mk:'shopee',buyer:'vy****02',ph:'*******240',area:'P. Hải Châu, TP. Đà Nẵng',lines:[{sku:'A015-M-TRANG',n:'Áo thun A015 · size M · Trắng',qty:1,price:159000},{sku:'KCN-50ML',n:'Kem chống nắng 50ml',qty:1,price:189000}],fee:34800,pay:'COD',st:'cho_lay',at:'2026-11-05 09:12',dl:'2026-11-06',carrier:'SPX Express',track:'SPXVN05812340912',log:[['09:12','Kéo đơn mới từ Shopee'],['09:12','Giữ tồn kho: A015-M-TRANG −1, KCN-50ML −1'],['09:50','Trạng thái trên sàn: Chờ lấy hàng, đã có mã vận đơn']]}),
   mko({id:'251105KW3M9P',mk:'shopee',buyer:'tr****ng',ph:'*******456',area:'P. Long Biên, TP. Hà Nội',lines:[{sku:'H002-38-NAU',n:'Dép H002 · size 38 · Nâu',qty:2,price:289000}],vShop:20000,fee:55800,pay:'Đã thanh toán online',st:'cho_lay',at:'2026-11-05 09:31',dl:'2026-11-06',carrier:'SPX Express',track:'SPXVN05812345678',log:[['09:31','Kéo đơn mới từ Shopee'],['09:31','Giữ tồn kho: H002-38-NAU −2'],['10:05','Trạng thái trên sàn: Chờ lấy hàng, đã có mã vận đơn']]}),
   mko({id:'578122349957',mk:'tts',buyer:'mi****ng',ph:'*******654',area:'P. Ninh Kiều, TP. Cần Thơ',lines:[{sku:'H002-45-DEN',n:'Dép H002 · size 45 · Đen',qty:1,price:289000}],fee:28900,pay:'Đã thanh toán online',st:'cho_lay',at:'2026-11-05 08:12',dl:'2026-11-06',carrier:'J&T Express',track:'852301477720',err:'SKU H002-45-DEN chưa ghép với sản phẩm trong hệ thống, nên chưa trừ tồn kho.',log:[['08:12','Kéo đơn mới từ TikTok Shop'],['08:12','Lỗi: không tìm thấy SKU H002-45-DEN trong hệ thống'],['09:40','Trạng thái trên sàn: Chờ lấy hàng, đã có mã vận đơn']]}),
   mko({id:'1093847562013',mk:'lazada',buyer:'Lê ***',ph:'*******210',area:'P. Phú Nhuận, TP. Huế',lines:[{sku:'COMBO2-H002',n:'Combo 2 đôi H002',qty:1,price:499000}],vSan:30000,fee:49900,pay:'COD',st:'dang_giao',at:'2026-11-04 20:14',carrier:'Lazada Express',track:'LEX0098231774',log:[['04/11 20:14','Kéo đơn mới từ Lazada'],['04/11 20:14','Giữ tồn kho: COMBO2-H002 −1'],['05/11 08:40','Trạng thái trên sàn: Đang giao']]}),
-  mko({id:'251104JH2K1D',mk:'shopee',buyer:'ph****ao',ph:'*******902',area:'P. Ba Đình, TP. Hà Nội',lines:[{sku:'H002-39-DEN',n:'Dép H002 · size 39 · Đen',qty:1,price:289000}],fee:28900,pay:'COD',st:'da_giao',at:'2026-11-04 15:40',carrier:'SPX Express',track:'SPXVN05799887766',log:[['04/11 15:40','Kéo đơn mới từ Shopee'],['04/11 15:40','Giữ tồn kho: H002-39-DEN −1'],['05/11 10:12','Trạng thái trên sàn: Đã giao']]}),
+  mko({id:'251104JH2K1D',mk:'shopee',buyer:'ph****ao',ph:'*******902',area:'P. Ba Đình, TP. Hà Nội',lines:[{sku:'BINH-500ML',n:'Bình giữ nhiệt 500ml',qty:1,price:175000}],fee:17500,pay:'COD',st:'da_giao',at:'2026-11-04 15:40',carrier:'SPX Express',track:'SPXVN05799887766',log:[['04/11 15:40','Kéo đơn mới từ Shopee'],['04/11 15:40','Giữ tồn kho: BINH-500ML −1'],['05/11 10:12','Trạng thái trên sàn: Đã giao']]}),
   mko({id:'1093847560001',mk:'lazada',buyer:'Tr****',ph:'*******337',area:'P. Thanh Khê, TP. Đà Nẵng',lines:[{sku:'H002-42-XAM',n:'Dép H002 · size 42 · Xám',qty:1,price:289000}],pay:'COD',st:'huy',at:'2026-11-04 12:02',carrier:'Lazada Express',reason:'Sàn báo: người mua hủy đơn (đổi ý). Tồn kho đã được trả lại.',log:[['04/11 12:02','Kéo đơn mới từ Lazada'],['04/11 12:02','Giữ tồn kho: H002-42-XAM −1'],['04/11 13:30','Trạng thái trên sàn: Đã hủy (người mua đổi ý)'],['04/11 13:30','Trả lại tồn kho: H002-42-XAM +1']]}),
   mko({id:'251103HG8B4C',mk:'shopee',buyer:'lo****an',ph:'*******561',area:'P. Hòa Cường, TP. Đà Nẵng',lines:[{sku:'H002-43-NAU',n:'Dép H002 · size 43 · Nâu',qty:1,price:289000}],fee:28900,pay:'Đã thanh toán online',st:'tra',at:'2026-11-03 19:25',carrier:'SPX Express',track:'SPXVN05711223344',reason:'Sàn báo: người mua yêu cầu trả hàng (sai size).',log:[['03/11 19:25','Kéo đơn mới từ Shopee'],['04/11 09:00','Trạng thái trên sàn: Đang giao'],['05/11 09:45','Trạng thái trên sàn: Trả hàng/Hoàn tiền (sai size)']]}),
-  mko({id:'81234567',mk:'tiki',buyer:'Nguyễn T***',ph:'*******418',area:'P. Cầu Giấy, TP. Hà Nội',lines:[{sku:'H002-41-DEN',n:'Dép H002 · size 41 · Đen',qty:1,price:289000}],fee:30000,pay:'COD',st:'da_giao',at:'2026-11-02 14:10',carrier:'Đơn vị của Tiki',track:'TK3345120',log:[['02/11 14:10','Kéo đơn mới từ Tiki'],['03/11 17:02','Trạng thái trên sàn: Đã giao'],['03/11 17:02','Mất kết nối Tiki, ngừng đồng bộ']]})
+  mko({id:'81234567',mk:'tiki',buyer:'Nguyễn T***',ph:'*******418',area:'P. Cầu Giấy, TP. Hà Nội',lines:[{sku:'NOICHIEN-6L',n:'Nồi chiên không dầu 6L',qty:1,price:1290000}],fee:129000,pay:'COD',st:'da_giao',at:'2026-11-02 14:10',carrier:'Đơn vị của Tiki',track:'TK3345120',log:[['02/11 14:10','Kéo đơn mới từ Tiki'],['03/11 17:02','Trạng thái trên sàn: Đã giao'],['03/11 17:02','Mất kết nối Tiki, ngừng đồng bộ']]})
 ];
 const MK_POOL=[
   {mk:'shopee',buyer:'th****ao',ph:'*******318',area:'P. Hòa Minh, TP. Đà Nẵng',lines:[{sku:'H002-40-DEN',n:'Dép H002 · size 40 · Đen',qty:1,price:289000}],fee:28900,pay:'COD',carrier:'SPX Express'},
   {mk:'tts',buyer:'qu****ng',ph:'*******775',area:'P. Tân Định, TP. Hồ Chí Minh',lines:[{sku:'COMBO2-H002',n:'Combo 2 đôi H002',qty:1,price:499000}],vShop:20000,fee:47900,pay:'Đã thanh toán online',carrier:'J&T Express'},
-  {mk:'lazada',buyer:'Vũ ***',ph:'*******006',area:'P. Hồng Bàng, TP. Hải Phòng',lines:[{sku:'H002-42-NAU',n:'Dép H002 · size 42 · Nâu',qty:1,price:289000}],fee:28900,pay:'COD',carrier:'Lazada Express'}
+  {mk:'lazada',buyer:'Vũ ***',ph:'*******006',area:'P. Hồng Bàng, TP. Hải Phòng',lines:[{sku:'KCN-50ML',n:'Kem chống nắng 50ml',qty:2,price:189000}],fee:37800,pay:'COD',carrier:'Lazada Express'}
 ];
 let mkPoolI=0,mkF='all',mkSan='',mkQ='',mkSort='new',mkSel=null;
 const isNeed=o=>o.st==='cho_xn'||o.st==='cho_lay';
