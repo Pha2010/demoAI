@@ -657,3 +657,36 @@ document.addEventListener('click',e=>{
   setTimeout(()=>{const q=$('#vh-q'),m=document.getElementById('lbl-modal');if((view==='vh-xuat'||view==='vh-hoan')&&q&&!(m&&!m.hidden))q.focus({preventScroll:true});},0);
 });
 document.addEventListener('input',()=>{const p=document.getElementById('vh-pv'),s=p&&vhGet(vhs.sel[view]);if(s)p.textContent=vhDvTxt(s);});
+
+/* ===== Icon copy cạnh số điện thoại, mã đơn, mã vận đơn, SKU =====
+   Tự gắn vào mọi màn hình khi vẽ xong, không phải sửa từng chỗ. Bỏ qua ô nhập, nút bấm, lịch sử, tin soạn sẵn, bill in. */
+const CP_RE=/\b0[0-9]{3}[ .]?[0-9]{3}[ .]?[0-9]{3}\b|\bDH[0-9]{4,}\b|\bW[0-9]{4}\b|\bNHAP-[0-9]+\b|\b(?=[A-Z]*[0-9])[A-Z0-9]{9,}(?:-H)?\b/g;
+const CP_NO='cp-w,input,textarea,select,script,style,svg,.btn,.toast,.cam,.hist,.vh-pv,.vh-tpl,.chip,.fchip,.lbl-wrap,.side,.topbar';
+const CP_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+function cpText(n){
+  const p=n.parentElement,t=n.data;if(!p||!/[0-9]/.test(t)||p.closest(CP_NO))return;
+  const w=t.trim(),full=p.matches('.code,.linkbtn')&&/^[A-Z0-9][A-Z0-9-]{4,}$/i.test(w)&&/[0-9]/.test(w),M=full?[[w,t.indexOf(w)]]:[...t.matchAll(CP_RE)].map(m=>[m[0],m.index]);
+  if(!M.length)return;
+  const f=document.createDocumentFragment(),inBtn=p.closest('button,a');let k=0;
+  for(const [v,i] of M){f.append(t.slice(k,i));
+    const e=document.createElement('cp-w'),c=document.createElement('cp-i'),val=/^0[0-9 .]+$/.test(v)?v.replace(/[ .]/g,''):v;
+    c.dataset.cp=val;c.title='Copy '+val;c.innerHTML=CP_SVG;if(inBtn)c.setAttribute('aria-hidden','true');else{c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Copy '+val);}
+    e.append(v,c);f.append(e);k=i+v.length;}
+  f.append(t.slice(k));
+  /* Cha là flex/grid thì gói lại một khối để không vỡ bố cục */
+  if(/flex|grid/.test(getComputedStyle(p).display)){const b=document.createElement('cp-b');b.append(f);n.replaceWith(b);}else n.replaceWith(f);
+}
+function cpScan(r){
+  if(r.nodeType===3)return cpText(r);if(r.nodeType!==1||r.closest(CP_NO))return;
+  const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(cpText);
+}
+async function cpDo(c){
+  const v=c.dataset.cp;let ok=false;
+  try{await navigator.clipboard.writeText(v);ok=true;}catch(e){const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(x){}a.remove();}
+  toast(ok?'Đã copy '+v:'Trình duyệt không cho copy. Mã: '+v);
+  const q=$('#vh-q');if((view==='vh-xuat'||view==='vh-hoan')&&q&&innerWidth>860)q.focus({preventScroll:true});
+}
+window.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('cp-i');if(c){e.preventDefault();e.stopImmediatePropagation();cpDo(c);}},true);
+window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('cp-i')){e.preventDefault();e.stopImmediatePropagation();cpDo(e.target);}},true);
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.isConnected)cpScan(n);}).observe(document.body,{childList:true,subtree:true});
+cpScan(document.body);

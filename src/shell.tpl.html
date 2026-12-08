@@ -310,6 +310,14 @@ input.vh-ck{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:po
 .dh-tbl tbody tr:nth-child(even) td{background:#FAFBFD}
 .dh-tbl tbody tr:hover td{background:#F0F5FD}
 .dh-tbl .vh-knt tbody tr.cur td{background:var(--accent-soft)}
+/* Icon copy */
+cp-w{white-space:nowrap}
+.mk-detail cp-w{white-space:normal}
+cp-i{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:1px;vertical-align:-4px;border-radius:4px;color:var(--muted);cursor:pointer}
+cp-i svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+@media (min-width:861px) and (max-width:1760px){.dh-tbl cp-i,.mk-tbl cp-i{width:14px;margin-left:0}.dh-tbl th,.dh-tbl td{padding-left:5px;padding-right:4px}}
+cp-i:hover{color:var(--accent);background:var(--accent-soft)}
+cp-i:focus-visible{outline:2px solid var(--accent)}
 </style>
 
 <div class="shell" id="app">
