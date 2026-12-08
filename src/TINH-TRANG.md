@@ -82,3 +82,5 @@ Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư m�
 - 09/12/2026: hàng hoàn tách combo thành món lẻ (vhRL), 1 combo 2 đôi nhập kho là 2 đôi.
 - 09/12/2026: đổi giao diện sang trắng sáng, xanh dương (biến màu ở đầu kenh-ban-hang.html, phần chỉnh ở cuối CSS shell.tpl.html). Bỏ chế độ tối.
 - 09/12/2026: icon copy cạnh SĐT, mã đơn, mã vận đơn, SKU ở mọi màn hình (cuối van-hanh.js). GitHub Pages đã bật: https://pha2010.github.io/demoAI/
+- 09/12/2026: kết quả khiếu nại tách Hãng giao lại (đơn về Chờ giao lại) và Hãng đền bù (hàng vẫn về kho).
+- 09/12/2026: thêm kết quả khiếu nại Hãng miễn cước (cả bảng Khiếu nại hàng hoàn).

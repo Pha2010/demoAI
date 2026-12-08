@@ -321,6 +321,9 @@ function vhGtN(s){const k=vhKnR(s);if(k)s.kn=k==='bad'?'bad':'cho';s.gtn=1;}
 const VH_NV=['Ngọc Mai (CSKH)','Đức Anh (CSKH)',...new Set(Object.values(DH_NV))];
 const vhNvTd=s=>{const m=/^(.*) ((.*))$/.exec(s.xl||'');return m?`${esc(m[1])}<small>${esc(m[2])}</small>`:'<span class="note">Chưa có</span>';};
 const vhNvSel=s=>`<div class="of-fl"><label for="vh-nv">Nhân viên xử lí</label><select id="vh-nv"><option value=""${s.xl?' disabled':''}>Chưa có</option>${VH_NV.map(n=>`<option${s.xl===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
+/* Kết quả khiếu nại chọn trong bảng. giao: hãng giao lại, đơn đang hoàn quay về Chờ giao lại, khách nhận được mới tính thành công.
+   den, mien (s.knd): hãng đền bù hoặc miễn cước, hàng vẫn về kho, tính thành công. Hàng đã về kho thì không còn lựa chọn giao lại. */
+const vhKnO=s=>[['cho','Chờ trả lời'],...(['that_bai','dang_hoan'].includes(s.st)?[['giao','Hãng giao lại']]:[]),['den','Hãng đền bù'],['mien','Hãng miễn cước'],['bad','Thất bại']];
 const VH_KNR=[['cho','Chờ trả lời'],['ok','Thành công'],['bad','Thất bại']];
 /* Mỗi số là một bộ lọc 'gt:…' hoặc 'kn:…' (all, ok, bad, cho, kq = đã có kết quả). Bấm lần nữa thì về Tất cả. */
 const vhHqIn=(s,f)=>{const [g,k]=f.split(':'),r=(g==='gt'?vhGtR:vhKnR)(s);return !!r&&(k==='all'||(k==='kq'?r!=='cho':r===k));};
@@ -332,7 +335,7 @@ function vhHq(){
   return `<div class="vh-hq">${g('Yêu cầu giao tiếp','gt')}${g('Đã khiếu nại','kn')}</div>`;
 }
 /* Dòng phụ ở cột Kết quả xử lí, khi đơn không còn tick khiếu nại */
-const vhHqS=s=>(vhKnR(s)&&!(vhSai(s)&&s.clm)?`<small>Đã khiếu nại ${esc(vhTo(s))}: ${VH_KNR.find(x=>x[0]===vhKnR(s))[1].toLowerCase()}</small>`:'');
+const vhHqS=s=>(vhKnR(s)&&!(vhSai(s)&&s.clm)?`<small>Đã khiếu nại ${esc(vhTo(s))}: ${s.kng&&vhKnR(s)==='cho'?'hãng giao lại, chờ khách nhận':VH_KNR.find(x=>x[0]===vhKnR(s))[1].toLowerCase()}</small>`:'');
 /* Lí do yêu cầu giao tiếp và nơi gửi. Yêu cầu gửi sang Allship qua tin nhắn liên kết hai hệ thống, hoặc Zalo. */
 const VH_LY=[['fake','Shipper fake fail, không gọi khách'],['sdt','Sai số điện thoại, đã yêu cầu đổi'],['khac','Lí do khác']];
 const VH_VIA=[['lk','Tin nhắn liên kết'],['zalo','Zalo']];
@@ -348,7 +351,7 @@ function vhDvTxt(s){
   return c.join('. ')+'.';
 }
 const vhKqP=s=>vhSai(s)?'<span class="pill new">Không hợp lí</span>':vhDung(s)?'<span class="pill ok">Hợp lí</span>':'<span class="pill">Chờ kết quả</span>';
-const vhKnCk=s=>vhSai(s)?`<label class="vh-kn"><input type="checkbox" class="vh-ck" data-vhkn="${esc(s.code)}"${s.clm?' checked':''}>${s.clm?'Đã khiếu nại':'Khiếu nại'} ${esc(vhTo(s))}</label>${s.clm?`<select class="vh-knr" data-vhkq="${esc(s.code)}" aria-label="Kết quả khiếu nại đơn ${esc(s.ref)}">${VH_KNR.map(([k,n])=>`<option value="${k}"${s.kn===k?' selected':''}>${n}</option>`).join('')}</select>`:''}`:'';
+const vhKnCk=s=>vhSai(s)?`<label class="vh-kn"><input type="checkbox" class="vh-ck" data-vhkn="${esc(s.code)}"${s.clm?' checked':''}>${s.clm?'Đã khiếu nại':'Khiếu nại'} ${esc(vhTo(s))}</label>${s.clm?`<select class="vh-knr" data-vhkq="${esc(s.code)}" aria-label="Kết quả khiếu nại đơn ${esc(s.ref)}">${vhKnO(s).map(([k,n])=>`<option value="${k}"${(s.kn==='ok'?s.knd||'den':s.kn)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}`:'';
 const vhTbIn=(s,f)=>f.includes(':')?vhHqIn(s,f):f==='kn'?vhSai(s):f==='all'?s.st==='that_bai'||(vhSai(s)&&!s.clm):s.st==='that_bai'&&Math.min(3,s.fails)===+f[2];
 function vhGiaoList(f){f=f||vhs.f['vh-giao'];return vhShips.filter(s=>vhTbIn(s,f)&&(!vhs.why||s.why===vhs.why)&&vhFind(s)).sort((a,b)=>(f==='kn'?!!a.clm-!!b.clm:f.includes(':')?(b.st==='that_bai')-(a.st==='that_bai')||!!(vhSai(b)&&!b.clm)-!!(vhSai(a)&&!a.clm):0)||b.fails-a.fails||vhLast(a)-vhLast(b));}
 const vhMsgPill=s=>s.st!=='that_bai'?'':s.wait==='rep'?'<span class="pill ok">Khách đã trả lời</span>':s.wait==='sent'?'<span class="pill">Đã nhắn, chờ trả lời</span>':'';
@@ -396,7 +399,7 @@ function vhGiaoForm(s){
 const VH_GT=[['all','Tất cả'],['tb1','Giao thất bại lần 1'],['tb2','Giao thất bại lần 2'],['tb3','Giao thất bại từ 3 lần'],['kn','Khiếu nại ĐVVC']];
 const vhGiaoTabs=()=>VH_GT.map(([k,n])=>`<button class="${vhs.f['vh-giao']===k?'on':''}" data-vh="f" data-v="${k}" type="button" aria-pressed="${vhs.f['vh-giao']===k}">${n} <b>${vhGiaoList(k).length}</b></button>`).join('');
 function vhGiaoRow(s){
-  const f=s.st==='that_bai',sub=f?'Lần '+s.fails+': '+esc(s.why):s.st==='giao_lai'&&s.again?'Giao lại '+esc(s.again):'',live=['that_bai','giao_lai','dang_giao'].includes(s.st);
+  const f=s.st==='that_bai',sub=f?'Lần '+s.fails+': '+esc(s.why):s.st==='giao_lai'&&s.again?'Giao lại '+esc(s.again):s.clm&&s.kn==='ok'&&VH_BACK.includes(s.st)?(s.knd==='mien'?'Hãng miễn cước':'Hãng đền bù')+', hàng vẫn về kho':'',live=['that_bai','giao_lai','dang_giao'].includes(s.st);
   return `<tr><td><input type="checkbox" class="vh-ck" data-vhc="${esc(s.code)}"${vhs.pick.has(s.code)?' checked':''}${f?'':' disabled'} aria-label="Chọn đơn ${esc(s.ref)}"></td><td><button class="linkbtn" data-vh="sel" data-v="${esc(s.code)}" type="button">${esc(s.ref)}</button><small>${s.ts?mkFmt(s.ts):''}</small><small>${vhChN(s)}</small></td><td>${esc(s.name)}<small>${esc(s.phone)}</small></td><td class="dh-ad">${esc(s.addr)}</td><td>${s.lines.map(l=>esc(l.n)+'&nbsp;×&nbsp;'+esc(l.q)).join('<br>')}</td><td class="num dh-r"><b>${money(s.cod)}</b></td><td class="vh-sh">${s.sh?`${esc(s.sh[0])}<small>${esc(s.sh[1])}</small>`:'<span class="note">Chưa có</span>'}</td><td><span class="code">${esc(s.code)}</span><small>${esc(s.car)}</small></td><td><span class="pill ${VH_ST[s.st][1]}">${VH_ST[s.st][0]}</span>${sub?`<small>${sub}</small>`:''}${vhMsgPill(s)}</td><td class="vh-kr">${s.kqx?`${vhKqP(s)}<small>${vhKqN(s)}</small>${vhHqS(s)}${vhKnCk(s)}`:'<span class="note">Chưa xử lí</span>'}${s.xl?`<small class="vh-nv2">NV: ${esc(s.xl)}</small>`:''}</td><td class="vh-nv">${vhNvTd(s)}</td><td class="dh-act"><button class="btn${f?' primary':''}" data-vh="sel" data-v="${esc(s.code)}" type="button">${live?'Xử lí':'Xem'}</button></td></tr>`;
 }
 function vhGiaoBody(){
@@ -476,7 +479,7 @@ const vhNk=(s,i)=>(s.nk||[])[i]||0,vhNkS=s=>vhRL(s).reduce((t,l,i)=>t+vhNk(s,i),
 const vhNkV=(s,i)=>s.nkv&&s.nkv[i]!=null?s.nkv[i]:!s.nkd&&s.chk[i]==='ok'?vhRL(s)[i].q:0;
 function vhKnRow(s){
   const c=s.claim,left=vhRL(s).some((l,i)=>vhNk(s,i)<l.q);
-  return `<tr class="${s.code===vhs.sel[view]?'cur':''}"><td><b>${esc(s.ref)}</b><small class="code">${esc(s.code)}</small><small>${esc(s.car)} · ${vhChN(s)}</small></td><td>${esc(s.name)}<small>${esc(s.phone)}</small></td><td>Gửi ${esc(c.to)}<small>${mkFmt(c.ts)}</small><small>${esc(c.err)}</small>${c.note?`<small>${esc(c.note)}</small>`:''}</td><td><small>Đóng gói: ${vhVb(s.vid)||'không có'}</small><small>Khui hàng: ${vhVb(s.vid2)||'không có'}</small></td><td><div class="vh-nk">${vhRL(s).map((l,i)=>{const d=vhNk(s,i),r=l.q-d,t=VH_COND.find(x=>x[0]===s.chk[i]);return `<div><span>${esc(l.n)}<small>${l.cb?'Tách từ '+esc(l.cb)+' · ':''}${t?t[1]:'Chưa kiểm tra'}${d?` · đã nhập kho ${d}`:''}</small></span>${r?`<input type="number" min="0" max="${r}" step="1" data-vhn="${esc(s.code)}|${i}" value="${esc(vhNkV(s,i))}" aria-label="Số lượng bán được: ${esc(l.n)}"><span class="num">/ ${r}</span>`:'<span class="pill ok">Đủ</span>'}</div>`;}).join('')}${left?`<button class="btn${s.nkd?'':' primary'}" data-vh="nk" data-v="${esc(s.code)}" type="button">${s.nkd?'Nhập thêm':'Nhập kho'}</button>`:''}</div></td><td class="dh-r"><b>${money(c.amt)}</b></td><td><div class="vh-kqk"><input type="number" min="0" step="1000" data-vhg="${esc(s.code)}" value="${esc(c.got==null?c.amt:c.got)}" aria-label="Số tiền được đền đơn ${esc(s.ref)}"><button class="btn" data-vh="kqOk" data-v="${esc(s.code)}" type="button">Được đền</button><button class="btn ghost" data-vh="kqNo" data-v="${esc(s.code)}" type="button">Từ chối</button></div></td></tr>`;
+  return `<tr class="${s.code===vhs.sel[view]?'cur':''}"><td><b>${esc(s.ref)}</b><small class="code">${esc(s.code)}</small><small>${esc(s.car)} · ${vhChN(s)}</small></td><td>${esc(s.name)}<small>${esc(s.phone)}</small></td><td>Gửi ${esc(c.to)}<small>${mkFmt(c.ts)}</small><small>${esc(c.err)}</small>${c.note?`<small>${esc(c.note)}</small>`:''}</td><td><small>Đóng gói: ${vhVb(s.vid)||'không có'}</small><small>Khui hàng: ${vhVb(s.vid2)||'không có'}</small></td><td><div class="vh-nk">${vhRL(s).map((l,i)=>{const d=vhNk(s,i),r=l.q-d,t=VH_COND.find(x=>x[0]===s.chk[i]);return `<div><span>${esc(l.n)}<small>${l.cb?'Tách từ '+esc(l.cb)+' · ':''}${t?t[1]:'Chưa kiểm tra'}${d?` · đã nhập kho ${d}`:''}</small></span>${r?`<input type="number" min="0" max="${r}" step="1" data-vhn="${esc(s.code)}|${i}" value="${esc(vhNkV(s,i))}" aria-label="Số lượng bán được: ${esc(l.n)}"><span class="num">/ ${r}</span>`:'<span class="pill ok">Đủ</span>'}</div>`;}).join('')}${left?`<button class="btn${s.nkd?'':' primary'}" data-vh="nk" data-v="${esc(s.code)}" type="button">${s.nkd?'Nhập thêm':'Nhập kho'}</button>`:''}</div></td><td class="dh-r"><b>${money(c.amt)}</b></td><td><div class="vh-kqk"><input type="number" min="0" step="1000" data-vhg="${esc(s.code)}" value="${esc(c.got==null?c.amt:c.got)}" aria-label="Số tiền được đền đơn ${esc(s.ref)}"><button class="btn" data-vh="kqOk" data-v="${esc(s.code)}" type="button">Được đền</button><button class="btn" data-vh="kqMc" data-v="${esc(s.code)}" type="button">Miễn cước</button><button class="btn ghost" data-vh="kqNo" data-v="${esc(s.code)}" type="button">Từ chối</button></div></td></tr>`;
 }
 const vhKnTbl=L=>`<div class="dh-tbl vh-knw" data-keep="t" tabindex="0" aria-label="Bảng khiếu nại hàng hoàn"><table class="vh-knt"><thead><tr><th>Đơn hàng</th><th>Khách hàng</th><th>Khiếu nại</th><th>Video</th><th>Số lượng bán được, nhập kho trước</th><th class="dh-r">Yêu cầu đền</th><th>Kết quả (tiền được đền)</th></tr></thead><tbody>${L.map(vhKnRow).join('')||'<tr><td colspan="7"><div class="empty">Không có đơn nào đang khiếu nại.</div></td></tr>'}</tbody></table></div>`;
 function vhHoanSide(s){
@@ -557,7 +560,7 @@ function vhSetPlan(p){
   render();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-vh]');if(!b||b.disabled)return;const a=b.dataset.vh,v=b.dataset.v;if(['nk','kqOk','kqNo'].includes(a))vhs.sel[view]=v;const s=vhGet(vhs.sel[view]);
+  const b=e.target.closest('[data-vh]');if(!b||b.disabled)return;const a=b.dataset.vh,v=b.dataset.v;if(['nk','kqOk','kqMc','kqNo'].includes(a))vhs.sel[view]=v;const s=vhGet(vhs.sel[view]);
   if(a==='plan')return vhSetPlan(v);
   if(a==='printOk'){const l=vhPrn.map(vhGet).filter(Boolean);for(const x of l)vhMark(x);document.getElementById('lbl-modal').hidden=true;toast(`Đã in ${l.length} bill.`);return renderVh();}
   if(a==='play')return vhPlay(v);
@@ -613,9 +616,9 @@ document.addEventListener('click',e=>{
     if(q.some((x,i)=>x===''||!Number.isInteger(+x)||+x<0||+x>vhRL(s)[i].q-vhNk(s,i)))return toast('Số lượng nhập kho phải từ 0 đến số còn lại của từng món.');
     const n=q.reduce((t,x)=>t+ +x,0);if(!n&&s.nkd)return toast('Nhập số lượng bán được.');
     s.nk=vhRL(s).map((l,i)=>vhNk(s,i)+ +q[i]);s.nkv=null;s.nkd=1;vhLog(s,n?`Nhập kho trước ${n} món bán được: `+vhRL(s).map((l,i)=>+q[i]?l.n+' × '+q[i]:'').filter(Boolean).join('; '):'Kiểm tra: không có món nào bán được','req');toast(n?`${s.ref}: đã nhập kho ${n} món, khiếu nại vẫn tiếp tục.`:`${s.ref}: không có món nào bán được.`);return renderVh();}
-  if((a==='kqOk'||a==='kqNo')&&!s.nkd&&s.chk.includes('ok'))return toast('Nhập số lượng bán được và bấm Nhập kho trước.');
-  if(a==='kqOk'||a==='kqNo'){const c=s.claim,got=c.got==null?c.amt:Number(c.got);if(a==='kqOk'&&(c.got===''||!Number.isInteger(got)||got<=0))return toast('Nhập số tiền được đền.');
-    s.st='xong';s.kq=a==='kqOk'?`${c.to} đền bù ${money(got)}`:`${c.to} từ chối khiếu nại`;if(vhNkS(s))s.kq+=`, đã nhập kho ${vhNkS(s)}/${vhMaxR(s)} món`;if(s.clm&&s.kn==='cho')s.kn=a==='kqOk'?'ok':'bad';vhLog(s,s.kq,'req');toast(s.kq+'.');return renderVh();}
+  if((a==='kqOk'||a==='kqMc'||a==='kqNo')&&!s.nkd&&s.chk.includes('ok'))return toast('Nhập số lượng bán được và bấm Nhập kho trước.');
+  if(a==='kqOk'||a==='kqMc'||a==='kqNo'){const c=s.claim,got=c.got==null?c.amt:Number(c.got);if(a==='kqOk'&&(c.got===''||!Number.isInteger(got)||got<=0))return toast('Nhập số tiền được đền.');
+    s.st='xong';s.kq=a==='kqOk'?`${c.to} đền bù ${money(got)}`:a==='kqMc'?`${c.to} miễn cước`:`${c.to} từ chối khiếu nại`;if(vhNkS(s))s.kq+=`, đã nhập kho ${vhNkS(s)}/${vhMaxR(s)} món`;if(s.clm&&s.kn==='cho'){s.kn=a==='kqNo'?'bad':'ok';s.knd=a==='kqMc'?'mien':'den';}vhLog(s,s.kq,'req');toast(s.kq+'.');return renderVh();}
 });
 document.addEventListener('input',e=>{
   const el=e.target,d=el.dataset||{},s=view.startsWith('vh-')?vhGet(vhs.sel[view]):null;
@@ -638,8 +641,11 @@ document.addEventListener('change',e=>{
   if(el.id==='vh-car'||el.id==='vh-why'){vhs[el.id.slice(3)]=el.value;vhs.page=1;vhs.pick.clear();return renderVh();}
   if(el.id==='dh-src'||el.id==='dh-sku'||el.id==='dh-st'||el.id==='dh-time'||el.id==='dh-size'){const k=el.id.slice(3);vhs[k]=k==='src'||k==='sku'||k==='st'?el.value:+el.value;if(k==='st')vhs.f[view]='all';vhs.page=1;vhs.pick.clear();return renderVh();}
   if(el.id==='vh-nv'){const s=vhGet(vhs.sel[view]);if(!s||!el.value)return;s.xl=el.value;vhLog(s,'Nhân viên xử lí: '+s.xl,'req');toast(`${s.ref}: ${s.xl} xử lí.`);return renderVh();}
-  if(d.vhkq){const s=vhGet(d.vhkq);if(!s)return;s.kn=el.value;const n=VH_KNR.find(x=>x[0]===s.kn)[1];vhLog(s,`Kết quả khiếu nại ${vhTo(s)}: ${n}`,'req');toast(`Khiếu nại ${s.code}: ${n}.`);return renderVh();}
-  if(d.vhkn){const s=vhGet(d.vhkn);if(!s)return;if(el.checked){s.kn0=vhKnR(s);s.kn='cho';}else s.kn=s.kn0||'';s.clm=el.checked?Date.now():null;vhLog(s,s.clm?`Khiếu nại ${vhTo(s)}: khách chịu nhận nhưng ${s.st==='that_bai'?'giao thất bại':'đơn bị hoàn'}`:`Bỏ khiếu nại ${vhTo(s)}`,'req');toast(s.clm?`Đã chuyển ${s.code} đi khiếu nại ${vhTo(s)}.`:`Đã bỏ khiếu nại ${s.code}.`);return renderVh();}
+  if(d.vhkq){const s=vhGet(d.vhkq);if(!s)return;const k=el.value,n=vhKnO(s).find(x=>x[0]===k)[1],bk=s.st==='dang_hoan';vhLog(s,`Kết quả khiếu nại ${vhTo(s)}: ${n}`,'req');
+    if(k==='giao'){s.kn='cho';s.kng=1;s.clm=null;s.st='giao_lai';s.again='ngày mai';s.wait='';s.rq=null;if(bk)vhLog(s,`${vhTo(s)} dừng hoàn, giao lại cho khách`);toast(`${s.ref}: ${bk?'dừng hoàn, ':''}chuyển sang Chờ giao lại.`);}
+    else{s.knd=k==='mien'?k:'den';s.kn=k==='den'||k==='mien'?'ok':k;toast(`Khiếu nại ${s.code}: ${n}.`);}
+    return renderVh();}
+  if(d.vhkn){const s=vhGet(d.vhkn);if(!s)return;if(el.checked){s.kn0=vhKnR(s);s.kn='cho';s.kng=0;}else s.kn=s.kn0||'';s.clm=el.checked?Date.now():null;vhLog(s,s.clm?`Khiếu nại ${vhTo(s)}: khách chịu nhận nhưng ${s.st==='that_bai'?'giao thất bại':'đơn bị hoàn'}`:`Bỏ khiếu nại ${vhTo(s)}`,'req');toast(s.clm?`Đã chuyển ${s.code} đi khiếu nại ${vhTo(s)}.`:`Đã bỏ khiếu nại ${s.code}.`);return renderVh();}
   if(d.vhc){const G=view==='vh-giao',L=G?vhGiaoList():dhList(),l=G?dhPage(L).filter(s=>s.st==='that_bai').map(s=>({id:s.code})):dhPage(L);if(d.vhc==='*')l.forEach(r=>el.checked?vhs.pick.add(r.id):vhs.pick.delete(r.id));else el.checked?vhs.pick.add(d.vhc):vhs.pick.delete(d.vhc);
     document.querySelectorAll('[data-vhc]').forEach(c=>{c.checked=c.dataset.vhc==='*'?l.length>0&&l.every(r=>vhs.pick.has(r.id)):vhs.pick.has(c.dataset.vhc);});$('#vh-btns').innerHTML=G?vhBulk(L):dhBulk(L);return;}
   if(d.vha){const s=vhGet(vhs.sel[view]);if(!s)return;const a=vhRq(s).adr;a[d.vha]=el.value;if(d.vha==='p'){a.d='';a.w='';}if(d.vha==='d')a.w='';return renderVh();}
