@@ -80,7 +80,7 @@ function renderNav(){
   if(Object.keys(bumped).length){tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump');}
   bumped={};
   $('#crumb').innerHTML=crumbHtml();
-  $('#main').className=(view==='dash'||view==='pg')?'plain':'card';
+  $('#main').className=(view==='dash'||view==='pg'&&pgId!=='customers')?'plain':'card';
   $('#app').classList.toggle('side-open',sideOpen);
 }
 function goNav(v){
@@ -121,13 +121,14 @@ function renderDash(){
   $('#main').innerHTML=h;renderNav();
 }
 function renderPg(){
+  if(pgId==='customers')return renderKh();
   const m=MENUS.find(m=>(m.sub||[]).some(s=>s[0]==='pg:'+pgId)||m.single==='pg:'+pgId)||{n:'',sub:[]};
   const s=(m.sub||[]).find(s=>s[0]==='pg:'+pgId)||['pg:'+pgId,m.n];
   if(!DESC[pgId]){$('#main').innerHTML=`<div class="page"><div class="page-h"><div><h1>${esc(s[1])}</h1></div></div><section class="panel"><div class="empty">Menu này đang để trống.</div></section></div>`;return renderNav();}
   let h=`<div class="page"><div class="page-h"><div><h1>${esc(s[1])}</h1><p class="note">Thuộc menu ${esc(m.n)}.</p></div><span class="pill doing">Chưa thiết kế chi tiết</span></div>`;
   h+=`<section class="panel"><h2>Phần này sẽ làm gì</h2><p>${esc(DESC[pgId]||'Sẽ mô tả ở bước sau.')}</p><p class="note">Đây là chỗ giữ trong khung hệ thống. Nội dung chi tiết sẽ thiết kế khi bạn gửi yêu cầu cho menu này.</p></section>`;
   if(m.sub&&m.sub.length){
-    h+=`<section class="panel"><h2>Các mục trong menu ${esc(m.n)}</h2><div class="subgrid">${m.sub.map(([k,n])=>{const ready=k.startsWith('ch:')||k==='ship';const id=k.slice(3);
+    h+=`<section class="panel"><h2>Các mục trong menu ${esc(m.n)}</h2><div class="subgrid">${m.sub.map(([k,n])=>{const ready=k.startsWith('ch:')||k==='ship'||k==='san'||k==='pg:customers';const id=k.slice(3);
       return `<button class="subcard${k===s[0]?' cur':''}" data-act="nav" data-v="${k}" type="button"><b>${n}</b><span>${esc(ready?'Đã có thiết kế và mô phỏng':(DESC[id]||''))}</span><span class="pill${ready?' ok':''}">${ready?'Đã thiết kế':'Chờ thiết kế'}</span></button>`;}).join('')}</div></section>`;
   }
   $('#main').innerHTML=h+'</div>';renderNav();

@@ -634,15 +634,84 @@ select.vh-knr{width:auto;max-width:100%;margin-top:5px;padding:4px 6px;font-size
 .dh-lv{display:flex;align-items:center;gap:6px}
 .dh-lv button{all:unset;cursor:pointer;font-size:12px;padding:0 7px;border-radius:5px;color:var(--fg-2)}
 .dh-lv button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.kh-tbl table{min-width:980px}
+.kh-tbl td:nth-child(n){white-space:normal;min-width:0}
+.kh-tbl td:nth-child(1),.kh-tbl td:nth-child(3),.kh-tbl td:nth-child(7){white-space:nowrap}
+.kh .cs-l{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.kh .cs-l>*{flex:none}
+.kh label{font-size:12px;color:var(--fg)}
+.kh-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px 12px}
+.kh-t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;padding-top:10px;border-top:1px solid var(--line)}
+.kh-a{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:9px}
+.kh-a1{display:flex;align-items:center;gap:10px}
+.kh-a1 .dh-lv{flex:none}
+.kh-a3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kh-a3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#kh-err{color:var(--warn);font-size:13px}
+@media (max-width:560px){.kh-g,.kh-a3,.kh-a3.two{grid-template-columns:minmax(0,1fr)}}
+.sc-box{display:flex;flex-direction:column;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.sc-box.on{border-color:var(--warn)}
+.sc-h{display:flex;justify-content:space-between;align-items:center}
+.sc-box .of-fl label{font-size:12px;color:var(--fg)}
+.dh-tbl table.hd-t{min-width:1080px}
+.dh-tbl table.hd-t td{white-space:nowrap;min-width:0}
+.dh-tbl table.hd-t td.hd-so{white-space:normal;min-width:120px;max-width:200px}
+.dh-tbl table.hd-t tr.cur td{background:var(--accent-soft)}
+.hd-adv{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hd-adv select{width:auto;min-width:150px}
+.hd-dt{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--fg-2)}
+.hd-dt input{width:auto}
+.hd-adv .chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.hd-fb.on{border-color:var(--accent);color:var(--accent)}
+.hd-more{padding:4px 7px;font-weight:700}
+.dh-tbl table.hd-t th{white-space:nowrap}
+.dh-tbl table.hd-t .dh-act>div{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px}
+.dd{gap:10px}
+.dd-h{display:flex;gap:10px;align-items:flex-start}
+.dd-bc{font-size:15px}.dd-bc span{color:var(--fg-2)}
+.dd-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12.5px}
+.dd-acts .btn{display:inline-flex;gap:5px;align-items:center;padding:5px 10px;font-size:13px}
+.dd-st{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+.dd-st li{display:flex;gap:6px;align-items:center}
+.dd-st li span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-2);font-size:11px;font-weight:700}
+.dd-st li.ok{color:var(--fg)}.dd-st li.ok span{background:var(--ok,#1a7f4b);color:#fff}
+.dd-st li.on{color:var(--fg);font-weight:600}.dd-st li.on span{background:var(--accent);color:#fff}
+.dd-st li.bad span{background:var(--bad,#c62828)}
+.dd-g2,.dd-g3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dd-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dd-col{display:flex;flex-direction:column;gap:10px}
+.dd-c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.dd-c h2{margin:0;font-size:14px;font-family:var(--f-display)}
+.dd-c .hist>b:first-child{display:none}
+.dd-c .kv{margin:0}
+.dd-ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.dd-tw{overflow-x:auto}
+.dd-t{width:100%;border-collapse:collapse;font-size:13px}
+.dd-t th,.dd-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.dd-t th{background:var(--surface-2);font-weight:600}
+.dd-t .num{text-align:right;white-space:nowrap}
+.dd-t small{display:block;color:var(--muted);font-size:12px}
+.dd-sum{display:grid;grid-template-columns:auto auto;gap:3px 24px;justify-content:end;margin:0;font-size:13px}
+.dd-sum dt{color:var(--fg-2)}.dd-sum dd{margin:0;text-align:right}
+.dd-sum .dd-tot{font-weight:700;color:var(--accent);font-size:14.5px}
+.dd-iv{margin:0;font-size:13px;line-height:1.6}
+.dh-pen{padding:4px 6px;display:inline-flex;align-items:center}
+@media (max-width:1100px){.dd-g3{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.dd-g2,.dd-g3{grid-template-columns:1fr}}
+.dh-b2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dh-b2>.note{grid-column:1/-1}
+.dh-lb{font-size:12px;font-weight:600;color:var(--fg)}
+.dh-khc{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px;box-sizing:border-box;padding:4px 10px;border-radius:8px;background:var(--accent-soft);font-size:13px}
+.dh-khc .of-link{white-space:nowrap}
 .dh-add{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px}
 .dh-fs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
-#dh-res{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px rgba(16,32,64,.16);padding:4px}
-#dh-res button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:13px}
-#dh-res button:hover,#dh-res button:focus-visible{background:var(--accent-soft)}
-#dh-res small,.dh-fn small{display:block;font-size:12px;color:var(--muted)}
-#dh-res .dh-rr{text-align:right;white-space:nowrap}
-#dh-res small.c-warn,.dh-old .c-warn,#dh-codn{color:var(--warn)}
-#dh-res .note{padding:6px 9px}
+#dh-res,#dh-khr{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px rgba(16,32,64,.16);padding:4px}
+#dh-res button,#dh-khr button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:13px}
+#dh-res button:hover,#dh-khr button:hover,#dh-res button:focus-visible,#dh-khr button:focus-visible{background:var(--accent-soft)}
+#dh-res small,#dh-khr small,.dh-fn small{display:block;font-size:12px;color:var(--muted)}
+#dh-res .dh-rr,#dh-khr .dh-rr{text-align:right;white-space:nowrap}
+#dh-res small.c-warn,#dh-khr small.c-warn,.dh-old .c-warn,#dh-codn{color:var(--warn)}
+#dh-res .note,#dh-khr .note{padding:6px 9px}
 .dh-fw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
 .dh-ft{width:100%;min-width:740px;table-layout:fixed;font-size:13px;border-collapse:collapse}
 .dh-ft th,.dh-ft td{padding:7px 4px;vertical-align:middle;border-bottom:1px solid var(--line)}
@@ -710,7 +779,7 @@ select.vh-knr{width:auto;max-width:100%;margin-top:5px;padding:4px 6px;font-size
 .dh-old small{display:block;font-size:12px;color:var(--fg-2)}
 .dh-old .btn{white-space:nowrap}
 .vh-nt{display:block;font-size:12px;color:var(--warn)}
-@media (max-width:720px){.dh-ptp{grid-template-columns:minmax(0,1fr);gap:4px}.dh-pk>span{flex-wrap:wrap}.dh-pk>span label{width:100%}#dh-pkn small{display:block;margin:0}.dh-iv{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-iv>i{display:none}.dh-g,.dh-add,.dh-bot{grid-template-columns:minmax(0,1fr)}.dh-fc.dh-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-go{flex-direction:column;align-items:stretch}.dh-ftab .dh-ck{margin-left:0}}
+@media (max-width:720px){.dh-ptp{grid-template-columns:minmax(0,1fr);gap:4px}.dh-pk>span{flex-wrap:wrap}.dh-pk>span label{width:100%}#dh-pkn small{display:block;margin:0}.dh-iv{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-iv>i{display:none}.dh-g,.dh-b2,.dh-add,.dh-bot{grid-template-columns:minmax(0,1fr)}.dh-fc.dh-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-go{flex-direction:column;align-items:stretch}.dh-ftab .dh-ck{margin-left:0}}
 @media (min-width:1081px){.work.vh{grid-template-columns:280px minmax(0,1fr) 320px}#main.card .work.vh{height:calc(100vh - 134px)}}
 @media (min-width:861px){.vh-tbl{max-height:calc(100vh - 250px)}}
 .vh-tbl{overflow:auto}
@@ -974,7 +1043,7 @@ const ST={tt:{fbTab:'chat',fbF:'all',fbTag:'',fbQ:'',fbRight:'don',curPost:'tv1'
       {n:'be.cam',time:'21:07',t:'xinh quá trời'},
       {n:'minhthu.ng',time:'21:08',t:'0909 778 112'},
       {n:'hoangphuc.2k',time:'21:09',t:'thêm 1 đôi 42 xám'}]},
-    {id:'tv2',type:'live',live:false,title:'Live 03/11 · đã kết thúc',set:{hide:true,reply:true,inbox:false,syntax:'[mã] [size] [màu]',pid:'p4'},done:{'quanghuy.x':'order','linhchi.99':'order'},oid:{'quanghuy.x':'DH0987','linhchi.99':'DH0988'},cmts:[
+    {id:'tv2',type:'live',live:false,title:'Live 03/11 · đã kết thúc',set:{hide:true,reply:true,inbox:false,syntax:'[mã] [size] [màu]',pid:'p4'},done:{'quanghuy.x':'order','linhchi.99':'order'},oid:{'quanghuy.x':'DH0937','linhchi.99':'DH0938'},cmts:[
       {n:'quanghuy.x',time:'20:15',t:'H002 40 đen'},
       {n:'linhchi.99',time:'20:21',t:'chốt H002 39 xám'},
       {n:'thuytien.ng',time:'20:30',t:'giá sao shop'}]},
@@ -996,7 +1065,7 @@ const ZNS_T=[
   {n:'Đã gửi hàng',use:'Khi đẩy vận chuyển',st:'ok',on:true,t:'Đơn {ma_don} đã giao cho {don_vi_vc}, mã vận đơn {ma_van_don}.'},
   {n:'Giao thành công',use:'Khi giao xong',st:'wait',on:false,t:'Cảm ơn {ten_khach} đã nhận hàng. Quan tâm OA để được đổi size miễn phí.'},
   {n:'Nhắc chuyển khoản',use:'Đơn chờ thanh toán',st:'no',on:false,t:'Đơn {ma_don} đang chờ thanh toán {so_tien}.',why:'Zalo yêu cầu sửa nội dung'}];
-const ZNS_SAMPLE=[{t:'09:12',ph:'0905111222',tp:'Đã gửi hàng',ref:'DH0986 · GHN83920011',ok:true,m:'Đã gửi'},{t:'08:30',ph:'0868123456',tp:'Xác nhận đơn hàng',ref:'DH0985',ok:false,m:'Thất bại: SĐT chưa dùng Zalo'},{t:'08:02',ph:'0932456789',tp:'Xác nhận đơn hàng',ref:'DH0988',ok:true,m:'Đã gửi'}];
+const ZNS_SAMPLE=[{t:'09:12',ph:'0905111222',tp:'Đã gửi hàng',ref:'DH0936 · GHN83920011',ok:true,m:'Đã gửi'},{t:'08:30',ph:'0868123456',tp:'Xác nhận đơn hàng',ref:'DH0935',ok:false,m:'Thất bại: SĐT chưa dùng Zalo'},{t:'08:02',ph:'0932456789',tp:'Xác nhận đơn hàng',ref:'DH0938',ok:true,m:'Đã gửi'}];
 const maskPh=p=>{const d=String(p).replace(/\D/g,'');return d.length<7?d:d.slice(0,4)+'***'+d.slice(-3)};
 function znsLog(){
   const out=[];
@@ -1395,12 +1464,12 @@ function createCore(ctx,push){
   const d=draftOf(ctx);if(!d)return {err:'Không tìm thấy đơn.'};
   const iss=readyIssues(d,ctx);if(iss.length)return {err:'Còn thiếu: '+iss.join(', ')+'.'};
   let q=null;if(push){q=d.car&&quotes(d).find(x=>x.cid===d.car.c&&x.sid===d.car.s&&x.via===d.car.v);if(!q)return {err:'Chọn một đơn vị vận chuyển trước.'};}
-  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null,ch=it0?it0.ch:ctx.kind==='man'?ctx.ch:'tt',id='DH'+(ordSeq++);
+  const it0=ctx.kind==='item'?items.find(x=>x.id===ctx.id):null,ch=it0?it0.ch:ctx.kind==='man'?ctx.ch:'tt',id=ctx.eid||'DH'+(ordSeq++);
   const o={id,ch,name:String(d.name).trim(),phone:d.phone,addr:addrText(d.adr),adr:Object.assign({},d.adr),lines:d.lines.map(l=>Object.assign({},l,{qty:+l.qty,price:netOf(l),disc:0})),pid:d.lines[0].pid,qty:qtyAll(d),cod:codOf(d),ship:+d.ship||0,disc:+d.disc||0,pre:preOf(d),coupon:d.coupon||'',pk:pkOf(d),w:chgW(d),note:d.note,carrier:'',code:null,at:now(),ts:Date.now(),by:ME,tot:Math.max(0,subOf(d)+(+d.ship||0)-(+d.disc||0))};
-  if(ctx.kind==='man'){if(shipA(d))Object.assign(o,{shipA:true,left0:subOf(d)-(+d.disc||0)-preOf(d),tot0:o.tot});o.wh=whOf(d.wh).id;o.x={decl:declOf(d),kt:pkText(o.pk),tt:dhTtT(d)};DH_XK.forEach(k=>{o.x[k]=d[k];});}
+  if(ctx.kind==='man'){if(shipA(d))Object.assign(o,{shipA:true,left0:subOf(d)-(+d.disc||0)-preOf(d),tot0:o.tot});o.wh=whOf(d.wh).id;o.x={decl:declOf(d),kt:pkText(o.pk),tt:dhTtT(d),src:Object.assign({},d,{adr:Object.assign({},d.adr),lines:d.lines.map(l=>Object.assign({},l)),car:null,ed:undefined})};DH_XK.forEach(k=>{o.x[k]=d[k];});}
   if(d.car)setCarrier(o,d.car.c,d.car.s,d.car.v);
   if(push)pushOrder(o);
-  orders.push(o);
+  if(ctx.eid){const i=orders.findIndex(x=>x.id===ctx.eid),old=orders[i];Object.assign(o,{ts:old.ts,at:old.at,by:old.by});if(!d.car&&old.cid)['cid','sid','via','carrier','svcName','fee','shipT'].forEach(k=>{o[k]=old[k];});if(o.shipA&&o.shipT!=null)setShip(o,o.shipT);orders[i]=o;}else orders.push(o);
   if(it0){it0.status='chot';it0.order=id;if(it0.liveRef){const r=it0.liveRef.p;r.done=r.done||{};r.oid=r.oid||{};r.done[it0.liveRef.h]='order';r.oid[it0.liveRef.h]=id;}}
   else if(ctx.kind==='man'){ctx.oid=id;if(ctx.nid)dhDrafts=dhDrafts.filter(x=>x.id!==ctx.nid);}
   else{const P=ctx.post;P.done=P.done||{};P.oid=P.oid||{};P.done[ctx.hd]='order';P.oid[ctx.hd]=id;const ci=P.conv&&P.conv[ctx.hd]&&items.find(x=>x.id===P.conv[ctx.hd]);if(ci&&ci.status!=='chot'){ci.status='chot';ci.order=id;}}
@@ -1436,14 +1505,14 @@ function csDraw(){
   const ship=o.x&&o.x.ptp?`<span>Người nhận trả cước${x?' <b>'+money(x.total)+'</b>':''}, ngoài COD</span>`:o.shipA?`<label>Ship thu khách<input id="cs-ship" type="number" min="0" step="1000" value="${x?csShip(x):''}"${x?'':' disabled placeholder="Chọn hãng"'}></label>`:`<span>Ship thu khách <b>${money(o.ship||0)}</b></span>`;
   m.innerHTML=`<div class="lbl-wrap cs" role="dialog" aria-modal="true" aria-label="Chọn đơn vị vận chuyển"><div class="cs-h"><div><b>Chọn đơn vị vận chuyển</b><small>${cs.id?esc(cs.id)+' · ':''}${esc(o.name)} · từ ${esc(whOf(o.wh).name)} đến ${esc((o.adr&&o.adr.p)||'')} (${ZN[q[0].z].toLowerCase()}) · tính cước ${fmtW(o.w||0)}</small></div><button class="iconx" data-lbl="close" type="button" aria-label="Đóng">✕</button></div>
 <div class="cs-l" role="radiogroup" aria-label="Hãng và cước"><div class="cs-r cs-th"><span><button class="of-link" data-act="cs-sort" type="button">Xếp theo: ${cs.sort==='gia'?'rẻ nhất':'nhanh nhất'} ⇅</button></span><span class="cs-as">Qua <img src="${LG_AS}" alt="Allship" width="90" height="17"></span><span>Trực tiếp</span></div>${R.map(r=>`<div class="cs-r"><div class="cs-n">${carL(r.cn)}<span><b>${esc(r.cn)}</b> ${esc(r.sn)}<small>${esc(r.eta)}</small></span></div>${cell(r.as)}${cell(r.tt)}</div>`).join('')}</div>
-<div class="cs-f"><div class="cs-s"><span>${x?`<b>${esc(x.cn)}</b> ${esc(x.sn)} · ${VIA[x.via]} · cước <b>${money(x.total)}</b>`:'Bấm vào một mức giá để chọn'}</span>${ship}<span>COD <b id="cs-cod">${money(csCod(x))}</b></span></div><div class="cs-b"><button class="btn" data-act="cs-later" type="button"${cs.ctx||x?'':' disabled'}>${cs.ctx?'Lưu đơn, chọn hãng sau':'Lưu hãng, đẩy sau'}</button><button class="btn primary" data-act="cs-ok" type="button"${x?'':' disabled'}>${cs.ctx?'Tạo đơn':'Tạo vận đơn'}</button></div></div></div>`;
+<div class="cs-f"><div class="cs-s"><span>${x?`<b>${esc(x.cn)}</b> ${esc(x.sn)} · ${VIA[x.via]} · cước <b>${money(x.total)}</b>`:'Bấm vào một mức giá để chọn'}</span>${ship}<span>COD <b id="cs-cod">${money(csCod(x))}</b></span></div><div class="cs-b"><button class="btn" data-act="cs-later" type="button"${cs.ctx||x?'':' disabled'}>${cs.ctx?(cs.ctx.eid?'Lưu đơn, chưa tạo vận đơn':'Lưu đơn, chọn hãng sau'):'Lưu hãng, đẩy sau'}</button><button class="btn primary" data-act="cs-ok" type="button"${x?'':' disabled'}>${cs.ctx?(cs.ctx.eid?'Lưu và tạo vận đơn':'Tạo đơn'):'Tạo vận đơn'}</button></div></div></div>`;
   m.querySelector('.cs-l').scrollTop=top;
 }
 function csDone(push){
   const x=csSel(),c=cs;if(push&&!x)return;let o=c.o;
   if(c.ctx){const r=createCore(c.ctx,false);if(r.err)return toast(r.err);o=r.o;}
   if(o.shipA){o.shipT=c.ship;if(c.ship!=null)setShip(o,c.ship);}
-  if(x&&(push||!c.ctx))setCarrier(o,x.cid,x.sid,x.via);
+  if(x&&(push||!c.ctx||c.ctx.eid))setCarrier(o,x.cid,x.sid,x.via);
   if(push)pushOrder(o);
   document.getElementById('lbl-modal').hidden=true;cs=null;
   toast(push?`Đã tạo ${c.ctx?'đơn':'vận đơn cho'} ${o.id}, đẩy sang ${o.carrier}${viaT(o)}. Mã vận đơn ${o.code}.`:c.ctx?`Đã lưu đơn ${o.id}, đơn nằm trong "Chờ đẩy vận chuyển".`:`Đã lưu hãng cho ${o.id}: ${o.carrier}${viaT(o)}.`);
@@ -1553,7 +1622,7 @@ function renderNav(){
   if(Object.keys(bumped).length){tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump');}
   bumped={};
   $('#crumb').innerHTML=crumbHtml();
-  $('#main').className=(view==='dash'||view==='pg')?'plain':'card';
+  $('#main').className=(view==='dash'||view==='pg'&&pgId!=='customers')?'plain':'card';
   $('#app').classList.toggle('side-open',sideOpen);
 }
 function goNav(v){
@@ -1594,13 +1663,14 @@ function renderDash(){
   $('#main').innerHTML=h;renderNav();
 }
 function renderPg(){
+  if(pgId==='customers')return renderKh();
   const m=MENUS.find(m=>(m.sub||[]).some(s=>s[0]==='pg:'+pgId)||m.single==='pg:'+pgId)||{n:'',sub:[]};
   const s=(m.sub||[]).find(s=>s[0]==='pg:'+pgId)||['pg:'+pgId,m.n];
   if(!DESC[pgId]){$('#main').innerHTML=`<div class="page"><div class="page-h"><div><h1>${esc(s[1])}</h1></div></div><section class="panel"><div class="empty">Menu này đang để trống.</div></section></div>`;return renderNav();}
   let h=`<div class="page"><div class="page-h"><div><h1>${esc(s[1])}</h1><p class="note">Thuộc menu ${esc(m.n)}.</p></div><span class="pill doing">Chưa thiết kế chi tiết</span></div>`;
   h+=`<section class="panel"><h2>Phần này sẽ làm gì</h2><p>${esc(DESC[pgId]||'Sẽ mô tả ở bước sau.')}</p><p class="note">Đây là chỗ giữ trong khung hệ thống. Nội dung chi tiết sẽ thiết kế khi bạn gửi yêu cầu cho menu này.</p></section>`;
   if(m.sub&&m.sub.length){
-    h+=`<section class="panel"><h2>Các mục trong menu ${esc(m.n)}</h2><div class="subgrid">${m.sub.map(([k,n])=>{const ready=k.startsWith('ch:')||k==='ship';const id=k.slice(3);
+    h+=`<section class="panel"><h2>Các mục trong menu ${esc(m.n)}</h2><div class="subgrid">${m.sub.map(([k,n])=>{const ready=k.startsWith('ch:')||k==='ship'||k==='san'||k==='pg:customers';const id=k.slice(3);
       return `<button class="subcard${k===s[0]?' cur':''}" data-act="nav" data-v="${k}" type="button"><b>${n}</b><span>${esc(ready?'Đã có thiết kế và mô phỏng':(DESC[id]||''))}</span><span class="pill${ready?' ok':''}">${ready?'Đã thiết kế':'Chờ thiết kế'}</span></button>`;}).join('')}</div></section>`;
   }
   $('#main').innerHTML=h+'</div>';renderNav();
@@ -1724,9 +1794,9 @@ document.addEventListener('change',e=>{const el=e.target;if(el.id==='mk-san'){mk
 let plan='cao';
 const VH_MENU={
   thuong:[['vh-don','Đơn hàng']],
-  cao:[['vh-don','Đơn hàng'],['vh-xuat','Xử lí hàng xuất'],['vh-giao','Xử lí đơn hàng giao'],['vh-hoan','Xử lí hàng hoàn'],['vh-video','Quản lí video đóng gói']]
+  cao:[['vh-don','Đơn hàng'],['vh-xuat','Xử lí hàng xuất'],['vh-giao','Xử lí đơn hàng giao'],['vh-hoan','Xử lí hàng hoàn'],['vh-hd','Xử lí HĐĐT'],['vh-video','Quản lí video đóng gói']]
 };
-const VH_ST={xuat:['Ở kho','doing'],dang_giao:['Đang giao',''],that_bai:['Giao thất bại','new'],giao_lai:['Chờ giao lại','doing'],da_giao:['Giao thành công','ok'],giao_1p:['Giao 1 phần','ok'],dang_hoan:['Đang hoàn về','doing'],ve_kho:['Chờ khui','new'],kn:['Đang khiếu nại','doing'],xong:['Đã xong','ok']};
+const VH_ST={xuat:['Ở kho','doing'],dang_giao:['Đang giao',''],that_bai:['Giao thất bại','new'],giao_lai:['Chờ giao lại','doing'],da_giao:['Giao thành công','ok'],giao_1p:['Giao 1 phần','ok'],dang_hoan:['Đang hoàn về','doing'],ve_kho:['Chờ khui','new'],kn:['Đang khiếu nại','doing'],xong:['Đã xong','ok'],sc_end:['Hoàn tất khiếu nại','ok']};
 const VH_WHY=['Khách không nghe máy','Sai số điện thoại','Sai địa chỉ','Khách hẹn giao lại','Khách chỉ lấy 1 phần','Khách từ chối nhận'];
 const VH_COND=[['ok','Nguyên vẹn'],['hu','Hư hỏng'],['thieu','Thiếu hàng'],['trao','Bị tráo hàng']];
 /* Tin mẫu cho khách và câu trả lời giả lập, theo lý do thất bại */
@@ -1779,6 +1849,36 @@ let vhShips=[
   vhS({code:'GHNM6P8C4YN',ref:'DH0946',ch:'lp',car:'GHN',name:'Ông Hữu Phước',phone:'0900 000 134',addr:'8 Phú Mỹ Hưng, P. Phú Mỹ, Quận 7, TP. Hồ Chí Minh',lines:[D1(43,'Đen')],cod:314000,st:'xong',fails:3,why:'Khách không nghe máy',chk:['ok'],kq:'Đã nhập lại kho 1 món',log:[[vhD(12,'16:30'),'Đã xuất cho GHN'],[vhD(7,'18:00'),'Giao thất bại lần 3, GHN chuyển hoàn'],[vhD(3,'09:40'),'Đã quay video khui hàng'],[vhD(3,'09:42'),'Hàng nguyên vẹn, đã nhập lại kho 1 món']]}),
   vhS({code:'GHNR4K7D2XE',ref:'DH0944',ch:'fb',car:'GHN',name:'Tạ Quang Vinh',phone:'0900 000 135',addr:'27 Lê Lợi, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh',lines:[D1(40,'Đen',3),SP('p9',1)],cod:1067000,st:'kn',fails:2,why:'Khách từ chối nhận',chk:['hu','ok'],claim:{to:'GHN',amt:289000,err:'Dép H002 · size 40 · Đen: hư hỏng',note:'1 đôi bị ướt, 2 đôi còn bán được',ts:vhD(1,'15:20')},log:[[vhD(9,'16:30'),'Đã xuất cho GHN'],[vhD(5,'11:10'),'Giao thất bại lần 2: khách từ chối nhận'],[vhD(1,'15:05'),'Đã quay video khui hàng'],[vhD(1,'15:20'),'Lên khiếu nại gửi GHN, yêu cầu đền 289.000đ','req',K0]]})
 ];
+/* Đơn mẫu đi qua Allship (via as) và trực tiếp (via tt), có cả đơn B2B của khách trong DH_KH */
+{const A='45 Nguyễn Trãi, P. Bến Thành, Quận 1, TP. Hồ Chí Minh',H='5 Xuân Thủy, P. Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội',N='31 Nguyễn An Ninh, P. Bến Thành, Quận 1, TP. Hồ Chí Minh',Đ='9 Trần Phú, P. Thạch Thang, Quận Hải Châu, TP. Đà Nẵng',P='73 Pasteur, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh',B='12 Hàng Bạc, P. Hàng Bạc, Quận Hoàn Kiếm, TP. Hà Nội',K='18 Giang Văn Minh, P. Kim Mã, Quận Ba Đình, TP. Hà Nội',T='64 Hùng Vương, P. Phú Nhuận, TP. Huế, Tỉnh Thừa Thiên Huế';
+ const b2=(kh,kt,decl)=>({ch:'tc',by:'Thu Trang (Sales)',x:{b2b:true,kh,kt,decl,tt:'Thanh toán khi nhận hàng (COD)'}}),day=(m,car,via)=>[vhM(m),`Đơn được đẩy sang ${car}${viaT({via})}, vận đơn xuất hiện`];
+ const add=(ref,code,car,via,ch,name,ph,addr,lines,cod,w,st,log,o)=>vhShips.push(vhS(Object.assign({ref,code,car,via,ch,name,phone:'0900 000 '+ph,addr,lines,cod,w,st,log},o)));
+ const S='SPX Express',J='J&T Express',V='Viettel Post',f1=['Trần Văn Tài','0900 000 304'],f2=['Vũ Đình Nam','0900 000 301'];
+ add('DH1000','SPXVN03518820417',S,'as','tc','Trần Minh Tâm','201',A,[D1(40,'Đen',5),D1(41,'Đen',5)],2945000,4500,'xuat',[day(5,S,'as')],Object.assign({note:'Giao giờ hành chính'},b2('KH001','4,5 kg · 50 × 40 × 35 cm',2890000)));
+ add('DH0999','S2093382096','GHTK','as','fb','Hồ Thị Ánh','161',K,[D1(41,'Nâu')],314000,450,'xuat',[day(10,'GHTK','as')]);
+ add('DH0988','SPXVN03518817733',S,'tt','web','Đoàn Nhật Huy','162',P,[SP('p6',1,'L','Đen')],184000,220,'xuat',[day(190,S,'tt'),[vhM(120),'Đã in bill']],{printed:vhM(120)});
+ add('DH0987','JT5520916158',J,'as','lp','Phí Thị Nga','163',Đ,[SP('p2')],475000,1500,'xuat',[day(200,J,'as'),[vhM(150),'Đã in bill'],[vhM(110),'Đã quay video đóng gói và dán bill']],{printed:vhM(150)});
+ add('DH0985','SPXVN03518790254',S,'as','tt','Vi Thảo Nguyên','164',B,[D1(39,'Đen')],314000,450,'dang_giao',[[vhD(1,'16:35'),'Đã xuất cho '+S],[vhD(0,'00:45'),'Hàng đang trung chuyển']],{sh:f2});
+ add('DH0982','S2093361504','GHTK','as','zl','Âu Minh Đức','165',H,[SP('p9',2)],375000,840,'dang_giao',[[vhD(1,'16:25'),'Đã xuất cho GHTK'],[vhD(0,'00:50'),'Hàng tới bưu cục giao']],{sh:f2});
+ add('DH0969','VTP4471868215',V,'as','tc','Lê Quốc An','202',H,[SP('p1',3)],3990000,15600,'dang_giao',[[vhD(2,'16:50'),'Đã xuất cho '+V],[vhD(0,'00:20'),'Hàng tới bưu cục giao']],Object.assign({note:'Gọi bảo vệ trước khi vào kho'},b2('KH002','15,6 kg · 60 × 50 × 45 cm',3870000)));
+ add('DH0980','SPXVN03518764981',S,'as','fb','Ninh Thị Thoa','166',N,[SP('p7',1,'','Đen')],270000,400,'that_bai',[[vhD(2,'16:40'),'Đã xuất cho '+S],[vhD(1,'17:45'),'Giao thất bại lần 1: khách không nghe máy']],{fails:1,why:'Khách không nghe máy',sh:f1});
+ add('DH0978','GHNV7C3M9QK','GHN','as','web','Cù Văn Toàn','167',P,[D2('size 41 + 43')],524000,900,'that_bai',[[vhD(4,'16:30'),'Đã xuất cho GHN'],[vhD(2,'10:30'),'Giao thất bại lần 1: khách không nghe máy'],[vhD(2,'11:00'),'Khách chịu nhận, yêu cầu giao tiếp. Lí do: Shipper fake fail, không gọi khách','req','Ngọc Mai (CSKH)'],[vhD(1,'16:15'),'Giao thất bại lần 2: khách hẹn giao lại'],[vhD(1,'17:00'),'Khiếu nại GHN: khách chịu nhận nhưng giao thất bại','req','Ngọc Mai (CSKH)']],{fails:2,why:'Khách hẹn giao lại',sh:f1,kqx:'giao',lyd:'Shipper fake fail, không gọi khách',gtn:1,kn:'cho',clm:vhD(1,'17:00'),xl:'Ngọc Mai (CSKH)'});
+ add('DH0973','SPXVN03518702366',S,'as','tc','Võ Thị Hồng','203',N,[SP('p8',10)],1920000,1200,'da_giao',[[vhD(4,'16:20'),'Đã xuất cho '+S],[vhD(2,'09:40'),'Giao thành công, đã thu 1.920.000đ']],Object.assign({sh:f1},b2('KH003','1,2 kg · 30 × 20 × 15 cm',1890000)));
+ add('DH0971','S2093345533','GHTK','as','fb','Thân Thị Yến','168',B,[SP('p3')],415000,1800,'da_giao',[[vhD(5,'16:20'),'Đã xuất cho GHTK'],[vhD(3,'14:10'),'Giao thành công, đã thu 415.000đ']],{sh:f2});
+ add('DH0966','JT5520851447',J,'tt','lp','Cam Hoàng Sơn','169',T,[D1(42,'Nâu')],314000,450,'da_giao',[[vhD(6,'16:40'),'Đã xuất cho '+J],[vhD(3,'10:05'),'Giao thành công, đã thu 314.000đ']]);
+ add('DH0963','SPXVN03518655018',S,'as','web','Nông Thị Huệ','170',K,[SP('p6',2,'S','Xám')],343000,440,'dang_hoan',[[vhD(7,'16:30'),'Đã xuất cho '+S],[vhD(3,'15:20'),'Giao thất bại lần 2: khách từ chối nhận'],[vhD(2,'09:10'),'Đồng ý chuyển hoàn','req','Ngọc Mai (CSKH)']],{fails:2,why:'Khách từ chối nhận',kqx:'hoan'});
+ add('DH0961','VTP4471839902',V,'as','zl','Lại Văn Cường','171',Đ,[SP('p9',1)],200000,420,'ve_kho',[[vhD(9,'16:30'),'Đã xuất cho '+V],[vhD(4,'11:30'),'Giao thất bại lần 2: khách từ chối nhận'],[vhD(4,'13:00'),'Đồng ý chuyển hoàn','req','Đức Anh (CSKH)'],[vhD(0,'00:25'),'Hàng hoàn đã về kho']],{fails:2,why:'Khách từ chối nhận',kqx:'hoan',xl:'Đức Anh (CSKH)'});
+ const sc=(r,o)=>{vhShips.find(s=>s.ref===r).sc=o;};
+ add('DH0962','S2093322781','GHTK','as','lp','Khổng Văn Lâm','172',T,[D1(40,'Xám')],314000,450,'dang_giao',[[vhD(6,'16:30'),'Đã xuất cho GHTK'],[vhD(5,'08:15'),'Hàng đang trung chuyển']]);
+ add('DH0959','SPXVN03518640872',S,'as','web','Triệu Mỹ Linh','173',Đ,[SP('p7',1,'','Kem')],270000,400,'dang_giao',[[vhD(7,'16:30'),'Đã xuất cho '+S],[vhD(4,'09:30'),'Hàng đang trung chuyển'],[vhD(1,'10:10'),'Lên khiếu nại Allship: Thất lạc hàng. Kho trung chuyển không tìm thấy kiện','req','Ngọc Mai (CSKH)']]);
+ sc('DH0959',{loai:'mat',ts:vhD(1,'10:10'),by:'Ngọc Mai (CSKH)',note:'Kho trung chuyển không tìm thấy kiện'});
+ vhShips.find(s=>s.ref==='DH0971').log.push([vhD(1,'15:30'),'Lên khiếu nại Allship: Khách báo chưa nhận được hàng','req','Đức Anh (CSKH)']);sc('DH0971',{loai:'nhan',ts:vhD(1,'15:30'),by:'Đức Anh (CSKH)',note:''});
+ vhShips.find(s=>s.ref==='DH0966').log.push([vhD(2,'09:00'),'Lên khiếu nại J&T Express: Hãng thu sai COD','req','Đức Anh (CSKH)'],[vhD(1,'11:00'),'Hoàn tất khiếu nại: Hãng trả lại tiền 25.000đ','req','Ngọc Mai (CSKH)']);sc('DH0966',{loai:'cod',ts:vhD(2,'09:00'),by:'Đức Anh (CSKH)',note:'Thu thiếu 25.000đ',kq:'den',amt:25000,xn:'Ngọc Mai (CSKH)',kn:'',kts:vhD(1,'11:00')});
+ add('DH0954','VTP4471828844',V,'as','fb','Sầm Thị Kiều','174',H,[SP('p2')],475000,1500,'sc_end',[[vhD(10,'16:30'),'Đã xuất cho '+V],[vhD(7,'14:00'),'Lên khiếu nại Allship: Hàng hư hỏng trên đường','req','Ngọc Mai (CSKH)'],[vhD(3,'16:00'),'Hoàn tất khiếu nại: Hãng đền tiền 450.000đ','req','Đức Anh (CSKH)']]);
+ sc('DH0954',{loai:'hu',ts:vhD(7,'14:00'),by:'Ngọc Mai (CSKH)',note:'',kq:'den',amt:450000,xn:'Đức Anh (CSKH)',kn:'',kts:vhD(3,'16:00')});
+ add('DH0960','S2093322790','GHTK','as','fb','Hà Thu Thảo','175',H,[SP('p2')],0,800,'da_giao',[[vhD(4,'16:30'),'Đã xuất cho GHTK'],[vhD(2,'10:00'),'Giao thành công']],{tot:0,ship:0,note:'Gửi bù hàng lỗi cho đơn trước, không thu tiền'});
+ const tt=['DH0994','DH0992','DH0984','DH0977','DH0976','DH0958','DH0944'];for(const s of vhShips)if(!s.via)s.via=tt.includes(s.ref)?'tt':'as';
+}
 {const g=r=>vhShips.find(s=>s.ref===r),K='Quốc Huy (Kho)';
  for(const r of ['DH0976','DH0977','DH0958'])Object.assign(g(r),{kqx:'giao',lyd:r==='DH0977'?'Khách hẹn giao lại':'Shipper fake fail, không gọi khách'});g('DH0955').kqx='hoan';
  for(const r of ['DH0968','DH0965']){const s=g(r),t=s.log[s.log.length-1][0];if(r==='DH0965')s.log[0][0]-=864e5;Object.assign(s,{kqx:'giao',lyd:'Shipper fake fail, không gọi khách',fails:1,why:'Khách không nghe máy'});s.log.splice(-1,0,[t-72e6,'Giao thất bại lần 1: khách không nghe máy'],...(r==='DH0968'?[[t-714e5,'Khiếu nại GHTK: shipper không gọi khách','req']]:[]),[t-708e5,'Khách chịu nhận, yêu cầu giao tiếp. Lí do: Shipper fake fail, không gọi khách','req']);}
@@ -1788,12 +1888,12 @@ let vhShips=[
  for(const r of ['DH0976','DH0968'])g(r).xl='Đức Anh (CSKH)';for(const r of ['DH0977','DH0958','DH0965','DH0946','DH0955','DH0953'])g(r).xl='Ngọc Mai (CSKH)';
  for(const s of vhShips)for(const x of s.log){if(/CSKH/.test(x[3]||''))x[3]=s.xl=s.xl||'Ngọc Mai (CSKH)';else if(s.xl&&x[2]==='req'&&!x[3])x[3]=s.xl;}
  vhAddVid(g('DH0946'),'dong',vhD(12,'15:10'),41,K);vhAddVid(g('DH0949'),'dong',vhD(11,'14:52'),38,K);vhAddVid(g('DH0953'),'dong',vhD(10,'15:30'),55,K);vhAddVid(g('DH0955'),'dong',vhD(9,'15:05'),47,K);
- vhAddVid(g('DH0946'),'khui',vhD(3,'09:40'),62,K);vhAddVid(g('DH0949'),'khui',vhD(2,'10:05'),74,K);vhAddVid(g('DH0944'),'khui',vhD(1,'15:05'),83,K);vhAddVid(g('DH0993'),'dong',vhM(70),44,K);vhAddVid(g('DH0992'),'dong',vhM(64),52,K);}
+ vhAddVid(g('DH0946'),'khui',vhD(3,'09:40'),62,K);vhAddVid(g('DH0949'),'khui',vhD(2,'10:05'),74,K);vhAddVid(g('DH0944'),'khui',vhD(1,'15:05'),83,K);vhAddVid(g('DH0993'),'dong',vhM(70),44,K);vhAddVid(g('DH0992'),'dong',vhM(64),52,K);vhAddVid(g('DH0987'),'dong',vhM(110),49,K);}
 for(const s of vhShips)if(!s.printed&&s.st!=='xuat')s.printed=s.log[0][0];
 vhShips.forEach((s,i)=>{if(s.st!=='xuat'&&!s.vid)vhAddVid(s,'dong',s.log[0][0]-(50+i)*6e4,36+i*7%29,'Quốc Huy (Kho)');});
 
-const VH_DEF={'vh-don':'all','vh-xuat':'all','vh-giao':'all','vh-hoan':'khui','vh-video':'all'};
-const vhs={v:'',f:Object.assign({},VH_DEF),q:'',car:'',why:'',sel:{},pick:new Set(),src:'',sku:'',st:'',time:0,page:1,size:20,to:'khach',txt:'',kx:''};
+const VH_DEF={'vh-don':'all','vh-xuat':'all','vh-giao':'all','vh-hoan':'khui','vh-hd':'moi','vh-video':'all'};
+const vhs={v:'',f:Object.assign({},VH_DEF),q:'',car:'',why:'',sel:{},pick:new Set(),src:'',sku:'',st:'',time:0,page:1,size:20,to:'khach',txt:'',kx:'',scx:'',scf:null};
 let vhRec=null,vhTick=null;
 const vhGet=c=>vhShips.find(s=>s.code===c);
 const vhSan=s=>!!MK[s.ch];
@@ -1834,6 +1934,7 @@ function vhNeed(k){
   if((k==='vh-don'&&plan==='thuong')||k==='vh-xuat')return vhShips.filter(s=>s.st==='xuat').length;
   if(k==='vh-giao')return vhShips.filter(s=>vhTbIn(s,'all')).length;
   if(k==='vh-hoan')return vhShips.filter(s=>s.st==='ve_kho').length;
+  if(k==='vh-hd'){hdSync();return vhShips.filter(s=>s.hd&&s.hd.st==='loi').length;}
   return 0;
 }
 function vhPill(s){
@@ -1859,15 +1960,15 @@ function vhDraw(h){
 }
 function renderVh(){
   vhSync();
-  if(vhs.v!==view){vhs.v=view;vhs.q='';vhs.car='';vhs.why='';vhs.txt='';vhs.to='khach';vhs.src='';vhs.sku='';vhs.st='';vhs.time=0;vhs.page=1;dhMan=null;vhs.pick.clear();vhs.f[view]=VH_DEF[view];if(!vhRec||vhRec.code!==vhs.sel[view])vhs.sel[view]=null;}
-  ({'vh-don':vhDon,'vh-xuat':vhXuat,'vh-giao':vhGiao,'vh-hoan':vhHoan,'vh-video':vhVideo})[view]();
+  if(vhs.v!==view){vhs.v=view;vhs.q='';vhs.car='';vhs.why='';vhs.txt='';vhs.to='khach';vhs.src='';vhs.sku='';vhs.st='';vhs.time=0;vhs.page=1;dhMan=null;vhs.pick.clear();vhs.f[view]=VH_DEF[view];Object.assign(hds,{q:'',sel:null,f:null,mode:''});hds.pick.clear();if(!vhRec||vhRec.code!==vhs.sel[view])vhs.sel[view]=null;}
+  ({'vh-don':vhDon,'vh-xuat':vhXuat,'vh-giao':vhGiao,'vh-hoan':vhHoan,'vh-hd':vhHd,'vh-video':vhVideo})[view]();
 }
 function vhPickSel(list){let s=vhGet(vhs.sel[view]);if(!s){s=list[0]||null;vhs.sel[view]=s?s.code:null;}return s;}
 
 /* ===== Đơn hàng: danh sách mọi đơn đã chốt (cả hai gói) ===== */
-const DH_TAB=[['all','Tất cả'],['nhap','Đơn nháp'],['xn','Đã xác nhận'],['in0','Chưa in'],['giao','Đang giao'],['tb','Giao thất bại'],['ok','Thành công'],['huy','Hủy'],['hoan','Hoàn']];
-const DH_ST={nhap:['Đơn nháp',''],xn:['Đã xác nhận','doing'],giao:['Đang giao',''],tb:['Giao thất bại','new'],ok:['Thành công','ok'],huy:['Hủy',''],hoan:['Hoàn','new']};
-const DH_OF={xuat:'xn',dang_giao:'giao',giao_lai:'giao',that_bai:'tb',da_giao:'ok',giao_1p:'ok',dang_hoan:'hoan',ve_kho:'hoan',kn:'hoan',xong:'hoan'};
+const DH_TAB=[['all','Tất cả'],['nhap','Đơn nháp'],['xn','Đã xác nhận'],['in0','Chưa in'],['giao','Đang giao'],['tb','Giao thất bại'],['ok','Thành công'],['hoan','Hoàn thành công'],['sc','Sự cố'],['huy','Hủy']];
+const DH_ST={nhap:['Đơn nháp',''],xn:['Đã xác nhận','doing'],giao:['Đang giao',''],tb:['Giao thất bại','new'],ok:['Thành công','ok'],huy:['Hủy',''],dh:['Đang hoàn','doing'],hoan:['Hoàn thành công','ok'],scx:['Hoàn tất khiếu nại','ok']};
+const DH_OF={xuat:'xn',dang_giao:'giao',giao_lai:'giao',that_bai:'tb',da_giao:'ok',giao_1p:'ok',dang_hoan:'dh',ve_kho:'hoan',kn:'hoan',xong:'hoan',sc_end:'scx'};
 const DH_NV={fb:'Thu Trang (Sales)',zl:'Thu Trang (Sales)',tt:'Minh Anh (Sales)',lp:'Hoàng Nam (Sales)',web:'Lan Chi (Sales)'};
 let dhDrafts=[{id:'NHAP-01',ch:'tc',ts:vhM(25),by:'Minh Anh (Sales)',d:newDraft({name:'Phùng Khánh An',phone:'0900 000 140',ship:'',lines:[mkLine('p4',1,'40','Đen')]})}],dhSeq=2;
 let dhMan=null; /* khung tạo đơn đang mở: {kind:'man',ch,d,nid,oid} */
@@ -1901,13 +2002,13 @@ function dhFil(noSku){ /* mọi bộ lọc trừ thẻ trạng thái */
   return dhRows().filter(r=>(!vhs.src||r.ch===vhs.src)&&(noSku||!vhs.sku||r.lines.some(l=>dhSku(l)===vhs.sku))&&r.ts>=from&&(!q||r.id.toLowerCase().includes(q)||r.name.toLowerCase().includes(q)||r.lines.some(l=>dhSku(l).toLowerCase().includes(q))||(r.s&&r.s.code.toLowerCase().includes(q))||['ma','mtc'].some(k=>String(((r.s||r.o||{}).x||{})[k]||'').toLowerCase().includes(q))||(d.length>2&&vhNum(r.phone).includes(d))));
 }
 /* Chưa in: đơn đã xác nhận, có vận đơn, chưa in bill lần nào (nằm trong Đã xác nhận) */
-const dhIn=(r,k)=>k==='all'||(k==='in0'?r.g==='xn'&&!!r.s&&!r.s.prints:r.g===k);
+const dhIn=(r,k)=>k==='all'||(k==='in0'?r.g==='xn'&&!!r.s&&!r.s.prints:k==='sc'?!!(scI(r.s)||{}).on:k==='sc1'?!!r.s&&(scI(r.s)||{on:1}).on===false:r.g===k||k==='giao'&&r.g==='dh'); /* đang hoàn: hàng còn trên đường nên nằm ở thẻ Đang giao, về kho mới sang Hoàn thành công */
 /* Điều kiện trạng thái chi tiết, kết hợp với SKU. Chọn ở đây thì thanh trạng thái về Tất cả, bấm thanh trạng thái thì bỏ điều kiện này. */
 const dhX=(...a)=>r=>!!r.s&&a.includes(r.s.st);
 const dhCond=()=>[['nhap','Đơn nháp',r=>r.g==='nhap'],['novd','Chưa tạo vận đơn',r=>r.g==='xn'&&!r.s],['in0','Chưa in bill',r=>dhIn(r,'in0')],
   ...(plan==='cao'?[['vid0','Đã in, chờ quay video',r=>dhX('xuat')(r)&&r.s.prints>0&&!r.s.vid],['vid1','Có video, chờ xuất',r=>dhX('xuat')(r)&&r.s.prints>0&&!!r.s.vid]]:[['in1','Đã in, chờ xuất',r=>dhX('xuat')(r)&&r.s.prints>0]]),
-  ['dg','Đang giao',dhX('dang_giao')],['tb','Giao thất bại',dhX('that_bai')],['gl','Chờ giao lại',dhX('giao_lai')],['tc','Giao thành công',dhX('da_giao')],['p1','Giao 1 phần',dhX('giao_1p')],['dh','Đang hoàn về',dhX('dang_hoan')],['vk','Đã hoàn về kho',dhX('ve_kho','kn','xong')],['huy','Đã hủy',r=>r.g==='huy']];
-const dhList=F=>{const c=vhs.st&&dhCond().find(x=>x[0]===vhs.st);return (F||dhFil()).filter(r=>dhIn(r,vhs.f['vh-don'])&&(!c||c[2](r)));};
+  ['dg','Đang giao',dhX('dang_giao')],['dung','Đứng yên quá 3 ngày, chưa khiếu nại',r=>scDung(r.s)],['tb','Giao thất bại',dhX('that_bai')],['gl','Chờ giao lại',dhX('giao_lai')],['tc','Giao thành công',dhX('da_giao')],['p1','Giao 1 phần',dhX('giao_1p')],['dh','Đang hoàn về',dhX('dang_hoan')],['vk','Đã hoàn về kho',dhX('ve_kho','kn','xong')],['scx','Hoàn tất khiếu nại',dhX('sc_end')],['huy','Đã hủy',r=>r.g==='huy']];
+const dhList=F=>{const c=vhs.st&&dhCond().find(x=>x[0]===vhs.st);return (F||dhFil()).filter(r=>dhIn(r,vhs.f['vh-don']==='sc'&&vhs.scx?'sc1':vhs.f['vh-don'])&&(!c||c[2](r)));};
 const dhStOpt=F=>'<option value="">Mọi trạng thái</option>'+dhCond().map(([k,n,t])=>`<option value="${k}"${vhs.st===k?' selected':''}>${n} (${F.filter(t).length})</option>`).join('');
 const dhTabs=F=>DH_TAB.map(([k,n])=>`<button class="${vhs.f['vh-don']===k?'on':''}" data-vh="f" data-v="${k}" type="button" aria-pressed="${vhs.f['vh-don']===k}">${n} <b>${F.filter(r=>dhIn(r,k)).length}</b></button>`).join('');
 function dhPage(L){const n=Math.max(1,Math.ceil(L.length/vhs.size));vhs.page=Math.min(Math.max(1,vhs.page),n);return L.slice((vhs.page-1)*vhs.size,vhs.page*vhs.size);}
@@ -1918,14 +2019,14 @@ function dhBulk(L){
   return `<b>Đã chọn ${pk.length} đơn</b>${dhLay(pk)}<button class="btn primary" data-vh="printN" type="button"${a.length?'':' disabled'}>In bill ${a.length} đơn</button>${plan==='thuong'?`<button class="btn" data-vh="outN" type="button"${b.length?'':' disabled'}>Xuất đi ${b.length} đơn</button>`:''}<button class="btn ghost" data-vh="unpick" type="button">Bỏ chọn</button><span class="note">${[no?no+' đơn chưa có vận đơn để in':'',wait?wait+' đơn chưa in bill nên chưa xuất được':''].filter(Boolean).join('. ')}</span>`;
 }
 function dhRow(r){
-  const s=r.s,n=s?s.prints:0,sub=s&&['that_bai','giao_lai','giao_1p'].includes(s.st)?(s.st==='that_bai'?'Lần '+s.fails+': '+esc(s.why):VH_ST[s.st][0]):'';
-  return `<tr><td><input type="checkbox" class="vh-ck" data-vhc="${esc(r.id)}"${vhs.pick.has(r.id)?' checked':''} aria-label="Chọn đơn ${esc(r.id)}"></td><td><button class="linkbtn" data-vh="dhOpen" data-v="${esc(r.id)}" type="button">${esc(r.id)}</button><small>${mkFmt(r.ts)}</small><small class="dh-s2">${dhSrc(r.ch)}</small></td><td>${esc(r.name)}<small>${esc(r.phone)}</small></td><td class="dh-ad">${esc(r.addr)||'<span class="note">Chưa có địa chỉ</span>'}</td><td>${r.lines.map(l=>esc(l.n)+'&nbsp;×&nbsp;'+esc(l.q)).join('<br>')}</td><td class="num dh-r"><b>${money(r.tot)}</b></td><td class="dh-s1">${dhSrc(r.ch)}</td><td>${s?`<span class="code">${esc(s.code)}</span><small class="dh-car">${s.via==='as'?`<img src="${LG_AS}" alt="Allship" width="58" height="11"> - <b title="${esc(s.car)}">${esc((CLG[s.car]||[s.car])[0])}</b>`:(carL(s.car)||esc(s.car))+viaT(s)}</small>`:r.g==='xn'?'Chưa tạo vận đơn<br><button class="of-link" data-vh="goShip" data-v="'+esc(r.id)+'" type="button">Tạo vận đơn</button>':'<span class="note">Chưa tạo vận đơn</span>'}</td><td><span class="pill ${DH_ST[r.g][1]}">${DH_ST[r.g][0]}</span>${sub?`<small>${sub}</small>`:''}</td><td>${esc(r.by.split(' (')[0])}</td><td class="dh-act"><div><button class="btn" data-vh="print1" data-v="${s?esc(s.code):''}" type="button"${s?'':' disabled'}>In bill</button><button class="btn ghost" data-vh="dhCopy" data-v="${esc(r.id)}" type="button">Sao chép</button></div><small class="${n>1?'c-warn':''}">${n?`Đã in ${n} lần`:s?'Chưa in':''}</small></td></tr>`;
+  const s=r.s,c=scI(s),tsc=vhs.f['vh-don']==='sc',n=s?s.prints:0,sub=s&&['that_bai','giao_lai','giao_1p'].includes(s.st)?(s.st==='that_bai'?'Lần '+s.fails+': '+esc(s.why):VH_ST[s.st][0]):'';
+  return `<tr><td><input type="checkbox" class="vh-ck" data-vhc="${esc(r.id)}"${vhs.pick.has(r.id)?' checked':''} aria-label="Chọn đơn ${esc(r.id)}"></td><td><button class="linkbtn" data-vh="dhOpen" data-v="${esc(r.id)}" type="button">${esc(r.id)}</button><small>${mkFmt(r.ts)}</small><small class="dh-s2">${dhSrc(r.ch)}</small></td><td>${esc(r.name)}<small>${esc(r.phone)}</small></td><td class="dh-ad">${esc(r.addr)||'<span class="note">Chưa có địa chỉ</span>'}</td><td>${r.lines.map(l=>esc(l.n)+'&nbsp;×&nbsp;'+esc(l.q)).join('<br>')}</td><td class="num dh-r"><b>${money(r.tot)}</b></td><td class="dh-s1">${dhSrc(r.ch)}</td><td>${s?`<span class="code">${esc(s.code)}</span><small class="dh-car">${s.via==='as'?`<img src="${LG_AS}" alt="Allship" width="58" height="11"> - <b title="${esc(s.car)}">${esc((CLG[s.car]||[s.car])[0])}</b>`:(carL(s.car)||esc(s.car))+viaT(s)}</small>`:r.g==='xn'?'Chưa tạo vận đơn<br><button class="of-link" data-vh="goShip" data-v="'+esc(r.id)+'" type="button">Tạo vận đơn</button>':'<span class="note">Chưa tạo vận đơn</span>'}</td><td><span class="pill ${DH_ST[r.g][1]}">${DH_ST[r.g][0]}</span>${sub?`<small>${sub}</small>`:''}${s?scRow(s,tsc):''}</td><td>${esc(r.by.split(' (')[0])}</td><td class="dh-act"><div>${dhEk(r)?`<button class="btn ghost dh-pen" data-vh="dhEdit" data-v="${esc(r.id)}" type="button" aria-label="Sửa đơn ${esc(r.id)}" title="Sửa đơn">${DH_PEN}</button>`:''}${tsc?`<button class="btn${c.on?' primary':''}" data-vh="dhOpen" data-v="${esc(r.id)}" type="button">${c.on?'Xử lí':'Xem'}</button>`:`<button class="btn" data-vh="print1" data-v="${s?esc(s.code):''}" type="button"${s?'':' disabled'}>In bill</button>`}<button class="btn ghost" data-vh="dhCopy" data-v="${esc(r.id)}" type="button">Sao chép</button></div><small class="${n>1?'c-warn':''}">${n?`Đã in ${n} lần`:s?'Chưa in':''}</small></td></tr>`;
 }
 function dhFoot(L,P){const pages=Math.max(1,Math.ceil(L.length/vhs.size));return `<div class="dh-foot"><span>Hiển thị ${L.length?(vhs.page-1)*vhs.size+1:0}–${(vhs.page-1)*vhs.size+P.length} trong tổng số ${L.length} đơn hàng</span><span class="vh-acts"><label for="dh-size">Hiển thị</label><select id="dh-size">${[10,20,50].map(k=>`<option${vhs.size===k?' selected':''}>${k}</option>`).join('')}</select><button class="btn" data-vh="pgNo" data-v="-1" type="button" aria-label="Trang trước"${vhs.page>1?'':' disabled'}>‹</button><b>${vhs.page}/${pages}</b><button class="btn" data-vh="pgNo" data-v="1" type="button" aria-label="Trang sau"${vhs.page<pages?'':' disabled'}>›</button></span></div>`;}
 function dhTabMid(){const t=$('#dh-tabs'),o=t.querySelector('.on');if(o)t.scrollLeft=o.offsetLeft-t.offsetLeft-(t.clientWidth-o.offsetWidth)/2;}
 function dhBody(F){
   const L=dhList(F),P=dhPage(L),n=F.length,pc=k=>n?(Math.round(F.filter(r=>r.g===k).length/n*1000)/10).toLocaleString('vi-VN')+'%':'0%';
-  return `<div class="dh-kpi"><span>Tổng số lượng đơn <b>${n}</b></span><span>Tổng giá trị đơn hàng <b>${money(F.reduce((t,r)=>t+r.tot,0))}</b></span><span>Tỷ lệ giao thành công <b>${pc('ok')}</b></span><span>Tỷ lệ hủy đơn <b>${pc('huy')}</b></span></div><div class="vh-acts dh-bulk" id="vh-btns">${dhBulk(L)}</div><div class="dh-tbl" data-keep="t" tabindex="0" aria-label="Danh sách đơn hàng"><table><thead><tr><th><input type="checkbox" class="vh-ck" data-vhc="*"${P.length&&P.every(r=>vhs.pick.has(r.id))?' checked':''} aria-label="Chọn cả trang"></th><th>Mã đơn hàng</th><th>Khách hàng</th><th>Địa chỉ</th><th>Sản phẩm</th><th class="dh-r">Tổng tiền</th><th class="dh-s1">Nguồn đơn</th><th>Vận đơn</th><th>Trạng thái</th><th>Nhân viên tạo đơn</th><th class="dh-act">Thao tác</th></tr></thead><tbody id="vh-rows">${P.map(dhRow).join('')||'<tr><td colspan="11"><div class="empty">Không có đơn nào khớp.</div></td></tr>'}</tbody></table></div>${dhFoot(L,P)}`;
+  return `<div class="dh-kpi"><span>Tổng số lượng đơn <b>${n}</b></span><span>Tổng giá trị đơn hàng <b>${money(F.reduce((t,r)=>t+r.tot,0))}</b></span><span>Tỷ lệ giao thành công <b>${pc('ok')}</b></span><span>Tỷ lệ hủy đơn <b>${pc('huy')}</b></span></div>${vhs.f['vh-don']==='sc'?`<div class="fchips">${[['','Đang khiếu nại','sc'],['1','Hoàn tất khiếu nại','sc1']].map(([k,n,t])=>`<button class="fchip${vhs.scx===k?' on':''}" data-vh="scF" data-v="${k}" type="button" aria-pressed="${vhs.scx===k}">${n} (${F.filter(r=>dhIn(r,t)).length})</button>`).join('')}</div>`:''}<div class="vh-acts dh-bulk" id="vh-btns">${dhBulk(L)}</div><div class="dh-tbl" data-keep="t" tabindex="0" aria-label="Danh sách đơn hàng"><table><thead><tr><th><input type="checkbox" class="vh-ck" data-vhc="*"${P.length&&P.every(r=>vhs.pick.has(r.id))?' checked':''} aria-label="Chọn cả trang"></th><th>Mã đơn hàng</th><th>Khách hàng</th><th>Địa chỉ</th><th>Sản phẩm</th><th class="dh-r">Tổng tiền</th><th class="dh-s1">Nguồn đơn</th><th>Vận đơn</th><th>Trạng thái</th><th>Nhân viên tạo đơn</th><th class="dh-act">Thao tác</th></tr></thead><tbody id="vh-rows">${P.map(dhRow).join('')||'<tr><td colspan="11"><div class="empty">Không có đơn nào khớp.</div></td></tr>'}</tbody></table></div>${dhFoot(L,P)}`;
 }
 /* ===== Trang Tạo đơn (theo mẫu Allship) ===== */
 const DH_LK=['Cá nhân','Doanh nghiệp'];
@@ -1936,7 +2037,7 @@ const dhLk=l=>dhSku({n:lineName(l)}),dhLc=l=>l.cond||DH_TT[0];
 /* Số lượng khả dụng: tồn mẫu theo kho + SKU + tình trạng, trừ các đơn đã tạo ở trang này. Bản thật lấy từ Quản lí kho. */
 function dhAv(wh,k,cond){
   if(!k)return 0;const i=WHS.indexOf(whOf(wh)),h=[...k].reduce((t,c)=>(t*31+c.charCodeAt(0))%997,7+i*5),base=cond===DH_TT[0]?(i?h%21:6+h%55):h%4;
-  return base-orders.reduce((t,o)=>t+(o.x&&whOf(o.wh)===whOf(wh)&&!vhShips.some(s=>s.ref===o.id&&s.rs&&!s.code.endsWith('-H'))?o.lines.reduce((a,l)=>a+(dhLk(l)===k&&dhLc(l)===cond?+l.qty:0),0):0),0);
+  return base-orders.reduce((t,o)=>t+(o.x&&!(dhMan&&dhMan.eid===o.id)&&whOf(o.wh)===whOf(wh)&&!vhShips.some(s=>s.ref===o.id&&s.rs&&!s.code.endsWith('-H'))?o.lines.reduce((a,l)=>a+(dhLk(l)===k&&dhLc(l)===cond?+l.qty:0),0):0),0);
 }
 const dhLav=(d,l)=>dhAv(d.wh,dhLk(l),dhLc(l));
 const dhLq=(d,l)=>d.lines.reduce((t,x)=>t+(dhLk(x)===dhLk(l)&&dhLc(x)===dhLc(l)?+x.qty||0:0),0);
@@ -1946,7 +2047,7 @@ function dhIss(d){
   for(const l of d.lines){const k=dhLk(l),n=k+'|'+dhLc(l);if(!k||seen.has(n))continue;seen.add(n);if(dhOver(d,l))m.push(`hàng ${k} (kho chỉ còn ${Math.max(0,dhLav(d,l))})`);}
   if(d.lines.length){const k=pkOf(d);if(!(k.pw>0))m.push('khối lượng đóng gói');if(!(k.pd>0&&k.pr>0&&k.pc>0))m.push('kích thước đóng gói');}
   if(d.lines.some(l=>(+l.disc||0)>(+l.price||0)))m.push('giảm giá không quá đơn giá');
-  if(d.b2b){if(!String(d.ivTen||'').trim())m.push('tên đơn vị (thẻ xuất hóa đơn)');if(!/^[0-9]{10}(-?[0-9]{3})?$/.test(String(d.ivMst||'').trim()))m.push('MST 10 hoặc 13 số (thẻ xuất hóa đơn)');}
+  if(d.b2b&&!dhKh(d))m.push('khách hàng B2B');
   return m;
 }
 function dhRes(q){
@@ -1964,9 +2065,31 @@ function dhEnter(q){
   if(x)return dhAdd(x.p.id,x.s,x.c);
   dhResShow(true);toast(L.length?`Có ${L.length} mã khớp, chọn một dòng.`:'Không có SKU này.');
 }
+/* Đơn B2B: khách mua thường xuyên, đã tạo sẵn. Nhập mã khách hoặc SĐT thì điền lại thông tin giao hàng và hóa đơn đã lưu. Dữ liệu mẫu, bản thật lấy từ Khách hàng. */
+const DH_KH=[
+  {ma:'KH001',ts:Date.now()-9*864e5,by:'Thu Trang (Sales)',n:'Cửa hàng giày dép Minh Tâm',ng:'Trần Minh Tâm',phone:'0900000201',email:'minhtam@example.com',note:'Giao giờ hành chính',adr:[{n:'Cửa hàng Quận 1',a:parseAddr('45 Nguyễn Trãi, P. Bến Thành, Quận 1, TP. Hồ Chí Minh')},{n:'Cửa hàng Đà Nẵng',a:parseAddr('9 Trần Phú, P. Thạch Thang, Quận Hải Châu, TP. Đà Nẵng')}],iv:{ivTen:'Hộ kinh doanh Minh Tâm',ivMst:'0300000001',ivDc:'45 Nguyễn Trãi, P. Bến Thành, Quận 1, TP. Hồ Chí Minh',ivNh:'Vietcombank',ivTk:'0001000201'}},
+  {ma:'KH002',ts:Date.now()-18*864e5,by:'Minh Anh',n:'Công ty TNHH Gia Dụng An Phát',ng:'Lê Quốc An',phone:'0900000202',email:'anphat@example.com',note:'Gọi bảo vệ trước khi vào kho',adr:[{n:'Kho Cầu Giấy',a:parseAddr('5 Xuân Thủy, P. Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội')},{n:'Văn phòng Hoàn Kiếm',a:parseAddr('12 Hàng Bạc, P. Hàng Bạc, Quận Hoàn Kiếm, TP. Hà Nội')}],iv:{ivTen:'Công ty TNHH Gia Dụng An Phát',ivMst:'0100000002',ivErp:'ERP-002',ivDc:'12 Hàng Bạc, P. Hàng Bạc, Quận Hoàn Kiếm, TP. Hà Nội',ivNh:'Techcombank',ivTk:'0002000202'}},
+  {ma:'KH003',ts:Date.now()-27*864e5,by:'Thu Trang (Sales)',n:'Đại lý chị Hồng',ng:'Võ Thị Hồng',phone:'0900000203',adr:[{n:'Nhà riêng',a:parseAddr('31 Nguyễn An Ninh, P. Bến Thành, Quận 1, TP. Hồ Chí Minh')}],iv:{}}
+];
+const dhKh=d=>d.b2b&&DH_KH.find(c=>c.ma===d.kh);
+const dhKhF=q=>{const w=vnorm(q).split(' ').filter(Boolean),n=/^[0-9 .+-]+$/.test(q.trim())?vhNum(q).replace(/^84/,'0'):'';return DH_KH.filter(c=>n?c.phone.includes(n)||c.ma.includes(n):w.every(y=>vnorm(c.ma+' '+c.n+' '+c.ng).includes(y)));};
+const dhKhX=q=>{const L=dhKhF(q),k=q.trim().toUpperCase(),n=vhNum(q).replace(/^84/,'0');return L.length===1&&(L[0].ma===k||L[0].phone===n)?L[0]:null;};
+const dhKa=d=>{const c=dhKh(d);return c?c.adr.findIndex(a=>addrText(a.a)===addrText(d.adr)):-1;};
+function dhKhA(d,i){const c=dhKh(d);if(!c||!c.adr[i])return;d.adr=Object.assign({},c.adr[i].a);d.raw='';d.pnote='';}
+function dhKhSet(c){
+  const d=dhMan.d,old=DH_KH.find(x=>x.ma===d.kh);if(!d.note||old&&d.note===old.note)d.note=c.note||'';
+  Object.assign(d,{kh:c.ma,name:c.ng,phone:c.phone,email:c.email||''});DH_IV.forEach(([k])=>{d[k]=c.iv[k]||'';});
+  if(c.iv.ivTen)Object.assign(d,{ivNg:d.ivNg||c.ng,ivSdt:d.ivSdt||c.phone,ivEm:d.ivEm||c.email||''});
+  dhKhA(d,0);ofFull('of-b2a');
+}
+function dhKhShow(on){const b=$('#dh-khr'),q=$('#dh-kh');if(!b||!q)return;b.hidden=!on;b.innerHTML=on?dhKhF(q.value).map(c=>`<button data-vh="dhKhP" data-v="${c.ma}" type="button"><span>${esc(c.n)}<small>${c.ma} · ${esc(c.ng)}</small></span><b>${c.phone}</b></button>`).join('')||'<div class="note">Chưa có khách này. Bấm Tạo khách để thêm.</div>':'';}
+function dhB2b(d){
+  if(!d.b2b)return '';const c=dhKh(d),i=dhKa(d);
+  return `<div class="dh-b2">${c?`<div class="of-fl"><span class="dh-lb">Khách hàng B2B</span><div class="dh-khc"><span><b>${c.ma}</b> · ${esc(c.n)}</span><button class="of-link" data-vh="dhKhX" type="button">Đổi khách</button></div></div><div class="of-fl"><label for="of-b2a">Địa chỉ nhận hàng đã lưu</label><select id="of-b2a">${c.adr.map((a,k)=>`<option value="${k}"${k===i?' selected':''}>${a.n?esc(a.n)+' · ':''}${esc(addrText(a.a))}</option>`).join('')}<option value="-1"${i<0?' selected':''} disabled>Địa chỉ khác (sửa tay)</option></select></div><span class="note">Đã điền thông tin giao hàng và hóa đơn. Sửa bên dưới chỉ áp dụng cho đơn này.</span>`:`<div class="of-fl"><label for="dh-kh">${dhRq}Khách hàng B2B</label><div class="dh-fs"><input id="dh-kh" type="text" placeholder="Nhập mã khách hàng hoặc SĐT" autocomplete="off"><button class="btn" data-vh="dhKhN" type="button">＋ Tạo khách</button><div id="dh-khr" hidden></div></div></div>`}</div>`;
+}
 const dhOldL=d=>{const n=vhNum(d.phone);return n.length===10?dhRows().filter(r=>(r.s||r.o)&&!MK[r.ch]&&vhNum(r.phone)===n):[];};
 function dhOld(d){
-  const L=dhOldL(d);if(!L.length)return '';const h=L.filter(r=>r.s&&['dang_hoan','ve_kho','kn','xong'].includes(r.s.st)).length,r=L[0];
+  const L=dhKh(d)?[]:dhOldL(d);if(!L.length)return '';const h=L.filter(r=>r.s&&['dang_hoan','ve_kho','kn','xong'].includes(r.s.st)).length,r=L[0];
   return `<div class="dh-old"><span><b>Khách cũ: ${esc(r.name)}</b> · ${L.length} đơn${h?` · <b class="c-warn">${h} đơn hoàn</b>`:''}<small>${esc(r.addr)}</small></span><button class="btn" data-vh="dhUse" type="button">Dùng địa chỉ này</button></div>`;
 }
 /* Tiền: A tiền hàng, B1 giảm theo sản phẩm, B2 giảm theo đơn, C đã thanh toán, D ship thu khách */
@@ -1987,7 +2110,7 @@ function dhPkN(d){
 }
 const dhCodN=t=>t.cod!==Math.max(0,t.left)?'COD lệch so với Còn lại. <button class="of-link" data-vh="dhCod" type="button">Tính lại</button>':t.left<0?`Khách trả dư ${money(-t.left)}`:'';
 const dhShP=d=>d.full||hasV(d.codM)?'0':'Chờ chọn hãng';
-function dhTot(d){const sp=$('#of-ship');if(sp)sp.placeholder=dhShP(d);
+function dhTot(d){const ka=$('#of-b2a');if(ka)ka.value=dhKa(d);const sp=$('#of-ship');if(sp)sp.placeholder=dhShP(d);
   const t=dhSum(d),T=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},ae=document.activeElement;
   T('dh-tA',dhMv(t.A));T('dh-tB1',dhMv(t.B1));T('dh-tB',dhMv(t.B));T('dh-tL',dhMv(t.left));T('dh-tC',dhMv(t.C));const tn=$('#dh-ttn');if(tn)tn.innerHTML=dhTtN(d);
   const pk=pkOf(d),pn=$('#dh-pkn');if(pn)pn.innerHTML=dhPkN(d);
@@ -2049,14 +2172,14 @@ function dhAdr(d){
   return `<div class="of-fl"><div class="dh-lv"><label for="of-raw">${dhRq}Địa chỉ thông minh</label>${[2,3].map(n=>`<button class="${two===(n===2)?'on':''}" data-vh="dhLv" data-v="${n}" type="button" aria-pressed="${two===(n===2)}">${n} cấp</button>`).join('')}</div><div class="of-paste"><input id="of-raw" data-of="raw" type="text" value="${esc(d.raw)}" placeholder="${two?'Số nhà, đường, phường/xã, tỉnh/thành':'Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành'}" autocomplete="off"><button class="btn primary" data-act="of-parse" type="button">Tách địa chỉ</button></div></div>${d.pnote?`<div class="hint">${esc(d.pnote)}</div>`:''}<div class="of-g2"><select id="of-p" data-of="p" aria-label="Tỉnh / Thành phố"><option value="">Tỉnh / Thành phố</option>${ADMIN.map(x=>`<option value="${esc(x.n)}"${x.n===a.p?' selected':''}>${esc(provN(x.n,a.lv))}</option>`).join('')}</select>${two?'':`<select id="of-d" data-of="d" aria-label="Quận / Huyện"${P?'':' disabled'}><option value="">Quận / Huyện</option>${P?P.d.map(x=>`<option${x.n===a.d?' selected':''}>${esc(x.n)}</option>`).join(''):''}</select>`}<select id="of-w" data-of="w" aria-label="Phường / Xã"${W.length?'':' disabled'}><option value="">Phường / Xã</option>${W.map(x=>`<option value="${esc(x)}"${x===a.w?' selected':''}>${esc(wardLabel(x))}</option>`).join('')}</select><input id="of-s" data-of="s" type="text"${two?' class="dh-full"':''} value="${esc(a.s)}" placeholder="Số nhà, tên đường" aria-label="Số nhà, tên đường" autocomplete="off"></div>`;
 }
 /* Chân trang: còn thiếu gì và nút Tạo đơn. Chọn hãng ở bước sau (đơn vào Chờ đẩy vận chuyển). */
-function dhGo(ctx){const m=readyIssues(ctx.d,ctx);return `<span class="note">${m.length?'Còn thiếu: '+esc(m.join(', ')):shipA(ctx.d)?'Chọn hãng xong, cước tự điền vào Ship thu khách và COD.':''}</span><button class="btn primary" data-act="cs-new" type="button"${m.length?' disabled':''}>Chọn hãng và tạo đơn</button>`;}
+function dhGo(ctx){const m=readyIssues(ctx.d,ctx);return `<span class="note">${m.length?'Còn thiếu: '+esc(m.join(', ')):shipA(ctx.d)?'Chọn hãng xong, cước tự điền vào Ship thu khách và COD.':''}</span><button class="btn primary" data-act="cs-new" type="button"${m.length?' disabled':''}>${ctx.eid?'Chọn hãng và lưu đơn':'Chọn hãng và tạo đơn'}</button>`;}
 function dhForm(ctx){
   const d=ctx.d,pk=pkOf(d),t=dhSum(d),hd=d.tab==='hd',mi=(id,at,v,n)=>`<input id="${id}" type="text" inputmode="numeric" data-m ${at} value="${dhMv(v)}" aria-label="${n}" autocomplete="off">`;
   const ln=(l,i)=>{const p=prod(l.pid),k=dhLk(l),S='sản phẩm '+(i+1);
     return `<tr><td>${i+1}</td><td class="dh-fn"><b>${esc(p.sn||p.n)}${p.var==='sc'&&k?`${l.size?' · size '+l.size:''} · ${l.color}`:''}</b><small>${esc(k||p.code)} · ${esc(dhLc(l))}</small>${p.var==='txt'||!k?varHtml(l,i):''}</td><td><input id="of-l${i}-qty" type="number" min="1" step="1" data-ofl="qty" data-i="${i}" value="${esc(l.qty)}" aria-label="Số lượng ${S}"></td><td class="num"><span id="dh-a${i}" class="${dhOver(d,l)?'dh-no':''}">${k?Math.max(0,dhLav(d,l)):'–'}</span></td><td>${mi(`of-l${i}-price`,`data-ofl="price" data-i="${i}"`,l.price,'Đơn giá '+S)}</td><td>${mi(`of-l${i}-disc`,`data-ofl="disc" data-i="${i}"`,l.disc,'Giảm giá '+S)}</td><td class="num" id="dh-n${i}">${dhMv(netOf(l))}</td><td class="num"><b id="of-lt-${i}">${dhMv(netOf(l)*(+l.qty||0))}</b></td><td><input id="of-l${i}-note" type="text" data-ofl="note" data-i="${i}" value="${esc(l.note||'')}" placeholder="Ghi chú" aria-label="Ghi chú ${S}" autocomplete="off"></td><td><button class="iconx" data-act="of-del" data-v="${i}" type="button" aria-label="Xóa ${S}">✕</button></td></tr>`;};
   const row=(n,k,v,c)=>`<div${c?` class="${c}"`:''}><span>${n}${k?` <em>${k}</em>`:''}</span>${v}</div>`;
-  const giao=`<div class="dh-g"><div class="dh-gc">${dhF('name',dhRq+'Người mua',d.name)}<div class="of-g2">${dhF('phone',dhRq+'Số điện thoại',d.phone,'inputmode="tel"')}${dhF('email','Email',d.email,'inputmode="email"')}</div><div class="of-fl"><label for="of-note">Ghi chú</label><textarea id="of-note" data-of="note" rows="2">${esc(d.note)}</textarea></div></div><div class="dh-gc" id="dh-adr">${dhAdr(d)}</div></div><div id="of-old">${dhOld(d)}</div>`;
-  const rq=d.b2b?dhRq:'',hoadon=`<div class="dh-iv"><div class="of-fl"><label for="of-ivLoai">Loại khách hàng</label><select id="of-ivLoai" data-of="ivLoai"><option value="">Loại khách hàng</option>${DH_LK.map(x=>`<option${d.ivLoai===x?' selected':''}>${x}</option>`).join('')}</select></div>${dhF('ivErp','Mã ERP',d.ivErp)}<i></i>${dhF('ivTen',rq+'Tên đơn vị',d.ivTen)}${dhF('ivNg','Họ tên người mua hàng',d.ivNg)}${dhF('ivMst',rq+'MST',d.ivMst,'inputmode="numeric"')}${dhF('ivCc','CCCD | Passport',d.ivCc)}${dhF('ivSdt','Số điện thoại',d.ivSdt,'inputmode="tel"')}${dhF('ivEm','Email',d.ivEm,'inputmode="email"')}</div>${dhF('ivDc','Địa chỉ',d.ivDc)}<div class="of-g2">${dhF('ivNh','Tên ngân hàng',d.ivNh)}${dhF('ivTk','Số tài khoản ngân hàng',d.ivTk,'inputmode="numeric"')}</div>`;
+  const giao=`${dhB2b(d)}<div class="dh-g"><div class="dh-gc">${dhF('name',dhRq+'Người mua',d.name)}<div class="of-g2">${dhF('phone',dhRq+'Số điện thoại',d.phone,'inputmode="tel"')}${dhF('email','Email',d.email,'inputmode="email"')}</div><div class="of-fl"><label for="of-note">Ghi chú</label><textarea id="of-note" data-of="note" rows="2">${esc(d.note)}</textarea></div></div><div class="dh-gc" id="dh-adr">${dhAdr(d)}</div></div><div id="of-old">${dhOld(d)}</div>`;
+  const hoadon=`<div class="dh-iv"><div class="of-fl"><label for="of-ivLoai">Loại khách hàng</label><select id="of-ivLoai" data-of="ivLoai"><option value="">Loại khách hàng</option>${DH_LK.map(x=>`<option${d.ivLoai===x?' selected':''}>${x}</option>`).join('')}</select></div>${dhF('ivErp','Mã ERP',d.ivErp)}<i></i>${dhF('ivTen','Tên đơn vị',d.ivTen)}${dhF('ivNg','Họ tên người mua hàng',d.ivNg)}${dhF('ivMst','MST',d.ivMst,'inputmode="numeric"')}${dhF('ivCc','CCCD | Passport',d.ivCc)}${dhF('ivSdt','Số điện thoại',d.ivSdt,'inputmode="tel"')}${dhF('ivEm','Email',d.ivEm,'inputmode="email"')}</div>${dhF('ivDc','Địa chỉ',d.ivDc)}<div class="of-g2">${dhF('ivNh','Tên ngân hàng',d.ivNh)}${dhF('ivTk','Số tài khoản ngân hàng',d.ivTk,'inputmode="numeric"')}</div>`;
   return `<div class="dh-f2"><div class="dh-fcol">
 <div class="dh-fc dh-g3"><div class="of-fl"><label for="of-wh">${dhRq}Kho xuất</label><select id="of-wh" data-of="wh">${WHS.map(w=>`<option value="${w.id}"${whOf(d.wh)===w?' selected':''}>${esc(w.name)}</option>`).join('')}</select></div>${dhF('ma','Mã xuất kho nội bộ',d.ma)}${dhF('mtc','Mã tham chiếu',d.mtc)}<div class="of-fl"><label for="of-ch">Kênh bán hàng</label><select id="of-ch" data-of="ch">${['tc','fb','tt','lp','web','zl'].map(k=>`<option value="${k}"${ctx.ch===k?' selected':''}>${dhSrc(k)}</option>`).join('')}</select></div></div>
 <div class="dh-fc"><div class="dh-ftab"><button class="${hd?'':'on'}" data-vh="dhTab" data-v="gh" type="button" aria-pressed="${!hd}">Thông tin giao hàng</button><button class="${hd?'on':''}" data-vh="dhTab" data-v="hd" type="button" aria-pressed="${hd}">Thông tin xuất hóa đơn</button>${hd?'':dhCk('b2b','Đơn hàng B2B',d)}</div>${hd?hoadon:giao}</div>
@@ -2068,21 +2191,20 @@ function dhForm(ctx){
 }
 /* Thông tin thêm của đơn tạo ở trang này: hiện trong chi tiết đơn và lúc đóng gói */
 const DH_IV=[['ivLoai',''],['ivTen',''],['ivNg','Người mua: '],['ivMst','MST: '],['ivCc','CCCD/Passport: '],['ivSdt','SĐT: '],['ivEm','Email: '],['ivErp','Mã ERP: '],['ivDc','Địa chỉ: '],['ivNh','Ngân hàng: '],['ivTk','Số TK: ']];
-const DH_XK=['ma','mtc','email','b2b','ptp',...DH_IV.map(x=>x[0])];
-const dhXd=o=>{const x=o&&o.x;if(!x)return '';return [['Kho xuất',whOf(o.wh).name],['Mã xuất kho',x.ma],['Mã tham chiếu',x.mtc],['Email',x.email],['Thanh toán',x.tt],['Ship thu khách',!x.kt||x.ptp?'':o.shipA&&!o.cid&&o.shipT==null?'Chờ chọn hãng':money(o.ship||0)],['Bên trả phí',x.kt?DH_PB[x.ptp?1:0][1]:''],['Đóng gói',x.kt],['Khai giá',money(x.decl)],['Loại đơn',x.b2b?'B2B':''],['Hóa đơn',DH_IV.filter(k=>x[k[0]]).map(k=>k[1]+x[k[0]]).join(' · ')]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');};
+const DH_XK=['ma','mtc','email','b2b','kh','ptp',...DH_IV.map(x=>x[0])];
+const dhXd=o=>{const x=o&&o.x;if(!x)return '';return [['Kho xuất',whOf(o.wh).name],['Mã xuất kho',x.ma],['Mã tham chiếu',x.mtc],['Email',x.email],['Thanh toán',x.tt],['Ship thu khách',!x.kt||x.ptp?'':o.shipA&&!o.cid&&o.shipT==null?'Chờ chọn hãng':money(o.ship||0)],['Bên trả phí',x.kt?DH_PB[x.ptp?1:0][1]:''],['Đóng gói',x.kt],['Khai giá',money(x.decl)],['Loại đơn',x.b2b?'B2B'+(x.kh?' · '+x.kh:''):''],['Hóa đơn',DH_IV.filter(k=>x[k[0]]).map(k=>k[1]+x[k[0]]).join(' · ')]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');};
 function dhSide(){
   const head=t=>`<div class="dh-sh"><b>${t}</b><button class="btn" data-vh="dhClose" type="button">Đóng</button></div>`;
   let h='';
   if(dhMan){const o=orders.find(x=>x.id===dhMan.oid);if(!o)return '';
     h=head('Đơn '+esc(o.id))+orderDoneHtml(o)+'<button class="btn" data-vh="dhNew" type="button">＋ Tạo đơn tiếp</button>';}
-  else{const r=vhs.sel['vh-don']&&dhRows().find(x=>x.id===vhs.sel['vh-don']);if(!r)return '';
-    const s=r.s;
-    h=head('Đơn '+esc(r.id))+`<dl class="kv"><dt>Trạng thái</dt><dd>${s?vhPill(s):`<span class="pill ${DH_ST[r.g][1]}">${DH_ST[r.g][0]}</span>`}</dd><dt>Khách hàng</dt><dd>${esc(r.name)} · ${esc(r.phone)}</dd><dt>Địa chỉ</dt><dd>${esc(r.addr)}</dd><dt>Sản phẩm</dt><dd>${vhGoods(r)}</dd><dt>Tổng tiền</dt><dd>${money(r.tot)}</dd>${s?`<dt>Thu hộ</dt><dd>${money(s.cod)}</dd>`:''}<dt>Nguồn đơn</dt><dd>${dhSrc(r.ch)}</dd>${dhXd(s||r.o)}<dt>Nhân viên tạo</dt><dd>${esc(r.by)}</dd><dt>Vận đơn</dt><dd>${s?`${esc(s.code)} · ${esc(s.car)}${viaT(s)}`:'Chưa tạo vận đơn'}</dd>${s?`<dt>In bill</dt><dd>${s.prints?s.prints+' lần':'Chưa in'}</dd>`:''}${s&&plan==='cao'?`${vhKqD(s)}<dt>Video đóng gói</dt><dd>${vhVb(s.vid)||'Chưa có'}</dd>${s.vid2?`<dt>Video khui hàng</dt><dd>${vhVb(s.vid2)}</dd>`:''}`:''}</dl>${s?`<div class="hist">${vhHist(s)}</div>`:r.m?`<div class="flag">${esc(r.m.reason||'')}</div>`:''}`;}
+  else return '';
   return `<div class="dh-back"></div><aside class="dh-side vh" data-keep="r" aria-label="Chi tiết đơn hàng">${h}</aside>`;
 }
 function vhDon(){
+  if(!dhMan&&vhs.sel['vh-don']){const r=dhRows().find(x=>x.id===vhs.sel['vh-don']);if(r)return vhDraw(dhDetail(r));vhs.sel['vh-don']=null;dhE=null;}
   if(dhMan&&!dhMan.oid){activeCtx=dhMan;const nw=!$('#of-box');
-    vhDraw(`<div class="dh"><div class="dh-h"><h1>${dhMan.nid?'Đơn nháp '+esc(dhMan.nid):'Tạo đơn'}</h1><div class="vh-acts">${dhMan.nid?'<button class="btn ghost" data-vh="dhDel" type="button">Xóa nháp</button>':''}<button class="btn" data-vh="dhClose" type="button">${dhMan.nid?'Đóng':'Hủy'}</button><button class="btn" data-vh="dhSave" type="button">Lưu nháp</button></div></div><div class="of-box" id="of-box">${ofBoxHtml(dhMan)}</div></div>`);
+    vhDraw(`<div class="dh"><div class="dh-h"><h1>${dhMan.eid?'Sửa đơn '+esc(dhMan.eid):dhMan.nid?'Đơn nháp '+esc(dhMan.nid):'Tạo đơn'}</h1><div class="vh-acts">${dhMan.nid?'<button class="btn ghost" data-vh="dhDel" type="button">Xóa nháp</button>':''}<button class="btn" data-vh="dhClose" type="button">${dhMan.nid?'Đóng':'Hủy'}</button>${dhMan.eid?'':'<button class="btn" data-vh="dhSave" type="button">Lưu nháp</button>'}</div></div><div class="of-box" id="of-box">${ofBoxHtml(dhMan)}</div></div>`);
     if(nw){$('#main').scrollIntoView({block:'nearest'});if(innerWidth>860)$('#dh-add').focus({preventScroll:true});}return;}
   const F=dhFil(),src=['fb','tt','lp','web','zl','tc',...Object.keys(MK)];
   vhDraw(`<div class="dh"><div class="dh-h"><div><h1>Quản lí đơn hàng</h1><p class="note">Xem, tra cứu trạng thái và xử lí toàn bộ đơn hàng chốt từ các kênh</p></div><div class="vh-acts"><button class="btn" data-vh="dhXls" type="button">Xuất Excel/PDF</button><button class="btn primary" data-vh="dhNew" type="button">＋ Tạo đơn</button><button class="btn ghost" data-vh="upd" type="button">⟳ Làm mới</button></div></div><div class="dh-tabs" id="dh-tabs">${dhTabs(F)}</div><div class="vh-frow"><input type="text" id="vh-q" value="${esc(vhs.q)}" placeholder="Tìm theo mã đơn, tên khách hàng, SĐT, mã vận đơn, SKU…" aria-label="Tìm đơn hàng" autocomplete="off"><select id="dh-sku" aria-label="Lọc theo SKU">${dhSkuOpt()}</select><select id="dh-st" aria-label="Lọc theo trạng thái">${dhStOpt(F)}</select><select id="dh-src" aria-label="Nguồn đơn"><option value="">Tất cả nguồn</option>${src.map(k=>`<option value="${k}"${vhs.src===k?' selected':''}>${dhSrc(k)}</option>`).join('')}</select><select id="dh-time" aria-label="Thời gian">${[[0,'Tất cả thời gian'],[1,'Hôm nay'],[7,'7 ngày qua'],[30,'30 ngày qua']].map(([k,n])=>`<option value="${k}"${vhs.time===k?' selected':''}>${n}</option>`).join('')}</select></div><div id="dh-body">${dhBody(F)}</div></div>${dhSide()}`);
@@ -2107,6 +2229,324 @@ function dhCopy(r){
 
 const vhKqD=s=>(s.kqx?`<dt>Kết quả xử lí</dt><dd>${vhKqN(s)} ${vhKqP(s)}${s.clm?'<br>Đã khiếu nại '+esc(vhTo(s)):''}</dd>`:'')+(view==='vh-giao'?`<dt>Sales tạo đơn</dt><dd>${esc(s.by)}</dd>`:s.xl?`<dt>Nhân viên xử lí</dt><dd>${esc(s.xl)}</dd>`:'');
 function vhInfo(s){return `<dl class="kv"><dt>Đơn</dt><dd>${esc(s.ref)} · ${vhChN(s)}</dd><dt>Người nhận</dt><dd>${esc(s.name)} · ${esc(s.phone)}</dd><dt>Địa chỉ</dt><dd>${esc(s.addr)}</dd><dt>Hàng</dt><dd>${vhGoods(s)}</dd><dt>Thu hộ</dt><dd>${vhPre(s)?'0đ, khách đã thanh toán trước':money(s.cod)}</dd>${s.x&&s.x.kt?`<dt>Đóng gói</dt><dd>${s.x.kt}</dd>`:''}${vhKqD(s)}${s.note?`<dt>Ghi chú</dt><dd>${esc(s.note)}</dd>`:''}</dl>`;}
+
+/* ===== Sự cố: đơn đã được team CSKH lên khiếu nại nhưng chưa xử lí xong =====
+   Gồm mọi nơi khiếu nại: lên khiếu nại trong chi tiết đơn (s.sc), khiếu nại ĐVVC ở Xử lí đơn hàng giao (s.kn), khiếu nại ở Xử lí hàng hoàn (s.claim).
+   s.sc={loai,ts,by,note,kq,amt,kn,xn,kts}. by: CSKH khiếu nại. xn: CSKH xác nhận xử lí xong. Chưa có kq là đang khiếu nại.
+   CSKH xác nhận thì đơn ra khỏi Sự cố, về trạng thái thật của nó. Hàng không tới được khách (đền tiền, gửi đơn mới, shop chịu)
+   thì đơn mang trạng thái Hoàn tất khiếu nại (st 'sc_end'), không tính vào Hủy. */
+const SC_L={mat:'Thất lạc hàng',hu:'Hàng hư hỏng trên đường',dung:'Đứng yên quá 3 ngày',lay:'Hãng không tới lấy hàng',nhan:'Khách báo chưa nhận được hàng',cod:'Hãng thu sai COD',can:'Hãng cân lại, tính cước cao hơn',khac:'Lí do khác'};
+const SC_K={ok:'Hãng đã xử lí, đơn đi tiếp',tim:'Tìm lại được hàng',den:'Hãng đền tiền',gui:'Gửi lại đơn mới',shop:'Shop chịu'};
+const SC_DI=['mat','hu','dung','can','khac'],SC_XG=['nhan','cod','can','khac'],SC_CS=['Ngọc Mai (CSKH)','Đức Anh (CSKH)'];
+const scL=s=>({xuat:['lay','khac'],da_giao:SC_XG,giao_1p:SC_XG,dang_giao:SC_DI,that_bai:SC_DI,giao_lai:SC_DI,dang_hoan:SC_DI})[s.st]||[];
+const scK=l=>({lay:['ok','gui'],cod:['ok','den','shop'],can:['ok','den','shop'],hu:['den','gui','shop','ok'],mat:['tim','den','gui','shop']})[l]||['ok','tim','den','gui','shop'];
+const scKn=(l,k)=>l==='cod'||l==='can'?{ok:'Hãng đã sửa đúng',den:'Hãng trả lại tiền',shop:SC_K.shop}[k]:k==='ok'&&l==='nhan'?'Khách đã nhận được':SC_K[k];
+const scEnd=(l,k)=>['den','gui','shop'].includes(k)&&l!=='cod'&&l!=='can';
+const scOn=s=>!!(s&&s.sc&&!s.sc.kq);
+const scKq=c=>scKn(c.loai,c.kq)+(c.kq==='den'?' '+money(c.amt):'');
+/* Khiếu nại làm ở hai màn kia (Gói cao): chỉ hiện ở đây, xử lí tại màn gốc (w) */
+function scX(s){
+  if(plan!=='cao')return null;const L=vhShips.filter(x=>x.ref===s.ref),k=vhKnR(s),lg=(x,re)=>x.log.filter(l=>re.test(l[1])).pop()||[vhLast(x),'','',''];
+  const hoan=(x,on)=>{const l=lg(x,/^Lên khiếu nại/);return {x,on,w:'vh-hoan',t:x.claim.err||'Hàng hoàn có vấn đề',ts:x.claim.ts,by:l[3]||'',kq:on?'':x.kq,kts:vhLast(x)};};
+  const giao=on=>{const l=lg(s,/^Khiếu nại /),r=lg(s,/^Kết quả khiếu nại/);return {x:s,on,w:'vh-giao',t:'Khách chịu nhận nhưng hãng giao thất bại hoặc hoàn',ts:l[0],by:s.xl||l[3]||'',kq:on?'':k==='ok'?{den:'Hãng đền bù',mien:'Hãng miễn cước'}[s.knd]||'Khách đã nhận được hàng':'Khiếu nại thất bại',kts:r[0]};};
+  let x=L.find(y=>y.st==='kn');if(x)return hoan(x,true);if(k==='cho')return giao(true);
+  x=L.find(y=>y.st==='xong'&&y.claim&&y.claim.ts);return x?hoan(x,false):k?giao(false):null;
+}
+/* Một dòng thông tin khiếu nại chung của đơn: ưu tiên cái đang mở */
+function scI(s){
+  if(!s)return null;const c=s.sc,a=c&&{x:s,on:!c.kq,t:SC_L[c.loai],ts:c.ts,by:c.kq?c.xn:c.by,kq:c.kq?scKq(c):'',kts:c.kts};if(a&&a.on)return a;
+  const b=scX(s);return b&&(b.on||!a)?b:a||null;
+}
+/* Hãng không cập nhật hơn 3 ngày mà chưa khiếu nại: chỉ nhắc, chưa phải Sự cố */
+const scDung=s=>!!s&&['dang_giao','giao_lai','dang_hoan'].includes(s.st)&&Math.max(0,...s.log.filter(x=>!['msg','in','ed'].includes(x[2])).map(x=>x[0]))+3*864e5<Date.now()&&!(scI(s)||{}).on;
+function scRow(s,tab){
+  const i=scI(s);if(scDung(s))return '<small class="c-warn">Đứng yên quá 3 ngày, chưa khiếu nại</small>';
+  if(!i||!(tab||i.on||s.st==='sc_end'))return '';
+  return `<small class="${i.on?'c-warn':''}">${i.on?'Đang khiếu nại':'Đã khiếu nại'}: ${esc(i.t)}</small>${i.on?'':`<small>${esc(i.kq)}</small>`}${tab?`<small>${mkFmt(i.on?i.ts:i.kts).slice(0,5)}${i.by?' · '+esc(i.by.split(' (')[0]):''}</small>`:''}`;
+}
+const scF=s=>vhs.scf&&vhs.scf.code===s.code?vhs.scf:(vhs.scf={code:s.code,on:0,loai:scDung(s)?'dung':'',note:'',by:scOn(s)?s.sc.by:SC_CS[0],kq:'',amt:vhVal(s),kn:''});
+function scBox(s){
+  const c=s.sc,f=scF(s),x=scX(s),L=x&&x.on?[]:scL(s),nv=`<div class="of-fl"><label for="sc-by">CSKH khiếu nại</label><select id="sc-by" data-scf="by">${SC_CS.map(n=>`<option${f.by===n?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
+  const hd=on=>`<div class="sc-h"><b>Khiếu nại</b><span class="pill ${on?'new':'ok'}">${on?'Đang khiếu nại':'Hoàn tất khiếu nại'}</span></div>`,kv=R=>`<dl class="kv">${R.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+  const inf=c?kv([['Lí do',SC_L[c.loai]],['Ngày khiếu nại',mkFmt(c.ts)],['CSKH khiếu nại',c.kq?c.by:''],['Ghi chú',c.note],...(c.kq?[['Kết quả',scKq(c)],['Ghi chú kết quả',c.kn],['Xác nhận xong',c.xn+' · '+mkFmt(c.kts)]]:[])]):'';
+  if(scOn(s))return `<div class="sc-box on">${hd(1)}${inf}${nv}<div class="of-fl"><label>Kết quả khiếu nại</label><div class="chips">${scK(c.loai).map(k=>`<button class="chip${f.kq===k?' on':''}" data-vh="scKq" data-v="${k}" type="button" aria-pressed="${f.kq===k}">${scKn(c.loai,k)}</button>`).join('')}</div></div>${f.kq==='den'?`<div class="of-fl"><label for="sc-amt">Số tiền hãng trả (đ)</label><input id="sc-amt" data-scf="amt" type="number" min="0" step="1000" value="${esc(f.amt)}"></div>`:''}<div class="of-fl"><label for="sc-kn">Ghi chú kết quả</label><input id="sc-kn" data-scf="kn" type="text" value="${esc(f.kn)}" autocomplete="off"></div>${f.kq?`<span class="note">${scEnd(c.loai,f.kq)?'Xác nhận xong, đơn chuyển sang Hoàn tất khiếu nại.':`Xác nhận xong, đơn ra khỏi Sự cố, trạng thái vẫn là ${VH_ST[s.st][0]}.`}</span>`:''}<div class="vh-acts"><button class="btn primary" data-vh="scDone" type="button"${f.kq?'':' disabled'}>${f.kq==='gui'?'Xác nhận và tạo đơn mới':'Xác nhận xử lí xong'}</button></div></div>`;
+  const nw=!L.length?'':f.on?`<div class="of-fl"><label for="sc-loai">Lí do khiếu nại</label><select id="sc-loai" data-scf="loai"><option value="">Chọn lí do</option>${L.map(k=>`<option value="${k}"${f.loai===k?' selected':''}>${SC_L[k]}</option>`).join('')}</select></div>${nv}<div class="of-fl"><label for="sc-note">Ghi chú</label><input id="sc-note" data-scf="note" type="text" value="${esc(f.note)}" autocomplete="off"></div><div class="vh-acts"><button class="btn primary" data-vh="scNew" type="button">Lên khiếu nại</button><button class="btn ghost" data-vh="scOn" data-v="0" type="button">Hủy</button></div>`:`<div class="vh-acts"><button class="btn" data-vh="scOn" data-v="1" type="button">${c||x?'Lên khiếu nại khác':'Lên khiếu nại'}</button>${scDung(s)?'<span class="note">Hãng không cập nhật hơn 3 ngày.</span>':''}</div>`;
+  const xb=x?`<div class="sc-box${x.on?' on':''}">${hd(x.on)}${kv([['Lí do',x.t],['Ngày khiếu nại',mkFmt(x.ts)],['Người khiếu nại',x.by],['Kết quả',x.kq]])}${x.on?`<div class="vh-acts"><button class="btn primary" data-vh="scGo" data-v="${esc(x.x.code)}" type="button">Mở ${x.w==='vh-hoan'?'Xử lí hàng hoàn':'Xử lí đơn hàng giao'}</button></div>`:''}</div>`:'';
+  return xb+(c?`<div class="sc-box">${hd(0)}${inf}</div>`:'')+(f.on&&nw?`<div class="sc-box">${nw}</div>`:nw);
+}
+function scAct(a,v){
+  if(a==='scGo'){const x=vhGet(v);if(!x)return;view=x.st==='kn'?'vh-hoan':'vh-giao';renderVh();vhs.f[view]=x.st==='kn'?'kn':'kn:cho';vhs.sel[view]=v;return renderVh();}
+  const f=vhs.scf,s=f&&vhGet(f.code);if(!s)return;
+  if(a==='scOn'){f.on=+v;renderVh();const e=$('#sc-loai');if(e)e.focus();return;}
+  if(a==='scKq'){f.kq=v;return renderVh();}
+  if(a==='scNew'){if(scOn(s)||!scL(s).includes(f.loai))return toast('Chọn lí do khiếu nại.');if(f.loai==='khac'&&!f.note.trim())return toast('Ghi rõ lí do ở ô Ghi chú.');
+    s.sc={loai:f.loai,ts:Date.now(),by:f.by,note:f.note.trim()};vhs.scf=null;s.log.push([s.sc.ts,`Lên khiếu nại ${vhNoi(s)}: ${SC_L[s.sc.loai]}${s.sc.note?'. '+s.sc.note:''}`,'req',s.sc.by]);toast(`Đã lên khiếu nại ${s.ref}, đơn vào Sự cố.`);return renderVh();}
+  if(a==='scDone'){const c=s.sc;if(!scOn(s)||!scK(c.loai).includes(f.kq))return;const amt=Number(f.amt);if(f.kq==='den'&&(f.amt===''||!Number.isInteger(amt)||amt<=0))return toast('Nhập số tiền hãng trả.');
+    Object.assign(c,{kq:f.kq,amt:f.kq==='den'?amt:0,xn:c.by,kn:f.kn.trim(),kts:Date.now()});s.log.push([c.kts,`Hoàn tất khiếu nại: ${scKq(c)}${c.kn?'. '+c.kn:''}`,'req',c.xn]);
+    if(scEnd(c.loai,c.kq)){s.st='sc_end';s.wait='';s.rq=null;}
+    vhs.scf=null;vhs.sel['vh-don']=null;
+    if(c.kq==='gui'){const r=dhRows().find(x=>x.s===s);if(r)dhMan=dhCopy(r);toast(`Đã đóng ${s.ref}. Kiểm tra lại rồi tạo đơn mới.`);}else toast(`${s.ref}: ${scKq(c)}.`);
+    return renderVh();}
+}
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{const k=e.target.dataset&&e.target.dataset.scf;if(!k||!vhs.scf)return;const v=vhs.scf[k]=e.target.value,s=vhGet(vhs.scf.code);
+  if(k==='by'&&ev==='change'&&scOn(s)&&s.sc.by!==v){s.sc.by=v;vhLog(s,'CSKH khiếu nại: '+v,'req');toast(`${s.ref}: ${v} khiếu nại.`);renderVh();}});
+
+/* ===== Xử lí HĐĐT (Gói cao): phát hành hóa đơn điện tử cho từng đơn =====
+   Đơn đã giao cho hãng thì có một dòng hóa đơn ở thẻ Mới. s.hd={st:'moi'|'ph'|'loi'|'huy',b:{loai,ten,mst,dc,em},so,kh,pts,why,log:[[ts,text,by]]}.
+   Bản thật: gọi API nhà cung cấp HĐĐT để phát hành. Nút Thiết lập tạo hóa đơn (nhà cung cấp, mẫu số, ký hiệu, tự phát hành khi nào) chưa thiết kế. */
+const HD_TAB=[['moi','Mới'],['ph','Đã phát hành'],['loi','Phát hành thất bại'],['huy','Đã hủy']];
+const HD_Q=[['ma','Mã đơn hàng'],['tc','Mã tham chiếu'],['so','Số hóa đơn'],['kh','Tên, SĐT khách']];
+const HD_LD=['Khách không lấy hóa đơn','Đơn hoàn, không bán được','Đơn trùng, đã xuất hóa đơn khác','Lí do khác'];
+const HD_KH='1C26TAA',HD_BACK=['dang_hoan','ve_kho','kn','xong'];
+const hds={dk:'tao',d1:'',d2:'',shop:'',st:'',ok:false,z:false,adv:false,q:'',k:'ma',ch:'',sel:null,mode:'',pick:new Set(),ld:'',note:'',f:null};
+let hdSo=126;
+const hdNo=()=>String(++hdSo).padStart(8,'0');
+const hdO=s=>orders.find(o=>o.id===s.ref);
+const hdTc=s=>{const o=hdO(s);return o&&o.x&&o.x.mtc||'';};
+const hdShop=s=>{const m=MK_SHOPS.find(x=>x.mk===s.ch);return m?m.shop:'';};
+function hdB(s){const x=(hdO(s)||{}).x||{},dn=x.ivLoai==='Doanh nghiệp'||!!x.ivMst;return {loai:dn?'Doanh nghiệp':'Cá nhân',ten:x.ivTen||(MK[s.ch]?'':s.name),mst:x.ivMst||'',dc:x.ivDc||s.addr||'',em:x.ivEm||x.email||''};}
+const hdDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const hdNf=()=>[hds.d1||hds.d2,hds.ch,hds.shop,hds.st,hds.ok,hds.z].filter(Boolean).length;
+const hdMstOk=m=>/^[0-9]{10}(-?[0-9]{3})?$/.test(m.trim());
+/* Lỗi khi phát hành: bản mô phỏng kiểm tra thông tin người mua; bản thật còn có lỗi do nhà cung cấp HĐĐT trả về */
+function hdErr(b){if(b.loai==='Doanh nghiệp'){if(!b.ten.trim())return 'Thiếu tên đơn vị mua';if(!b.mst.trim())return 'Thiếu mã số thuế';if(!hdMstOk(b.mst))return 'Mã số thuế sai định dạng (10 hoặc 13 số)';if(!b.dc.trim())return 'Thiếu địa chỉ đơn vị mua';}return '';}
+function hdSync(){
+  const L=vhShips.filter(s=>!s.code.endsWith('-H')&&s.st!=='xuat');
+  for(const s of L)if(!s.hd){s.hd={st:'moi',b:hdB(s),log:[[s.ts,'Tạo dòng hóa đơn từ đơn đã giao cho hãng','Hệ thống']]};
+    if(!hds.seed)continue;}
+  if(hds.seed)return;hds.seed=1;
+  /* Mẫu: đơn giao xong cũ đã phát hành, một đơn sai MST, một đơn hoàn đã hủy */
+  const ok=L.filter(s=>['da_giao','giao_1p'].includes(s.st)&&!MK[s.ch]).sort((a,b)=>a.ts-b.ts);
+  ok.slice(0,4).forEach((s,i)=>{const t=Math.min(s.ts+864e5,Date.now()-36e5*(4-i));Object.assign(s.hd,{st:'ph',so:hdNo(),kh:HD_KH,pts:t,by:'Lan Chi (Sales)'});s.hd.log.push([t,`Đã phát hành hóa đơn ${HD_KH} số ${s.hd.so}`,'Lan Chi (Sales)']);});
+  const e=L.find(s=>s.st==='dang_giao'&&!MK[s.ch]);if(e){Object.assign(e.hd.b,{loai:'Doanh nghiệp',ten:'Công ty TNHH Thương mại '+e.name.split(' ').pop(),mst:'031234567'});Object.assign(e.hd,{st:'loi',why:hdErr(e.hd.b)});e.hd.log.push([vhD(1,'09:20'),'Phát hành thất bại: '+e.hd.why,'Lan Chi (Sales)']);}
+  const h=L.find(s=>s.st==='xong'&&!s.code.endsWith('-H'))||L.find(s=>HD_BACK.includes(s.st));if(h){Object.assign(h.hd,{st:'huy',why:HD_LD[1]});h.hd.log.push([vhD(2,'10:00'),'Hủy dòng hóa đơn: '+HD_LD[1],'Lan Chi (Sales)']);}
+}
+function hdFind(s){
+  const q=vnorm(hds.q.trim()),d=vhNum(hds.q);if(hds.ch&&s.ch!==hds.ch)return false;
+  if(hds.shop&&hdShop(s)!==hds.shop||hds.st&&s.st!==hds.st||hds.ok&&hdErr(s.hd.b)||hds.z&&s.tot!==0)return false;
+  if(hds.d1||hds.d2){const t=hds.dk==='ph'?s.hd.pts:s.ts;if(!t)return false;const x=hdDay(t);if(hds.d1&&x<hds.d1||hds.d2&&x>hds.d2)return false;}
+  if(!q)return true;
+  if(hds.k==='ma')return vnorm(s.ref).includes(q);if(hds.k==='tc')return vnorm(hdTc(s)).includes(q);if(hds.k==='so')return !!s.hd.so&&(vnorm(s.hd.kh+'-'+s.hd.so).includes(q)||(/^[0-9]+$/.test(q)&&s.hd.so.includes(q)));
+  return vnorm(s.name).includes(q)||(d.length>2&&vhNum(s.phone).includes(d));
+}
+const hdAll=()=>vhShips.filter(s=>s.hd);
+const hdList=()=>hdAll().filter(s=>s.hd.st===vhs.f['vh-hd']&&hdFind(s)).sort((a,b)=>(b.hd.pts||b.ts)-(a.hd.pts||a.ts));
+const hdCell=s=>{const h=s.hd;return h.st==='ph'?`<span class="code">${h.kh}-${h.so}</span><small>${mkFmt(h.pts)}</small>`:h.st==='loi'?`<small class="c-warn">${esc(h.why)}</small>`:h.st==='huy'?`<small>${esc(h.why)}</small>`:HD_BACK.includes(s.st)?'<small class="c-warn">Đơn hoàn, xem có cần hủy</small>':'<span class="note">-</span>';};
+function hdRow(s){
+  const h=s.hd,k=s.code,can=h.st==='moi'||h.st==='loi',tc=hdTc(s),P=h.st==='ph';
+  return `<tr${hds.sel===k?' class="cur"':''}>${P?`<td>${mkFmt(h.pts)}</td><td><span class="code">${h.so}</span><small>${h.kh}</small></td>`:`<td>${can?`<input type="checkbox" class="vh-ck" data-hdc="${esc(k)}"${hds.pick.has(k)?' checked':''} aria-label="Chọn đơn ${esc(s.ref)}">`:''}</td><td>${mkFmt(s.ts)}</td>`}<td class="num"><b>${money(s.tot)}</b></td><td><button class="linkbtn" data-hd="open" data-v="${esc(k)}" type="button">${esc(s.ref)}</button></td><td>${tc?`<span class="code">${esc(tc)}</span>`:'<span class="note">-</span>'}</td><td>${dhSrc(s.ch)}</td><td>${esc(hdShop(s))||'<span class="note">-</span>'}</td><td>${vhPill(s)}</td>${P?'':`<td class="hd-so">${hdCell(s)}</td>`}<td class="num">1</td><td class="dh-act"><div>${can?`<button class="btn primary" data-hd="ph" data-v="${esc(k)}" type="button">${h.st==='loi'?'Phát hành lại':'Phát hành'}</button><button class="btn" data-hd="huy" data-v="${esc(k)}" type="button">Hủy</button>`:h.st==='ph'?`<button class="btn primary" data-hd="pdf" data-v="${esc(k)}" type="button">Tải hóa đơn</button>`:`<button class="btn" data-hd="back" data-v="${esc(k)}" type="button">Khôi phục</button>`}<button class="btn ghost hd-more" data-hd="open" data-v="${esc(k)}" type="button" aria-label="Chi tiết hóa đơn ${esc(s.ref)}" title="Chi tiết">⋮</button></div></td></tr>`;
+}
+function hdBulk(L){const pk=L.filter(s=>hds.pick.has(s.code));return pk.length?`<span>Đã chọn <b>${pk.length}</b> đơn</span><button class="btn primary" data-hd="phN" type="button">Phát hành ${pk.length} hóa đơn</button><button class="btn ghost" data-hd="unpick" type="button">Bỏ chọn</button>`:`<span>${L.length} đơn</span>`;}
+function hdBody(){
+  const L=hdList(),P=dhPage(L),f=vhs.f['vh-hd'],ck=f==='moi'||f==='loi';
+  return `<div class="vh-acts dh-bulk" id="hd-btns">${hdBulk(L)}</div><div class="dh-tbl" data-keep="t" tabindex="0" aria-label="Danh sách hóa đơn"><table class="hd-t"><thead><tr>${f==='ph'?'<th>Ngày phát hành</th><th>Số hóa đơn</th>':`<th>${ck?`<input type="checkbox" class="vh-ck" data-hdc="*"${P.length&&P.every(s=>hds.pick.has(s.code))?' checked':''} aria-label="Chọn cả trang">`:''}</th><th>Ngày tạo</th>`}<th class="num">Tổng thành tiền</th><th>Mã đơn hàng</th><th>Mã tham chiếu</th><th>Kênh bán hàng</th><th>Cửa hàng</th><th>Trạng thái đơn hàng</th>${f==='ph'?'':'<th>Hóa đơn</th>'}<th class="num">SL hóa đơn</th><th class="dh-act">Thao tác</th></tr></thead><tbody>${P.map(hdRow).join('')||'<tr><td colspan="11"><div class="empty">Không có đơn nào.</div></td></tr>'}</tbody></table></div>${dhFoot(L,P)}`;
+}
+function hdSide(){
+  const s=vhGet(hds.sel);if(!s||!s.hd)return '';const h=s.hd,ed=h.st==='moi'||h.st==='loi',b=hds.f||(hds.f=Object.assign({},h.b)),dn=b.loai==='Doanh nghiệp';
+  const inp=(k,n,t)=>`<div class="of-fl"><label for="hd-${k}">${n}</label><input id="hd-${k}" data-hdf="${k}" type="${t||'text'}" value="${esc(b[k])}" autocomplete="off"></div>`;
+  const kv=R=>`<dl class="kv">${R.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+  const st={moi:['Mới','doing'],ph:['Đã phát hành','ok'],loi:['Phát hành thất bại','new'],huy:['Đã hủy','']}[h.st];
+  let x=`<div class="dh-sh"><b>Hóa đơn đơn ${esc(s.ref)}</b><button class="btn" data-hd="close" type="button">Đóng</button></div>`;
+  x+=kv([['Trạng thái',`<span class="pill ${st[1]}">${st[0]}</span>`],['Số hóa đơn',h.so?`${h.kh}-${h.so}`:''],['Ngày phát hành',h.pts?mkFmt(h.pts):''],[h.st==='huy'?'Lí do hủy':'Lỗi',h.st==='loi'||h.st==='huy'?esc(h.why):''],['Đơn hàng',`${esc(s.ref)} · ${vhPill(s)}`],['Kênh bán hàng',dhSrc(s.ch)+(hdShop(s)?' · '+esc(hdShop(s)):'')],['Hàng hóa',vhGoods(s)],['Tổng thành tiền',`<b>${money(s.tot)}</b>`]]);
+  if(hds.mode==='huy'&&ed)x+=`<div class="sc-box on"><b>Hủy dòng hóa đơn</b><div class="of-fl"><label>Lí do hủy</label><div class="chips">${HD_LD.map(l=>`<button class="chip${hds.ld===l?' on':''}" data-hd="ld" data-v="${esc(l)}" type="button" aria-pressed="${hds.ld===l}">${l}</button>`).join('')}</div></div><div class="of-fl"><label for="hd-note">Ghi chú</label><input id="hd-note" data-hdn type="text" value="${esc(hds.note)}" autocomplete="off"></div><div class="vh-acts"><button class="btn primary" data-hd="huyOk" type="button"${hds.ld?'':' disabled'}>Xác nhận hủy</button><button class="btn ghost" data-hd="mode" data-v="" type="button">Thôi</button></div></div>`;
+  x+=`<div class="sc-box"><b>Người mua trên hóa đơn</b>${ed?`<div class="chips">${['Cá nhân','Doanh nghiệp'].map(l=>`<button class="chip${b.loai===l?' on':''}" data-hd="loai" data-v="${l}" type="button" aria-pressed="${b.loai===l}">${l}</button>`).join('')}</div>${inp('ten',dn?'Tên đơn vị':'Tên người mua')}${dn?inp('mst','Mã số thuế'):''}${inp('dc','Địa chỉ')}${inp('em','Email nhận hóa đơn','email')}${MK[s.ch]&&!dn?'<span class="note">Đơn sàn bị che tên khách. Để trống thì hóa đơn ghi "Người mua không lấy hóa đơn".</span>':''}<div class="vh-acts"><button class="btn primary" data-hd="ph" data-v="${esc(s.code)}" type="button">${h.st==='loi'?'Lưu và phát hành lại':'Lưu và phát hành'}</button><button class="btn" data-hd="save" type="button">Lưu</button>${hds.mode==='huy'?'':`<button class="btn ghost" data-hd="mode" data-v="huy" type="button">Hủy dòng này</button>`}</div>`:kv([['Loại',esc(h.b.loai)],[h.b.loai==='Doanh nghiệp'?'Tên đơn vị':'Tên người mua',esc(h.b.ten)||'Người mua không lấy hóa đơn'],['Mã số thuế',esc(h.b.mst)],['Địa chỉ',esc(h.b.dc)],['Email',esc(h.b.em)]])+(h.st==='ph'?'<span class="note">Hóa đơn đã phát hành thì không sửa ở đây. Sai thông tin thì lập hóa đơn điều chỉnh hoặc thay thế trên phần mềm HĐĐT.</span><div class="vh-acts"><button class="btn" data-hd="pdf" data-v="'+esc(s.code)+'" type="button">Tải hóa đơn</button><button class="btn" data-hd="mail" type="button">Gửi lại email</button></div>':`<div class="vh-acts"><button class="btn" data-hd="back" data-v="${esc(s.code)}" type="button">Khôi phục về Mới</button></div>`)}</div>`;
+  x+=`<div class="hist"><b>Lịch sử hóa đơn</b>${h.log.map(([t,m,by])=>`<span><span class="time">${mkFmt(t)}</span> ${esc(m)}${by?` · <i>${esc(by)}</i>`:''}</span>`).reverse().join('')}</div>`;
+  return `<div class="dh-side" role="dialog" aria-label="Hóa đơn đơn ${esc(s.ref)}">${x}</div>`;
+}
+function vhHd(){
+  hdSync();if(!HD_TAB.some(t=>t[0]===vhs.f['vh-hd']))vhs.f['vh-hd']='moi';
+  const A=hdAll().filter(hdFind),ch=[...new Set(hdAll().map(s=>s.ch))],sh=[...new Set(hdAll().map(hdShop).filter(Boolean))],st=[...new Set(hdAll().map(s=>s.st))],n=hdNf();
+  vhDraw(`<div class="dh"><div class="dh-h"><div><h1>Xử lí hóa đơn điện tử</h1><p class="note">Phát hành hóa đơn điện tử cho các đơn đã giao cho hãng</p></div><div class="vh-acts"><button class="btn primary" data-hd="cfg" type="button">Thiết lập tạo hóa đơn</button><button class="btn" data-hd="xls" type="button">Xuất Excel</button></div></div><div class="vh-frow"><select id="hd-k" aria-label="Tìm theo">${HD_Q.map(([k,n])=>`<option value="${k}"${hds.k===k?' selected':''}>${n}</option>`).join('')}</select><input type="text" id="hd-q" value="${esc(hds.q)}" placeholder="Tìm hóa đơn theo ${HD_Q.find(x=>x[0]===hds.k)[1].toLowerCase()}" aria-label="Tìm hóa đơn" autocomplete="off"><button class="btn${hds.adv||n?' on':''} hd-fb" data-hd="adv" type="button" aria-expanded="${hds.adv}" aria-controls="hd-adv">Bộ lọc${n?` (${n})`:''}</button></div>${hds.adv?`<div class="hd-adv" id="hd-adv"><select id="hd-dk" aria-label="Lọc theo ngày">${[['tao','Ngày tạo'],['ph','Ngày phát hành']].map(([k,t])=>`<option value="${k}"${hds.dk===k?' selected':''}>${t}</option>`).join('')}</select><span class="hd-dt"><input id="hd-d1" type="date" value="${hds.d1}" aria-label="Từ ngày"><span>đến</span><input id="hd-d2" type="date" value="${hds.d2}" aria-label="Đến ngày"></span><select id="hd-ch" aria-label="Kênh bán hàng"><option value="">Tất cả kênh bán hàng</option>${ch.map(k=>`<option value="${k}"${hds.ch===k?' selected':''}>${dhSrc(k)}</option>`).join('')}</select><select id="hd-shop" aria-label="Cửa hàng"><option value="">Tất cả cửa hàng</option>${sh.map(k=>`<option${hds.shop===k?' selected':''}>${esc(k)}</option>`).join('')}</select><select id="hd-st" aria-label="Trạng thái đơn hàng"><option value="">Mọi trạng thái đơn</option>${st.map(k=>`<option value="${k}"${hds.st===k?' selected':''}>${VH_ST[k][0]}</option>`).join('')}</select><label class="chk"><input id="hd-ok" type="checkbox"${hds.ok?' checked':''}> Chỉ hóa đơn hợp lệ</label><label class="chk"><input id="hd-z" type="checkbox"${hds.z?' checked':''}> Chỉ đơn 0 đồng</label>${n?'<button class="btn ghost" data-hd="clr" type="button">Xóa lọc</button>':''}</div>`:''}<div class="dh-tabs" id="dh-tabs">${HD_TAB.map(([k,n])=>`<button class="${vhs.f['vh-hd']===k?'on':''}" data-hd="tab" data-v="${k}" type="button" aria-pressed="${vhs.f['vh-hd']===k}">${n} <b>${A.filter(s=>s.hd.st===k).length}</b></button>`).join('')}</div><div id="hd-body">${hdBody()}</div></div>${hdSide()}`);
+}
+function hdPh(L){
+  let ok=0;const bad=[];
+  for(const s of L){const h=s.hd;if(h.st!=='moi'&&h.st!=='loi')continue;const e=hdErr(h.b);
+    if(e){Object.assign(h,{st:'loi',why:e});h.log.push([Date.now(),'Phát hành thất bại: '+e,ME]);bad.push(s.ref);continue;}
+    Object.assign(h,{st:'ph',so:hdNo(),kh:HD_KH,pts:Date.now(),by:ME,why:''});h.log.push([h.pts,`Đã phát hành hóa đơn ${HD_KH} số ${h.so}${h.b.em?', gửi email '+h.b.em:''}`,ME]);vhLog(s,`Phát hành HĐĐT ${HD_KH}-${h.so}`,'in');ok++;}
+  for(const s of L)hds.pick.delete(s.code);
+  toast(bad.length?`${ok?`Đã phát hành ${ok} hóa đơn. `:''}${bad.length} đơn thất bại (${bad.slice(0,3).join(', ')}${bad.length>3?'…':''}), xem thẻ Phát hành thất bại.`:`Đã phát hành ${ok} hóa đơn.`);
+}
+document.addEventListener('click',e=>{
+  if(view!=='vh-hd')return;const b=e.target.closest('[data-hd]');if(!b||b.disabled)return;const a=b.dataset.hd,v=b.dataset.v,s=vhGet(v)||vhGet(hds.sel);
+  const keep=()=>{if(s&&hds.sel===s.code&&hds.f)s.hd.b=Object.assign({},hds.f);};
+  if(a==='tab'){vhs.f['vh-hd']=v;vhs.page=1;hds.pick.clear();return renderVh();}
+  if(a==='adv'){hds.adv=!hds.adv;return renderVh();}
+  if(a==='clr'){Object.assign(hds,{d1:'',d2:'',ch:'',shop:'',st:'',ok:false,z:false});vhs.page=1;hds.pick.clear();return renderVh();}
+  if(a==='xls')return toast(`Bản thật: tải ${hdList().length} dòng đang lọc ở thẻ ${HD_TAB.find(x=>x[0]===vhs.f['vh-hd'])[1]} ra file Excel.`);
+  if(a==='cfg')return toast('Màn Thiết lập tạo hóa đơn để trống, cấu hình sau.');
+  if(a==='open'){if(hds.sel!==v){hds.sel=v;hds.f=null;hds.mode='';hds.ld='';hds.note='';}return renderVh();}
+  if(a==='close'){hds.sel=null;hds.f=null;hds.mode='';return renderVh();}
+  if(a==='unpick'){hds.pick.clear();return renderVh();}
+  if(a==='phN'){const L=hdList().filter(x=>hds.pick.has(x.code)),o=vhGet(hds.sel);if(o&&hds.f&&L.includes(o))o.hd.b=Object.assign({},hds.f);hdPh(L);if(o&&o.hd.st==='ph')hds.f=null;return renderVh();}
+  if(!s)return;
+  if(a==='ph'){keep();hdPh([s]);if(s.hd.st==='ph'&&hds.sel===s.code)hds.f=null;return renderVh();}
+  if(a==='save'){keep();s.hd.log.push([Date.now(),'Sửa thông tin người mua',ME]);toast('Đã lưu thông tin người mua.');return renderVh();}
+  if(a==='huy'){if(hds.sel!==s.code){hds.sel=s.code;hds.f=null;}hds.mode='huy';hds.ld='';hds.note='';return renderVh();}
+  if(a==='mode'){hds.mode=v;hds.ld='';return renderVh();}
+  if(a==='ld'){hds.ld=v;return renderVh();}
+  if(a==='loai'){hds.f.loai=v;if(v==='Cá nhân')hds.f.mst='';return renderVh();}
+  if(a==='huyOk'){if(hds.ld===HD_LD[3]&&!hds.note.trim())return toast('Ghi rõ lí do ở ô Ghi chú.');const w=hds.ld===HD_LD[3]?hds.note.trim():hds.ld+(hds.note.trim()?'. '+hds.note.trim():'');keep();Object.assign(s.hd,{st:'huy',why:w});s.hd.log.push([Date.now(),'Hủy dòng hóa đơn: '+w,ME]);hds.pick.delete(s.code);hds.mode='';hds.sel=null;toast(`Đã hủy dòng hóa đơn ${s.ref}.`);return renderVh();}
+  if(a==='back'){Object.assign(s.hd,{st:'moi',why:''});s.hd.log.push([Date.now(),'Khôi phục về Mới',ME]);toast(`${s.ref} về lại thẻ Mới.`);return renderVh();}
+  if(a==='pdf')return toast(`Bản thật: mở file PDF hóa đơn ${s.hd.kh}-${s.hd.so} từ phần mềm HĐĐT.`);
+  if(a==='mail')return s.hd.b.em?(s.hd.log.push([Date.now(),'Gửi lại email '+s.hd.b.em,ME]),toast('Đã gửi lại hóa đơn tới '+s.hd.b.em+'.'),renderVh()):toast('Đơn này chưa có email người mua.');
+});
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{
+  if(view!=='vh-hd')return;const el=e.target,d=el.dataset||{};
+  if(d.hdf&&hds.f){hds.f[d.hdf]=el.value;return;}
+  if(el.id==='hd-note'){hds.note=el.value;return;}
+  if(el.id==='hd-q'&&ev==='input'){hds.q=el.value;vhs.page=1;hds.pick.clear();return renderVh();}
+  if(ev!=='change')return;
+  if(el.id==='hd-k'){hds.k=el.value;return renderVh();}
+  if(['hd-ch','hd-shop','hd-st','hd-dk','hd-d1','hd-d2','hd-ok','hd-z'].includes(el.id)){const k=el.id.slice(3);hds[k]=el.type==='checkbox'?el.checked:el.value;vhs.page=1;hds.pick.clear();return renderVh();}
+  if(d.hdc){const l=dhPage(hdList());if(d.hdc==='*')l.forEach(s=>el.checked?hds.pick.add(s.code):hds.pick.delete(s.code));else el.checked?hds.pick.add(d.hdc):hds.pick.delete(d.hdc);return renderVh();}
+});
+
+/* ===== Chi tiết đơn (trang riêng, theo mẫu): bấm mã đơn trong Đơn hàng =====
+   Sửa đơn (cây bút): nháp và đơn đã xác nhận chưa có vận đơn thì mở lại trang Tạo đơn để sửa toàn bộ.
+   Có vận đơn, hãng chưa lấy hàng: sửa người nhận, SĐT, địa chỉ, COD, ghi chú; bản thật gửi cập nhật sang hãng qua API.
+   Hãng đã lấy hàng, đơn sàn, đơn đã kết thúc: chỉ sửa ghi chú nội bộ (đổi địa chỉ, COD lúc đang giao dùng Yêu cầu giao tiếp). */
+let dhE=null;
+const DH_PEN='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const dhEk=r=>r.x||r.o?'full':r.m?'':r.s&&r.s.st==='xuat'&&!MK[r.ch]?'ship':'note';
+const dhPx=(r,l,i)=>l.p!=null?l.p:r.x&&r.x.d.lines[i]?(+r.x.d.lines[i].price||0)-(+r.x.d.lines[i].disc||0):(dhSp(l)||{}).p||0;
+function dhSteps(r){
+  const S=[['nhap','Đơn nháp'],['xn','Đã xác nhận'],['giao','Đang giao'],['ok','Thành công'],['huy','Hủy'],['hoan','Hoàn']],g=r.g;
+  const cur={nhap:0,xn:1,giao:2,tb:2,dh:2,scx:2,ok:3,huy:4,hoan:5}[g];
+  return `<ol class="dd-st">${S.map(([k,n],i)=>{const lb=i===2&&g==='tb'?'Giao thất bại':i===2&&g==='dh'?'Đang hoàn':i===2&&g==='scx'?'Hoàn tất khiếu nại':n,done=cur<4?i<cur:cur===5?i<3:i<2&&!r.m,on=i===cur;
+    return `<li class="${done?'ok':''}${on?' on':''}${on&&(g==='tb'||g==='huy')?' bad':''}"${on?' aria-current="step"':''}><span>${done?'✓':i+1}</span>${lb}</li>`;}).join('')}</ol>`;
+}
+function dhDetail(r){
+  const s=r.s,o=r.o||(s&&orders.find(x=>x.id===s.ref))||null,x=(s&&s.x)||(o&&o.x)||(r.x&&r.x.d)||{},wh=(s&&s.wh)||(o&&o.wh),m=r.m||(s&&MK[s.ch]&&mkOrders.find(y=>y.id===s.ref))||null,san=!!MK[r.ch],k=dhEk(r),E=dhE&&dhE.id===r.id?dhE.f:null;
+  const card=(t,b,c)=>`<section class="dd-c${c?' '+c:''}"><h2>${t}</h2>${b}</section>`,kv=R=>`<dl class="kv">${R.filter(q=>q[1]!==''&&q[1]!=null).map(q=>`<dt>${q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl>`;
+  const inp=(f,n,t)=>`<div class="of-fl"><label for="dhe-${f}">${n}</label><input id="dhe-${f}" data-dhe="${f}" type="${t||'text'}" value="${esc(E[f])}" autocomplete="off"></div>`;
+  const ship=r.m?+r.m.ship||0:(s||o||{}).ship!=null?(s||o).ship:+x.ship||0,disc=(o||s||{}).disc||+x.disc||0,pre=(o&&o.pre)||0,cod=s?s.cod:o?o.cod:null;
+  const L=r.lines.map((l,i)=>({n:l.n,q:+l.q,p:dhPx(r,l,i),nt:l.nt,k:dhSku(l)})),sub=L.reduce((t,l)=>t+l.p*l.q,0);const dc=r.m?(r.m.vShop||0)+(r.m.vSan||0):disc||Math.max(0,sub+ship-r.tot); /* đơn sàn: phần chênh là voucher, giảm giá của sàn hoặc shop */
+  const pill=s?vhPill(s):`<span class="pill ${DH_ST[r.g][1]}">${DH_ST[r.g][0]}</span>`;
+  const note=s?s.note||'':(o&&o.note)||x.note||'';
+  /* đầu trang */
+  let h=`<div class="dd-h"><button class="btn ghost" data-vh="dhClose" type="button" aria-label="Quay lại danh sách">←</button><div><div class="dd-bc"><span>Quản lí đơn hàng /</span> <b>${esc(r.id)}</b></div><div class="dd-sub">${pill}<span class="note">Nguồn:</span><span class="tg">${dhSrc(r.ch)}</span><span class="note">${mkFmt(r.ts)} · ${esc(r.by)}</span></div></div></div>`;
+  h+=`<div class="vh-acts dd-acts">${k?`<button class="btn${E?' primary':''}" data-vh="dhEdit" data-v="${esc(r.id)}" type="button"${E?' disabled':''}>${DH_PEN} Sửa đơn</button>`:''}<button class="btn" data-vh="print1" data-v="${s?esc(s.code):''}" type="button"${s?'':' disabled title="Chưa có vận đơn"'}>In phiếu đơn</button>${r.m||san?'':`<button class="btn" data-vh="dhSend" data-v="${esc(r.id)}" type="button">Gửi xác nhận cho khách</button>`}${r.m?'':`<button class="btn" data-vh="dhCopy" data-v="${esc(r.id)}" type="button">Sao chép đơn</button>`}${s?'':!r.x&&o&&!o.code?`<button class="btn" data-vh="goShip" data-v="${esc(o.id)}" type="button">Chọn hãng, tạo vận đơn</button>`:''}</div>${dhSteps(r)}`;
+  if(E)h+=`<div class="flag dd-ef">${k==='ship'?`Hãng chưa lấy hàng: sửa được người nhận, SĐT, địa chỉ, COD, ghi chú. Lưu xong hệ thống gửi cập nhật sang ${esc(s.car)}${viaT(s)}.`:san?`Đơn ${MK[r.ch].n}: người nhận, địa chỉ, COD phải sửa trên ${MK[r.ch].n}. Ở đây chỉ sửa ghi chú nội bộ.`:['dang_giao','that_bai','giao_lai'].includes(s.st)?'Hãng đã lấy hàng: chỉ sửa ghi chú. Đổi địa chỉ, SĐT, COD thì dùng Yêu cầu giao tiếp ở Xử lí đơn hàng giao.':'Đơn đã kết thúc: chỉ sửa ghi chú nội bộ.'}<span class="vh-acts"><button class="btn primary" data-vh="dhEdOk" type="button">Lưu</button><button class="btn ghost" data-vh="dhEdX" type="button">Hủy sửa</button></span></div>`;
+  /* khách + vận đơn */
+  const kh=E&&k==='ship'?inp('name','Tên khách hàng')+inp('phone','Số điện thoại','tel')+inp('addr','Địa chỉ')+inp('note','Ghi chú'):kv([['Tên khách hàng',esc(r.name)],['Số điện thoại',esc(r.phone)],['Địa chỉ',esc(r.addr)||'<span class="note">Chưa có</span>'],['Ghi chú',E?'':note?`<span class="tg">${esc(note)}</span>`:'']])+(E?inp('note','Ghi chú nội bộ'):'');
+  const vd=s?kv([['Đơn vị vận chuyển',(s.via==='as'?`<img src="${LG_AS}" alt="Allship" width="58" height="11"> / `:'')+esc(s.car)+viaT(s)],['Mã vận đơn',`<span class="code">${esc(s.code)}</span>`],['Địa chỉ giao hàng',esc(s.addr)],['Tiền thu hộ COD',E&&k==='ship'?'':money(s.cod)],['Kho xuất',wh?esc(whOf(wh).name):''],['Đóng gói',x.kt?esc(x.kt):''],['Khai giá',x.decl?money(x.decl):''],['Bên trả phí',x.kt?DH_PB[x.ptp?1:0][1]:''],['In bill',s.prints?s.prints+' lần':'Chưa in']])+(E&&k==='ship'?inp('cod','Tiền thu hộ COD (đ)','number'):''):o&&!r.x?kv([['Đơn vị vận chuyển',o.carrier?esc(o.carrier)+viaT(o)+' · chưa đẩy':'Chưa chọn hãng'],['Mã vận đơn','Chưa tạo vận đơn'],['Tiền thu hộ COD',money(o.cod)],['Kho xuất',o.wh?esc(whOf(o.wh).name):''],['Đóng gói',x.kt?esc(x.kt):'']]):r.m?kv([['Đơn vị vận chuyển',esc(r.m.carrier||'')],['Trạng thái trên sàn',esc(r.m.reason||'Đã hủy')]]):'<p class="note">Đơn nháp, chưa tạo vận đơn.</p>';
+  h+=`<div class="dd-g2">${card('Thông tin khách hàng',kh)}${card('Thông tin vận đơn',vd)}</div>`;
+  /* sản phẩm */
+  h+=card('Sản phẩm',`<div class="dd-tw"><table class="dd-t"><thead><tr><th>Sản phẩm</th><th>SKU</th><th class="num">SL</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l.n)}${l.nt?`<small>${esc(l.nt)}</small>`:''}</td><td>${l.k?`<span class="code">${esc(l.k)}</span>`:'<span class="note">-</span>'}</td><td class="num">${l.q}</td><td class="num">${money(l.p)}</td><td class="num">${money(l.p*l.q)}</td></tr>`).join('')}</tbody></table></div><dl class="dd-sum"><dt>Tiền hàng</dt><dd>${money(sub)}</dd>${dc?`<dt>Giảm giá</dt><dd>−${money(dc)}</dd>`:''}<dt>Phí vận chuyển</dt><dd>${money(ship)}</dd><dt class="dd-tot">Tổng tiền</dt><dd class="dd-tot">${money(r.tot)}</dd>${pre?`<dt>Đã trả trước</dt><dd>${money(pre)}</dd>`:''}${cod!=null?`<dt>Tiền cần thu (thu hộ)</dt><dd>${money(cod)}</dd>`:''}</dl>`,'dd-sp');
+  /* thanh toán, hóa đơn, ghi chú */
+  const done=s&&['da_giao','giao_1p'].includes(s.st),end=['huy','hoan','scx'].includes(r.g);
+  const tt=x.tt||(m?m.pay:'')||(cod?'Thanh toán khi nhận hàng (COD)':'Chuyển khoản, trả trước');
+  const tst=r.x?'Chưa có':cod===0?['Đã thanh toán','ok']:done?['Đã thu hộ, chờ đối soát','ok']:end?['Không thu','']:['Chưa thu','doing'];
+  const pay=kv([['Hình thức',esc(tt)],['Trạng thái',Array.isArray(tst)?`<span class="pill ${tst[1]}">${tst[0]}</span>`:tst],['Đã thanh toán',money(done?r.tot:end||r.m?0:Math.max(0,r.tot-(cod||0)))],['Tiền cần thu (thu hộ)',cod!=null?`<b>${money(done?0:cod)}</b>`:'']]);
+  const hb=s&&s.hd?s.hd.b:null,iv=DH_IV.filter(q=>x[q[0]]).map(q=>q[1]+esc(x[q[0]])).join('<br>');
+  const hd=plan==='cao'&&s&&s.hd?kv([['Trạng thái',`<span class="pill ${{moi:'doing',ph:'ok',loi:'new',huy:''}[s.hd.st]}">${{moi:'Chờ phát hành',ph:'Đã phát hành',loi:'Phát hành thất bại',huy:'Đã hủy'}[s.hd.st]}</span>`],['Số hóa đơn',s.hd.so?s.hd.kh+'-'+s.hd.so:''],[hb.loai==='Doanh nghiệp'?'Công ty':'Tên người mua',esc(hb.ten)||'Người mua không lấy hóa đơn'],['MST',esc(hb.mst)]])+`<div class="vh-acts"><button class="btn" data-vh="hdGo" data-v="${esc(s.code)}" type="button">Mở ở Xử lí HĐĐT</button></div>`:iv?`<p class="dd-iv">${iv}</p>`:'<p class="note">Khách không lấy hóa đơn.</p>';
+  const gc=kv([['Ghi chú',esc(note)||'<span class="note">Không có</span>'],['Nguồn',dhSrc(r.ch)+(m&&s?'':'')],['Nhân viên tạo',esc(r.by)],['Loại đơn',x.b2b?'B2B'+(x.kh?' · '+esc(x.kh):''):''],['Mã tham chiếu',esc(x.mtc||'')],['Mã xuất kho',esc(x.ma||'')]]);
+  h+=`<div class="dd-g3">${card('Thanh toán',pay)}${card('Hóa đơn',hd)}${card('Ghi chú và nguồn',gc)}</div>`;
+  /* lịch sử + khiếu nại + kho */
+  const kien=s&&vhShips.find(y=>y.code===s.code+'-H');
+  const ex=(s?scBox(s):'')+(s&&plan==='cao'?card('Kho và CSKH',kv([['Video đóng gói',vhVb(s.vid)||'Chưa có'],['Video khui hàng',s.vid2?vhVb(s.vid2):'']])+`<dl class="kv">${vhKqD(s)}</dl>`):'')+(kien?card('Kiện hoàn về',kv([['Mã kiện',`<span class="code">${esc(kien.code)}</span>`],['Hàng',vhGoods(kien)],['Trạng thái',vhPill(kien)]])):'');
+  h+=`<div class="dd-g2">${card('Lịch sử đơn',s?`<div class="hist">${vhHist(s)}</div>`:m?`<p>${esc(m.reason||'')}</p>`:`<p class="note">Tạo lúc ${mkFmt(r.ts)} bởi ${esc(r.by)}. Chưa có vận đơn.</p>`)}<div class="dd-col">${ex||card('Khiếu nại','<p class="note">Chưa có vận đơn nên chưa khiếu nại được.</p>')}</div></div>`;
+  return `<div class="dh dd">${h}</div>`;
+}
+function dhEdOpen(r){
+  if(r.x){dhMan={kind:'man',ch:r.x.ch,d:dhClone(r.x.d),nid:r.id};return;}
+  if(r.o&&r.o.x&&r.o.x.src){const o=r.o,d=Object.assign({},o.x.src,{adr:Object.assign({},o.x.src.adr),lines:o.x.src.lines.map(l=>Object.assign({},l)),car:o.cid?{c:o.cid,s:o.sid,v:o.via}:null});dhMan={kind:'man',ch:o.ch,d,eid:o.id};return;}
+  if(r.o){const c=dhCopy(r),o=r.o;if(o.cid)c.d.car={c:o.cid,s:o.sid,v:o.via};Object.assign(c.d,{name:o.name,phone:o.phone,ship:o.shipA?'':o.ship,disc:o.disc||0,pre:o.pre||0,coupon:o.coupon||''});if(o.x){c.d.ma=o.x.ma||'';c.d.mtc=o.x.mtc||'';}dhMan=Object.assign(c,{ch:o.ch,eid:o.id});return;}
+  const s=r.s;vhs.sel['vh-don']=r.id;dhE={id:r.id,k:dhEk(r),f:{name:s.name,phone:s.phone,addr:s.addr,note:s.note||'',cod:String(s.cod)}};
+}
+function dhEdSave(){
+  const r=dhRows().find(x=>x.id===dhE.id),s=r&&r.s;if(!s){dhE=null;return renderVh();}
+  const f=dhE.f,ch=[];
+  if(dhE.k==='ship'){
+    if(!f.name.trim())return toast('Nhập tên khách hàng.');if(vhNum(f.phone).length!==10)return toast('Số điện thoại phải đủ 10 số.');if(!addrDone(parseAddr(f.addr)))return toast('Địa chỉ cần đủ số nhà, phường/xã, quận/huyện, tỉnh/thành.');
+    const c=Number(f.cod);if(f.cod===''||!Number.isInteger(c)||c<0)return toast('COD phải là số tiền không âm.');
+    if(f.name.trim()!==s.name)ch.push('tên khách');if(f.phone.trim()!==s.phone)ch.push('SĐT');if(f.addr.trim()!==s.addr)ch.push('địa chỉ');if(c!==s.cod)ch.push(`COD ${money(s.cod)} → ${money(c)}`);
+    s.tot=Math.max(0,s.tot+c-s.cod);Object.assign(s,{name:f.name.trim(),phone:f.phone.trim(),addr:f.addr.trim(),cod:c});if(ch.includes('địa chỉ'))s.adr=parseAddr(s.addr);}
+  if(f.note.trim()!==(s.note||''))ch.push('ghi chú');s.note=f.note.trim();
+  const lo=orders.find(y=>y.id===s.ref);if(lo)Object.assign(lo,{name:s.name,phone:s.phone,addr:s.addr,adr:s.adr||lo.adr,cod:s.cod,note:s.note});
+  dhE=null;if(!ch.length){toast('Không có gì thay đổi.');return renderVh();}
+  s.log.push([Date.now(),'Sửa đơn: '+ch.join(', '),'ed',ME]);
+  if(ch.some(c=>c!=='ghi chú')&&s.code)s.log.push([Date.now(),`Đã gửi cập nhật sang ${s.car}${viaT(s)}`,'ed','Hệ thống']);
+  toast(`Đã lưu ${r.id}: ${ch.join(', ')}.`);return renderVh();
+}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.dhe;if(k&&dhE)dhE.f[k]=e.target.value;});
+
+/* ===== Khách hàng: tạo ở mục Khách hàng hoặc ngay trong đơn B2B, dùng chung danh sách DH_KH ===== */
+let khQ='',kh=null; /* kh: khung tạo, sửa khách đang mở */
+const khN=ma=>{vhSync();return new Set([...orders,...vhShips].filter(o=>o.x&&o.x.b2b&&o.x.kh===ma).map(o=>o.ref||o.id)).size;};
+const khRows=()=>dhKhF(khQ).map(c=>`<tr><td><button class="linkbtn" data-khe="${esc(c.ma)}" type="button">${esc(c.ma)}</button></td><td>${esc(c.n)}<small>Người nhận: ${esc(c.ng)}</small></td><td>${esc(c.phone)}${c.email?`<small>${esc(c.email)}</small>`:''}</td><td>${c.adr.map(x=>`<div>${x.n?`<b>${esc(x.n)}:</b> `:''}${esc(addrText(x.a))}</div>`).join('')}</td><td>${c.iv.ivTen?`${esc(c.iv.ivTen)}${c.iv.ivMst?`<small>MST ${esc(c.iv.ivMst)}</small>`:''}`:'<span class="note">Chưa có</span>'}</td><td class="num">${khN(c.ma)}</td><td>${mkFmt(c.ts)}<small>${esc(c.by)}</small></td><td><button class="btn" data-khe="${esc(c.ma)}" type="button">Sửa</button></td></tr>`).join('')||`<tr><td colspan="8"><div class="empty">Không có khách nào khớp.</div></td></tr>`;
+function renderKh(){
+  $('#main').innerHTML=`<div class="dh"><div class="dh-h"><h1>Khách hàng</h1><div class="vh-acts"><button class="btn primary" data-khe="" type="button">＋ Tạo khách hàng</button></div></div><div class="vh-frow"><input id="kh-q" type="text" value="${esc(khQ)}" placeholder="Tìm theo mã khách hàng, tên, SĐT" aria-label="Tìm khách hàng" autocomplete="off"></div><div class="dh-tbl kh-tbl"><table><thead><tr><th>Mã KH</th><th>Khách hàng</th><th>SĐT, email</th><th>Địa chỉ nhận hàng</th><th>Xuất hóa đơn</th><th>Đơn B2B</th><th>Ngày tạo</th><th></th></tr></thead><tbody id="kh-b">${khRows()}</tbody></table></div></div>`;
+  renderNav();
+}
+const khNew=()=>({n:'',a:{p:'',d:'',w:'',s:''}});
+const khMa=()=>'KH'+String(Math.max(0,...DH_KH.map(c=>+(/^KH([0-9]+)$/.exec(c.ma)||[0,0])[1]))+1).padStart(3,'0');
+function khOpen(ma,pre,done){
+  const c=DH_KH.find(x=>x.ma===ma),f=c?Object.assign({},c,{adr:c.adr.map(x=>({n:x.n,a:Object.assign({},x.a)})),iv:Object.assign({},c.iv)}):Object.assign({ma:khMa(),n:'',ng:'',phone:'',email:'',note:'',adr:[khNew()],iv:{}},pre);
+  kh={c,f,done,hd:!!f.iv.ivTen,back:document.activeElement};
+  const m=document.createElement('div');m.id='kh-modal';m.className='lbl-back';document.body.appendChild(m);$('#app').inert=true;khDraw('kf-n');
+}
+function khShut(){const m=$('#kh-modal'),b=kh&&kh.back;if(m)m.remove();kh=null;$('#app').inert=false;if(b&&b.isConnected)b.focus({preventScroll:true});}
+const khF=(k,n,v,o)=>`<div class="of-fl"><label for="kf-${k}">${n}</label><input id="kf-${k}" data-kf="${k}" type="text" value="${esc(v||'')}" autocomplete="off" ${o||''}></div>`;
+function khAdr(x,i){
+  const a=x.a,two=a.lv===2,P=ADMIN.find(y=>y.n===a.p),D=P&&P.d.find(y=>y.n===a.d),W=two?(ADM2[a.p]||[]):D?D.w:[],N=' địa chỉ '+(i+1);
+  const sl=(k,n,L,off)=>`<select id="ka-${i}${k}" data-ka="${i}.${k}" aria-label="${n+N}"${off?' disabled':''}><option value="">${n}</option>${L.map(([v,t])=>`<option value="${esc(v)}"${v===a[k]?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  return `<div class="kh-a"><div class="kh-a1"><input id="ka-${i}n" data-ka="${i}.n" type="text" value="${esc(x.n)}" placeholder="Tên gọi, VD: Cửa hàng Quận 1" aria-label="Tên gọi${N}" autocomplete="off"><div class="dh-lv">${[2,3].map(n=>`<button class="${two===(n===2)?'on':''}" data-kb="lv" data-v="${i}.${n}" type="button" aria-pressed="${two===(n===2)}">${n} cấp</button>`).join('')}</div>${kh.f.adr.length>1?`<button class="iconx" data-kb="del" data-v="${i}" type="button" aria-label="Xóa${N}">✕</button>`:''}</div><input id="ka-${i}s" data-ka="${i}.s" type="text" value="${esc(a.s)}" placeholder="Số nhà, tên đường. Dán cả địa chỉ vào đây để tự tách" aria-label="Số nhà, tên đường${N}" autocomplete="off"><div class="kh-a3${two?' two':''}">${sl('p','Tỉnh / Thành phố',ADMIN.map(y=>[y.n,provN(y.n,a.lv)]))}${two?'':sl('d','Quận / Huyện',P?P.d.map(y=>[y.n,y.n]):[],!P)}${sl('w','Phường / Xã',W.map(y=>[y,wardLabel(y)]),!W.length)}</div></div>`;
+}
+function khDraw(fid){
+  const f=kh.f,iv=f.iv,m=$('#kh-modal'),l=m.querySelector('.cs-l'),top=l?l.scrollTop:0;
+  m.innerHTML=`<div class="lbl-wrap cs kh" role="dialog" aria-modal="true" aria-label="${kh.c?'Sửa khách hàng':'Tạo khách hàng'}"><div class="cs-h"><b>${kh.c?'Sửa khách hàng '+esc(f.ma):'Tạo khách hàng'}</b><button class="iconx" data-kb="no" type="button" aria-label="Đóng">✕</button></div><div class="cs-l of-box">
+<div class="kh-g">${khF('n',dhRq+'Tên khách hàng',f.n,'placeholder="Tên cửa hàng, công ty hoặc tên khách"')}${khF('ma',dhRq+'Mã khách hàng',f.ma,kh.c?'readonly':'')}${khF('ng','Người nhận hàng',f.ng,'placeholder="Để trống thì lấy tên khách hàng"')}${khF('phone',dhRq+'Số điện thoại',f.phone,'inputmode="tel"')}${khF('note','Ghi chú giao hàng',f.note)}${khF('email','Email',f.email,'inputmode="email"')}</div>
+<div class="kh-t"><b>${dhRq}Địa chỉ nhận hàng</b><button class="of-link" data-kb="add" type="button">＋ Thêm địa chỉ</button></div>${f.adr.map(khAdr).join('')}
+<div class="kh-t"><b>Thông tin xuất hóa đơn</b><button class="of-link" data-kb="hd" type="button" aria-expanded="${kh.hd}">${kh.hd?'Thu gọn':'Nhập thông tin'}</button></div>${kh.hd?`<div class="kh-g">${khF('ivTen','Tên đơn vị',iv.ivTen)}${khF('ivMst','MST',iv.ivMst,'inputmode="numeric"')}${khF('ivDc','Địa chỉ',iv.ivDc)}${khF('ivErp','Mã ERP',iv.ivErp)}${khF('ivNh','Tên ngân hàng',iv.ivNh)}${khF('ivTk','Số tài khoản ngân hàng',iv.ivTk,'inputmode="numeric"')}</div>`:''}
+</div><div class="cs-f"><span id="kh-err" class="c-warn" role="alert"></span><div class="cs-b"><button class="btn" data-kb="no" type="button">Hủy</button><button class="btn primary" data-kb="ok" type="button">${kh.c?'Lưu':kh.done?'Tạo khách và dùng cho đơn':'Tạo khách'}</button></div></div></div>`;
+  m.querySelector('.cs-l').scrollTop=top;const e=fid&&document.getElementById(fid);if(e)e.focus();
+}
+function khSave(){
+  const f=kh.f,t=k=>String(f[k]||'').trim(),ph=vhNum(f.phone).replace(/^84/,'0'),ma=t('ma').toUpperCase(),ot=DH_KH.filter(c=>c!==kh.c),s=ot.find(c=>c.phone===ph),bad=f.adr.findIndex(x=>!addrDone(x.a)),mst=String(f.iv.ivMst||'').trim();
+  const er=(m,id)=>{if(id==='kf-ivMst'&&!kh.hd){kh.hd=true;khDraw();}$('#kh-err').textContent=m;const e=document.getElementById(id);if(e)e.focus();};
+  if(!t('n'))return er('Nhập tên khách hàng.','kf-n');
+  if(!/^[A-Z0-9_-]+$/.test(ma))return er('Mã khách hàng chỉ gồm chữ không dấu và số.','kf-ma');
+  if(ot.some(c=>c.ma===ma))return er(`Mã ${ma} đã có khách khác dùng.`,'kf-ma');
+  if(!/^0[0-9]{9}$/.test(ph))return er('SĐT phải đủ 10 số.','kf-phone');
+  if(s)return er(`SĐT này đã là khách ${s.ma}, ${s.n}.`,'kf-phone');
+  if(bad>=0){const a=f.adr[bad].a;return er(`Địa chỉ ${bad+1} chưa đủ: cần số nhà, tỉnh, ${a.lv===2?'':'quận, '}phường.`,`ka-${bad}${!String(a.s).trim()?'s':!a.p?'p':a.lv!==2&&!a.d?'d':'w'}`);}
+  if(mst&&!/^[0-9]{10}(-?[0-9]{3})?$/.test(mst))return er('MST phải có 10 hoặc 13 số.','kf-ivMst');
+  const v={ma,n:t('n'),ng:t('ng')||t('n'),phone:ph,email:t('email'),note:t('note'),adr:f.adr,iv:f.iv},done=kh.done;let c=kh.c;
+  if(c)Object.assign(c,v);else{c=Object.assign(v,{ts:Date.now(),by:ME});DH_KH.unshift(c);khQ='';}
+  toast(kh.c?`Đã lưu khách ${ma}.`:`Đã tạo khách ${ma}, có trong mục Khách hàng.`);khShut();
+  if(done)done(c);else if(view==='pg'&&pgId==='customers')renderKh();
+}
+/* Tạo khách ngay trong đơn B2B: lấy sẵn những gì đã gõ trên đơn, tạo xong thì chọn luôn khách đó */
+function khFromDon(){
+  const d=dhMan.d,q=($('#dh-kh')||{value:''}).value.trim(),num=/^[0-9 .+-]+$/.test(q),own=!DH_KH.some(c=>c.phone===vhNum(d.phone)),p=own?{n:d.name||'',ng:d.name||'',phone:d.phone||'',email:d.email||'',note:d.note||'',adr:[{n:'',a:Object.assign({},d.adr)}],iv:Object.fromEntries(DH_IV.filter(([k])=>d[k]).map(([k])=>[k,d[k]]))}:{};
+  if(q)if(num)p.phone=q;else if(!/^kh[0-9]*$/i.test(q))p.n=q;
+  khOpen('',p,c=>{if(dhMan&&dhMan.d===d){d.note='';dhKhSet(c);}});
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-khe]');if(o)return khOpen(o.dataset.khe);
+  const b=e.target.closest('[data-kb]');if(!b||!kh)return;const a=b.dataset.kb,[i,n]=(b.dataset.v||'').split('.'),A=kh.f.adr;
+  if(a==='no')return khShut();if(a==='ok')return khSave();
+  if(a==='add'){A.push(khNew());return khDraw(`ka-${A.length-1}n`);}
+  if(a==='del'){A.splice(+i,1);return khDraw('ka-0n');}
+  if(a==='hd'){kh.hd=!kh.hd;return khDraw(kh.hd?'kf-ivTen':'');}
+  if(a==='lv'){const x=A[+i];if((x.a.lv===2)!==(n==='2'))x.a=Object.assign({},x.a,{d:'',w:'',lv:+n});return khDraw(`ka-${i}p`);}
+});
+document.addEventListener('input',e=>{
+  const el=e.target,d=el.dataset;if(el.id==='kh-q'){khQ=el.value;$('#kh-b').innerHTML=khRows();return;}
+  if(!kh||el.tagName==='SELECT')return;$('#kh-err').textContent='';
+  if(d.kf)(d.kf.startsWith('iv')?kh.f.iv:kh.f)[d.kf]=el.value;
+  else if(d.ka){const [i,k]=d.ka.split('.'),x=kh.f.adr[+i];if(k==='n')x.n=el.value;else x.a.s=el.value;}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!kh||!el.dataset.ka||el.tagName!=='SELECT')return;const [i,k]=el.dataset.ka.split('.'),a=kh.f.adr[+i].a;
+  a[k]=el.value;if(k==='p'){a.d='';a.w='';}if(k==='d')a.w='';khDraw(el.id);
+});
+document.addEventListener('paste',e=>{
+  const el=e.target;if(!kh||!el.dataset||!/[.]s$/.test(el.dataset.ka||''))return;
+  setTimeout(()=>{if(!kh||!el.isConnected)return;const x=kh.f.adr[parseInt(el.dataset.ka)],r=x.a.lv===2?parse2(el.value):parseAddr(el.value);if(!r.p)return;if(!r.s)r.s=el.value;x.a=r;khDraw(el.id);},0);
+});
+document.addEventListener('keydown',e=>{if(kh&&e.key==='Escape'&&!e.isComposing){e.stopPropagation();khShut();}},true);
 
 /* ===== Gói cao: Xử lí hàng xuất ===== */
 function vhSteps(names,at,to){to=to||at;return `<ol class="vh-steps">${names.map((n,i)=>`<li class="${i<at?'done':i<=to?'now':''}"${i===at?' aria-current="step"':''}><i>${i<at?'✓':i+1}</i>${n}</li>`).join('')}</ol>`;}
@@ -2186,8 +2626,8 @@ const vhKqN=s=>s.kqx==='hoan'?'Đồng ý chuyển hoàn':s.kqx==='giao'?'Yêu c
 /* Thanh hiệu quả. Đếm theo đơn, mỗi đơn một kết quả mới nhất.
    s.gtn: đơn đã từng yêu cầu giao tiếp. Khách nhận: ok. Lại thất bại hoặc bị hoàn: bad. Đã đồng ý chuyển hoàn (kqx 'hoan'): không đưa vào thanh.
    s.kn: đơn đã từng khiếu nại ('cho' | 'ok' | 'bad'). Đang 'cho' mà khách nhận được thì ok, giao tiếp lại hỏng thì bad. */
-const vhGtR=s=>!s.gtn||s.kqx==='hoan'?'':vhSai(s)?'bad':vhDung(s)?'ok':'cho';
-const vhKnR=s=>s.kqx==='hoan'?'':s.kn!=='cho'?s.kn||'':['da_giao','giao_1p'].includes(s.st)?'ok':s.clm||(s.kqx==='giao'&&!vhSai(s))?'cho':'bad';
+const vhGtR=s=>!s.gtn||s.st==='sc_end'||s.kqx==='hoan'?'':vhSai(s)?'bad':vhDung(s)?'ok':'cho';
+const vhKnR=s=>s.kqx==='hoan'||s.st==='sc_end'?'':s.kn!=='cho'?s.kn||'':['da_giao','giao_1p'].includes(s.st)?'ok':s.clm||(s.kqx==='giao'&&!vhSai(s))?'cho':'bad';
 function vhGtN(s){const k=vhKnR(s);if(k)s.kn=k==='bad'?'bad':'cho';s.gtn=1;}
 const VH_NV=['Ngọc Mai (CSKH)','Đức Anh (CSKH)',...new Set(Object.values(DH_NV))];
 const vhNvTd=s=>{const m=/^(.*) ((.*))$/.exec(s.xl||'');return m?`${esc(m[1])}<small>${esc(m[2])}</small>`:'<span class="note">Chưa có</span>';};
@@ -2411,7 +2851,8 @@ function vhOut(list){
 /* Giả lập hãng gửi trạng thái mới. Đơn yêu cầu giao tiếp lần lượt: giao được, lại thất bại, hãng tự hoàn */
 let vhUpI=0;
 function vhUpdate(){
-  const by=st=>vhShips.filter(s=>s.st===st),r={ok:0,fail:0,back:0};
+  const by=st=>vhShips.filter(s=>s.st===st&&!scOn(s));
+  const r={ok:0,fail:0,back:0};
   const bad=f=>{f.st='that_bai';f.fails++;f.why=VH_WHY[0];f.wait='';f.rq=null;f.sh=f.sh||(vhSan(f)?null:['Trần Văn Tài','0900 000 304']);vhLog(f,`Giao thất bại lần ${f.fails}: khách không nghe máy`);r.fail++;};
   const done=s=>{r.ok++;
     if(s.part){const back=s.lines.map((l,i)=>Object.assign({},l,{q:l.q-s.part[i]})).filter(l=>l.q>0);
@@ -2439,13 +2880,15 @@ document.addEventListener('click',e=>{
   if(a==='dl'){const x=vhVids.find(y=>y.id===v);return x&&toast(`Bản thật: tải file ${vhFile(x)} về máy để gửi khiếu nại.`);}
   if(!view.startsWith('vh-'))return;
   if(a==='sel'){if(vhRec&&v!==vhRec.code&&vhs.sel[view]===vhRec.code)return toast('Đang quay video. Lưu hoặc bỏ video trước khi mở đơn khác.');vhs.sel[view]=v;vhs.txt='';vhs.to='khach';vhs.kx='';renderVh();if(innerWidth<=720){const c=document.querySelector('#main .vh-main')||document.querySelector('#main .col:nth-child(2),#main .mk-detail');if(c)c.scrollIntoView({block:'start'});}return;}
-  if(a==='f'){if(v.includes(':')){vhs.q='';vhs.why='';}if(view==='vh-hoan')vhs.q='';vhs.f[view]=v;vhs.st='';vhs.page=1;vhs.pick.clear();const L={'vh-xuat':vhXuatList,'vh-hoan':vhHoanList}[view];
+  if(/^sc(On|Kq|New|Done|Go)$/.test(a))return scAct(a,v);
+  if(a==='scF'){vhs.scx=v;vhs.page=1;vhs.pick.clear();return renderVh();}
+  if(a==='f'){vhs.scx='';if(v.includes(':')){vhs.q='';vhs.why='';}if(view==='vh-hoan')vhs.q='';vhs.f[view]=v;vhs.st='';vhs.page=1;vhs.pick.clear();const L={'vh-xuat':vhXuatList,'vh-hoan':vhHoanList}[view];
     if(L&&!(vhRec&&vhs.sel[view]===vhRec.code)){const l=L();if(l.length&&!l.some(x=>x.code===vhs.sel[view])){vhs.sel[view]=l[0].code;vhs.txt='';}}return renderVh();}
   if(a==='print1')return vhPrint([vhGet(v)]);
   if(a==='printAll')return vhPrint(vhShips.filter(x=>x.st==='xuat'&&!x.printed));
   if(a==='printN'||a==='outN'){const pk=dhList().filter(r=>vhs.pick.has(r.id)&&r.s).map(r=>r.s);if(a==='printN')return vhPrint(pk);const l=pk.filter(x=>x.st==='xuat'&&x.printed);vhs.pick.clear();return vhOut(l);}
   if(a==='unpick'){vhs.pick.clear();return renderVh();}
-  if(a==='pgNo'){vhs.page+=+v;vhs.pick.clear();return renderVh();}
+  if(a==='pgNo'){vhs.page+=+v;vhs.pick.clear();hds.pick.clear();return renderVh();}
   if(a==='goShip')return csOpen(v);
   if(a==='dhXls')return toast('Bản thật: tải danh sách đang lọc ra file Excel hoặc PDF.');
   if(a==='dhNew'){dhMan={kind:'man',ch:'tc',d:newDraft({ship:''})};return renderVh();}
@@ -2455,11 +2898,19 @@ document.addEventListener('click',e=>{
   if(a==='dhCod'){dhMan.d.codM='';return ofFull('of-codM');}
   if(a==='dhPlus'){const q=$('#dh-add');q.focus();return setTimeout(()=>{if($('#dh-add')===q)dhEnter(q.value);},0);}
   if(a==='dhAdd')return dhAdd(...v.split('|'));
+  if(a==='dhKhP'){const c=DH_KH.find(x=>x.ma===v);return c&&dhKhSet(c);}
+  if(a==='dhKhN')return khFromDon();
+  if(a==='dhKhX'){const D=dhMan.d,c=dhKh(D);if(c&&D.note===c.note)D.note='';D.kh='';return ofFull('dh-kh');}
   if(a==='dhUse'){const D=dhMan.d,r=dhOldL(D)[0];if(!r)return;const o=r.s||r.o;D.name=r.name;D.adr=Object.assign({p:'',d:'',w:'',s:''},o.adr||parseAddr(r.addr));D.raw='';D.pnote='';return ofFull('of-phone');}
-  if(a==='dhClose'){dhMan=null;vhs.sel[view]=null;return renderVh();}
-  if(a==='dhOpen'||a==='dhCopy'){const r=dhRows().find(x=>x.id===v);if(!r)return;
-    if(a==='dhCopy')dhMan=dhCopy(r);else if(r.x)dhMan={kind:'man',ch:r.x.ch,d:dhClone(r.x.d),nid:r.id};else vhs.sel[view]=v;
-    return renderVh();}
+  if(a==='dhClose'){dhMan=null;dhE=null;vhs.sel[view]=null;return renderVh();}
+  if(a==='dhEdit'){const r=dhRows().find(x=>x.id===v);if(!r)return;if(vhs.scf&&(!r.s||vhs.scf.code!==r.s.code))vhs.scf=null;dhEdOpen(r);renderVh();$('#main').scrollIntoView({block:'start'});const f=$('#dhe-name')||$('#dhe-note');if(f)f.focus({preventScroll:true});return;}
+  if(a==='dhEdOk')return dhEdSave();
+  if(a==='dhEdX'){dhE=null;return renderVh();}
+  if(a==='dhSend'){const r=dhRows().find(x=>x.id===v);if(!r)return;if(r.s)r.s.log.push([Date.now(),'Gửi tin xác nhận đơn cho khách','msg',ME]);toast(`Đã gửi tin xác nhận đơn ${r.id} cho ${r.name} (bản thật: Zalo ZNS hoặc SMS).`);return renderVh();}
+  if(a==='hdGo'){view='vh-hd';renderVh();hdSync();const x=vhGet(v);if(x&&x.hd){vhs.f['vh-hd']=x.hd.st;hds.sel=v;}return renderVh();}
+  if(a==='dhOpen'||a==='dhCopy'){vhs.scf=null;const r=dhRows().find(x=>x.id===v);if(!r)return;
+    if(a==='dhCopy')dhMan=dhCopy(r);else if(r.x)dhMan={kind:'man',ch:r.x.ch,d:dhClone(r.x.d),nid:r.id};else{vhs.sel[view]=v;dhE=null;}
+    renderVh();$('#main').scrollIntoView({block:'start'});return;}
   if(a==='dhSave'){const x=dhDrafts.find(y=>y.id===dhMan.nid),id=x?x.id:'NHAP-'+mkP2(dhSeq++);if(x){x.d=dhMan.d;x.ch=dhMan.ch;}else dhDrafts.push({id,ch:dhMan.ch,ts:Date.now(),by:ME,d:dhMan.d});dhMan=null;toast('Đã lưu đơn nháp '+id+'.');return renderVh();}
   if(a==='dhDel'){const id=dhMan.nid;dhDrafts=dhDrafts.filter(y=>y.id!==id);dhMan=null;toast('Đã xóa đơn nháp '+id+'.');return renderVh();}
   if(a==='out1')return vhOut([vhGet(v)]);
@@ -2504,6 +2955,7 @@ document.addEventListener('input',e=>{
   if(d.vhn){const [c,i]=d.vhn.split('|'),x=vhGet(c);x.nkv=vhRL(x).map((l,j)=>vhNkV(x,j));x.nkv[+i]=el.value;return;}
   if(d.vhg){vhGet(d.vhg).claim.got=el.value;return;}
   if(el.id==='dh-add')return dhResShow(true);
+  if(el.id==='dh-kh'){const c=e.isComposing?null:dhKhX(el.value);return c?dhKhSet(c):dhKhShow(true);}
   if(el.id==='vh-q'){vhs.q=el.value;
     if(view==='vh-don'){vhs.page=1;vhs.pick.clear();const F=dhFil();$('#dh-tabs').innerHTML=dhTabs(F);$('#dh-body').innerHTML=dhBody(F);$('#dh-sku').innerHTML=dhSkuOpt();$('#dh-st').innerHTML=dhStOpt(F);}
     else if(view==='vh-giao'){vhs.page=1;vhs.pick.clear();$('#dh-tabs').innerHTML=vhGiaoTabs();$('#dh-body').innerHTML=vhGiaoBody();}
@@ -2518,8 +2970,10 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const el=e.target,d=el.dataset||{};if(!view.startsWith('vh-'))return;
+  if(el.id==='of-b2a'){dhKhA(dhMan.d,+el.value);return ofFull('of-b2a');}
+  if(el.id==='of-b2b'&&el.checked)return void setTimeout(()=>{if(!dhMan||!dhMan.d.b2b||dhKh(dhMan.d))return;const c=dhKhX(dhMan.d.phone||'');if(c)dhKhSet(c);else{const q=$('#dh-kh');if(q)q.focus();}},0);
   if(el.id==='vh-car'||el.id==='vh-why'){vhs[el.id.slice(3)]=el.value;vhs.page=1;vhs.pick.clear();return renderVh();}
-  if(el.id==='dh-src'||el.id==='dh-sku'||el.id==='dh-st'||el.id==='dh-time'||el.id==='dh-size'){const k=el.id.slice(3);vhs[k]=k==='src'||k==='sku'||k==='st'?el.value:+el.value;if(k==='st')vhs.f[view]='all';vhs.page=1;vhs.pick.clear();return renderVh();}
+  if(el.id==='dh-src'||el.id==='dh-sku'||el.id==='dh-st'||el.id==='dh-time'||el.id==='dh-size'){const k=el.id.slice(3);vhs[k]=k==='src'||k==='sku'||k==='st'?el.value:+el.value;if(k==='st')vhs.f[view]='all';vhs.page=1;vhs.pick.clear();hds.pick.clear();return renderVh();}
   if(el.id==='vh-nv'){const s=vhGet(vhs.sel[view]);if(!s||!el.value)return;s.xl=el.value;vhLog(s,'Nhân viên xử lí: '+s.xl,'req');toast(`${s.ref}: ${s.xl} xử lí.`);return renderVh();}
   if(d.vhkq){const s=vhGet(d.vhkq);if(!s)return;const k=el.value,n=vhKnO(s).find(x=>x[0]===k)[1],bk=s.st==='dang_hoan';vhLog(s,`Kết quả khiếu nại ${vhTo(s)}: ${n}`,'req');
     if(k==='giao'){s.kn='cho';s.kng=1;s.clm=null;s.st='giao_lai';s.again='ngày mai';s.wait='';s.rq=null;if(bk)vhLog(s,`${vhTo(s)} dừng hoàn, giao lại cho khách`);toast(`${s.ref}: ${bk?'dừng hoàn, ':''}chuyển sang Chờ giao lại.`);}
@@ -2530,8 +2984,9 @@ document.addEventListener('change',e=>{
     document.querySelectorAll('[data-vhc]').forEach(c=>{c.checked=c.dataset.vhc==='*'?l.length>0&&l.every(r=>vhs.pick.has(r.id)):vhs.pick.has(c.dataset.vhc);});$('#vh-btns').innerHTML=G?vhBulk(L):dhBulk(L);return;}
   if(d.vha){const s=vhGet(vhs.sel[view]);if(!s)return;const a=vhRq(s).adr;a[d.vha]=el.value;if(d.vha==='p'){a.d='';a.w='';}if(d.vha==='d')a.w='';return renderVh();}
 });
-document.addEventListener('click',e=>{if($('#dh-res'))dhResShow(e.target.id==='dh-add');});
+document.addEventListener('click',e=>{if($('#dh-res'))dhResShow(e.target.id==='dh-add');if($('#dh-kh'))dhKhShow(e.target.id==='dh-kh');});
 document.addEventListener('keydown',e=>{
+  if(e.target.id==='dh-kh'){if(e.key==='Escape')dhKhShow(false);else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const L=e.target.value.trim()?dhKhF(e.target.value):[];if(L.length===1)dhKhSet(L[0]);else dhKhShow(true);}return;}
   if(e.target.id==='dh-add'){if(e.key==='Escape')dhResShow(false);else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dhEnter(e.target.value);}return;}
   if(e.key==='Escape'&&(view==='vh-don'||view==='vh-giao')&&!dhMan&&vhs.sel[view]){vhs.sel[view]=null;return renderVh();}
   if(e.key!=='Enter'||e.isComposing)return;const el=e.target;

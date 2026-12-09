@@ -97,3 +97,12 @@ Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư m�
 - 09/12/2026: trang Tạo đơn để trống Ship thu khách; chọn hãng ở Chờ đẩy vận chuyển mới điền cước (o.shipA, left0, tot0, setShip). 5 kênh bán hàng vẫn điền sẵn 25.000/30.000 mẫu.
 - 09/12/2026: bảng chọn đơn vị vận chuyển (cs… trong kenh-ban-hang.html): 5 hãng, mỗi hãng qua Allship hoặc trực tiếp (o.via as/tt, SHIPPERS.tt là hệ số giá mẫu; Viettel Post mẫu Chưa kết nối trực tiếp). Nút Chọn hãng và tạo đơn ở trang Tạo đơn, Chọn hãng ở Chờ đẩy vận chuyển, Tạo vận đơn ở danh sách Đơn hàng.
 - 09/12/2026: logo tạm của hãng (carL, CLG) vẽ bằng chữ và màu; thay bằng file logo chính thức khi user gửi.
+- 09/12/2026: đơn B2B = khách mua thường xuyên đã tạo trước; nhập mã khách hoặc SĐT thì tự điền (DH_KH mẫu KH001–KH003, d.kh, dhKhSet). Bỏ bắt buộc tên đơn vị, MST.
+- 09/12/2026: mục Bán hàng → Khách hàng đã có (renderKh, khOpen, khSave trong van-hanh.js): danh sách, tìm, tạo, sửa. Nút Tạo khách trong đơn B2B dùng cùng khung. Mới chỉ gồm khách được tạo, chưa gộp khách mua lẻ từ các kênh.
+- 09/12/2026: thêm 14 đơn mẫu (DH0961–DH1000), có SPX Express, đơn qua Allship, trực tiếp và 3 đơn B2B; mọi đơn mẫu không phải đơn sàn đều có via.
+- 09/12/2026: thẻ Sự cố trong Đơn hàng (s.sc, SC_L, SC_K, scBox, scAct, scAuto), có Đang xử lí và Đã giải quyết; st sc_end = kết thúc do sự cố, nằm ở Hủy.
+- 09/12/2026: luồng Sự cố theo user: team khiếu nại (sc.by) làm việc, CSKH xác nhận (sc.xn) thì ra khỏi Sự cố; hàng không tới khách thì trạng thái Hoàn tất khiếu nại (g scx), không tính Hủy.
+- 09/12/2026: ĐỊNH NGHĨA của user: Sự cố = đơn đã được team CSKH lên khiếu nại nhưng chưa xử lí xong. Gom cả khiếu nại ở Xử lí đơn hàng giao và Xử lí hàng hoàn (scX, scI). Đơn đứng yên quá 3 ngày chỉ nhắc (scDung), không tự vào Sự cố.
+- 09/12/2026: thứ tự thẻ Đơn hàng: … Giao thất bại, Thành công, Hoàn thành công, Sự cố, Hủy. Đang hoàn nằm ở thẻ Đang giao.
+- 09/12/2026: Gói cao thêm Vận hành › Xử lí HĐĐT (vh-hd, s.hd, hds, hdSync, vhHd, hdSide, hdPh). Thiết lập tạo hóa đơn để trống. Tài chính › Xuất hóa đơn điện tử vẫn còn (trống).
+- 09/12/2026: trang chi tiết đơn (dhDetail, thay khung phải) + cây bút sửa đơn (dhEk, dhEdOpen, dhEdSave, dhE; createCore nhận ctx.eid để sửa đơn chưa có vận đơn).
