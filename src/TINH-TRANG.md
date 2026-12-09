@@ -84,3 +84,16 @@ Kết quả rà soát đầy đủ: `ra-soat-khung-chot-don.json` trong thư m�
 - 09/12/2026: icon copy cạnh SĐT, mã đơn, mã vận đơn, SKU ở mọi màn hình (cuối van-hanh.js). GitHub Pages đã bật: https://pha2010.github.io/demoAI/
 - 09/12/2026: kết quả khiếu nại tách Hãng giao lại (đơn về Chờ giao lại) và Hãng đền bù (hàng vẫn về kho).
 - 09/12/2026: thêm kết quả khiếu nại Hãng miễn cước (cả bảng Khiếu nại hàng hoàn).
+- 09/12/2026: Đơn hàng → Tạo đơn mở cả trang (dhForm trong van-hanh.js): tìm/quét SKU, nguồn đơn, giảm giá, khách đã chuyển khoản (d.pre), nhận diện khách cũ theo SĐT. Đã sửa các lỗi khung chốt đơn số 1, 2, 3, 7, 8, 16.
+- 09/12/2026: trang Tạo đơn làm lại theo mẫu Allship user gửi (bỏ 9 trường user liệt kê). Thêm kho thứ 2 (WHS), địa chỉ 2 cấp (ADM2, vài phường mẫu), SL khả dụng mẫu (dhAv). Giữ ship thu khách (D) và chọn hãng dù mẫu không có.
+- 09/12/2026: thẻ Thông tin xuất hóa đơn ở trang Tạo đơn đủ 11 trường theo mẫu Allship (DH_IV).
+- 09/12/2026: ô Giảm giá từng món ở trang Tạo đơn có khung đề xuất % (dhPc…), bấm Áp dụng mới đổi số tiền.
+- 09/12/2026: cân lại bảng sản phẩm, phần Vận chuyển và phần tiền ở trang Tạo đơn (2 khung bằng nhau, cột cố định).
+- 09/12/2026: trang Tạo đơn có khối lượng và kích thước đóng gói, lấy mẫu từ nhập kho (PK_D), sửa tay được. Mọi kênh tính cước theo số lớn hơn giữa cân nặng và quy đổi /6000 (chgW). Khi làm màn Nhập kho phải có ô khối lượng, kích thước cho từng SKU.
+- 09/12/2026: trang Tạo đơn có khung Thanh toán (d.pt, d.full, d.pre là tiền cọc, d.coc); dòng (C) ở phần tiền chỉ hiện, không nhập.
+- 09/12/2026: trang Tạo đơn bỏ chọn hãng vận chuyển và bỏ cột phải; Thanh toán nằm cạnh bảng tiền; nút Tạo đơn (dhGo) đưa đơn vào Chờ đẩy vận chuyển.
+- 09/12/2026: trang Tạo đơn bỏ Yêu cầu chứng từ, Không đóng gói, Ghi chú đóng gói.
+- 09/12/2026: khung Thanh toán có Bên trả phí (d.ptp: rỗng = người gửi, nhan = người nhận); người nhận trả thì Ship thu khách về 0 và khóa.
+- 09/12/2026: trang Tạo đơn để trống Ship thu khách; chọn hãng ở Chờ đẩy vận chuyển mới điền cước (o.shipA, left0, tot0, setShip). 5 kênh bán hàng vẫn điền sẵn 25.000/30.000 mẫu.
+- 09/12/2026: bảng chọn đơn vị vận chuyển (cs… trong kenh-ban-hang.html): 5 hãng, mỗi hãng qua Allship hoặc trực tiếp (o.via as/tt, SHIPPERS.tt là hệ số giá mẫu; Viettel Post mẫu Chưa kết nối trực tiếp). Nút Chọn hãng và tạo đơn ở trang Tạo đơn, Chọn hãng ở Chờ đẩy vận chuyển, Tạo vận đơn ở danh sách Đơn hàng.
+- 09/12/2026: logo tạm của hãng (carL, CLG) vẽ bằng chữ và màu; thay bằng file logo chính thức khi user gửi.
